@@ -204,6 +204,35 @@ def test_pill_on_the_first_tab_only_and_solves_still_show(browser, academy):
         context.close()
 
 
+def test_a_tab_opened_after_progress_is_cleared_hears_nothing_and_a_new_solve_reaches_every_tab(browser, academy):
+    """One app tab is open while a lab is solved; progress is cleared; a second app tab of the same browser (so of
+    the same shared worker) opens within the 10-minute replay window. The server's replay leaves the cleared solve
+    out, and the worker must not tell the new tab about it from its own memory either."""
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    try:
+        first = context.new_page()
+        first.goto(APP_URL + "/login", wait_until="load")
+        solve_bas01(academy)
+        assert _visible(first, "solve-notify-banner .banner", 20000), "the open tab did not hear the solve"
+        academy.action("/progress/reset")                       # Reset all progress: the lab itself stays solved
+        second = context.new_page()
+        second.goto(APP_URL + "/forgot", wait_until="load")
+        assert not _visible(second, "solve-notify-banner .banner", 5000), "a tab opened later shows the cleared solve"
+        assert not _visible(second, "solve-notify .toast", 1000), "a tab opened later toasts the cleared solve"
+
+        first.locator("solve-notify-banner .banner button.close").click()       # so a new banner is news
+        assert not _visible(first, "solve-notify-banner .banner", 1000)
+        first.wait_for_function("() => !document.querySelector('solve-notify').shadowRoot.querySelector('.toast')",
+                                timeout=15000)                   # the first solve's toast has gone
+        solve_bas01(academy)                                     # reset (a new generation), then solved again
+        for name, page in (("first", first), ("second", second)):
+            assert _visible(page, "solve-notify .toast", 20000), f"the new solve did not toast in the {name} tab"
+            assert _visible(page, "solve-notify-banner .banner", 5000), f"no banner for the new solve in the {name} tab"
+            assert LAB["title"] in page.locator("solve-notify-banner .banner").inner_text()
+    finally:
+        context.close()
+
+
 def test_picking_off_in_the_pill_sets_the_switch_and_removes_the_pill(browser):
     context = browser.new_context(viewport={"width": 390, "height": 800})
     try:

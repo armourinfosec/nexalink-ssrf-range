@@ -25,7 +25,7 @@ TITLE = "Test delivery to localhost"          # the catalogue's title, not the v
 OTHER = "rbd-01-preview-rebind"
 SHARED_SHA256 = {
     "notify.js": "018f1ba786dbdccce6cf6cb3b19c01d88e86242e78377171a55fd3aa28f40353",
-    "notify-worker.js": "97b7ce59b12ccea525d2e997b9c9140bde80375817f9ffe52469717a2e057527",
+    "notify-worker.js": "dabb40d9f82bdd5f1e7fefb947c99e7cefb58f7576ea75543bd89c6543fdbe25",
     "notify.css": "30e2dd8e1f4d5ea42e90a3015691dff5fcc66545225e95f551b790e581d9e852",
 }
 
