@@ -6,7 +6,7 @@
 * `corpsim.metrics.port` (9100-9199, per reset): the slow metrics agent (every answer takes 2.5 s).
 
 Events (docs/contracts.md §5): ci.settings_read, ci.release_settings_read, ci.pending_read, ci.connected,
-release.approved, agent.hit, metrics.connected.
+ci.hook_sent, release.approved, agent.hit, metrics.connected.
 """
 from __future__ import annotations
 
@@ -417,6 +417,8 @@ def build_ci(state: State) -> httpd.App:
         with state.lock:
             state.hook_log.insert(0, {"url": url, "status": status, "at": time.time()})
             del state.hook_log[50:]
+        # The hook token has left the CI server, on behalf of whoever asked for the test hook (source_ip).
+        state.events.emit("ci.hook_sent", "hook_token", req, {"status": status})
         return cjson({"delivered": True, "status": status, "url": url})
 
     return app

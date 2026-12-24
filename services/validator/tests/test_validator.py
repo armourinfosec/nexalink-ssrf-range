@@ -18,7 +18,7 @@ from nexalink_common.httpd import HTTPError, Request
 from validator import api, rules
 from validator.clients import ServiceError
 from validator.config import Settings
-from validator.manifests import ManifestError, load_labs, parse
+from validator.manifests import ManifestError, check_operation_named, load_labs, parse, values_from_elsewhere
 from validator.redismon import parse_args, parse_line
 from validator.service import LabService
 from validator.store import Store
@@ -389,6 +389,109 @@ class DisclosureWithOracle(Base):
         self.assertFalse(self.state("rins-02")["solved"])
 
 
+class HookTokenWithOracle(Base):
+    """GQL-INS-02: connectCi hands back the release vault passphrase for the CI server's hook token, however the learner
+    got it. The passphrase counts only after this lab's own previewSyncSource made the CI server send its test hook
+    (ci.hook_sent), not after another lab's bug did, even one on the same imports worker."""
+
+    def extra_labs(self):
+        return [manifest("gins-02", 9, "GQL-INS-02", "imports", ["gql.preview_sync_source", "gql.ci.connect"],
+                         [{"name": "hook_token", "kind": "token", "seed": ["corpsim:corpsim.ci.hook_token"]},
+                          {"name": "passphrase", "kind": "token", "seed": ["corpsim:corpsim.ci.release_vault_passphrase"]}],
+                         {"type": "value-disclosure", "value": "passphrase", "ops": ["gql.ci.connect"],
+                          "oracle": {"target": "corpsim", "event": "ci.hook_sent", "object": "hook_token",
+                                     "ops": ["gql.preview_sync_source"]}}),
+                manifest("json-x", 10, "JSON-X", "imports", ["imports.json"], [], {"type": "callback"})]
+
+    def hook_sent(self):
+        return {"target": "corpsim", "event": "ci.hook_sent", "object": "hook_token", "source_ip": IMPORTS_CORP,
+                "at": self.clock.now, "detail": {"status": 200}}
+
+    def send_hook(self, op, lab, job_id):
+        self.job("imports", op, lab, job_id=job_id)
+        result = self.svc.event(self.hook_sent())
+        self.end("imports", job_id)
+        self.clock.now += 30
+        return result
+
+    def connect(self, job_id):
+        self.job("imports", "gql.ci.connect", "gins-02", inputs={"token": "t"}, job_id=job_id)
+        self.output("imports", job_id, '{"connected": true, "release_vault_passphrase": "%s"}'
+                    % self.value("gins-02", "passphrase"))
+        self.end("imports", job_id)
+        self.clock.now += 30
+
+    def test_a_hook_token_from_anywhere_else_does_not_solve(self):
+        self.connect("c1")
+        self.assertFalse(self.state("gins-02")["solved"])
+        self.assertTrue(any("gql.preview_sync_source" in a["summary"] for a in self.store.activity("gins-02")))
+
+    def test_another_labs_job_on_the_same_worker_sending_the_hook_does_not_count(self):
+        self.assertNotEqual(self.send_hook("imports.json", "json-x", "o1"), "oracle")
+        self.connect("c1")
+        self.assertFalse(self.state("gins-02")["solved"])
+
+    def test_the_labs_own_connect_job_sending_it_does_not_count(self):
+        self.assertNotEqual(self.send_hook("gql.ci.connect", "gins-02", "o1"), "oracle")
+        self.assertFalse(self.state("gins-02")["oracle_seen"])
+
+    def test_the_labs_own_preview_sending_the_hook_then_connect_solves(self):
+        self.assertEqual(self.send_hook("gql.preview_sync_source", "gins-02", "o1"), "oracle")
+        self.connect("c1")
+        self.assertTrue(self.state("gins-02")["solved"])
+
+    def test_a_hook_sent_before_a_reset_does_not_count(self):
+        self.assertEqual(self.send_hook("gql.preview_sync_source", "gins-02", "o1"), "oracle")
+        self.svc.reset(self.svc.lab("gins-02"), web=False)
+        self.connect("c1")
+        self.assertFalse(self.state("gins-02")["solved"])
+
+    def test_the_patched_preview_sending_it_does_not_count(self):
+        self.job("imports", "gql.preview_sync_source", "gins-02", mode="secure", job_id="o1")
+        self.assertNotEqual(self.svc.event(self.hook_sent()), "oracle")
+        self.assertFalse(self.state("gins-02")["oracle_seen"])
+
+
+class OperationNamed(unittest.TestCase):
+    """A completion that depends on a value from somewhere other than its own operation's answer names the operation
+    of the lab that has to have reached that value's place (completion.oracle); a manifest without it does not load."""
+
+    HOOK = [{"name": "hook_token", "kind": "token", "seed": ["corpsim:corpsim.ci.hook_token"]},
+            {"name": "passphrase", "kind": "token", "seed": ["corpsim:corpsim.ci.release_vault_passphrase"]}]
+    ORACLE = {"target": "corpsim", "event": "ci.hook_sent", "ops": ["gql.preview_sync_source"]}
+
+    def lab(self, completion, ops=("gql.preview_sync_source", "gql.ci.connect"), values=None):
+        return {"id": "a", "number": 1, "code": "A", "title": "t", "engine": {"worker": "imports"},
+                "application": {"operations": list(ops)}, "values": self.HOOK if values is None else values,
+                "completion": completion}
+
+    def test_a_business_last_step_needs_the_operation_named(self):
+        last = {"type": "value-disclosure", "value": "passphrase", "ops": ["gql.ci.connect"]}
+        parse(self.lab(dict(last, oracle=self.ORACLE)), "a")
+        for broken in [last,
+                       dict(last, oracle={"target": "corpsim", "event": "ci.hook_sent"}),          # several ops
+                       dict(last, oracle=dict(self.ORACLE, ops=["gql.ci.connect"])),             # the last step
+                       dict(last, oracle=dict(self.ORACLE, ops=["imports.json"])),               # not the lab's
+                       dict(last, oracle=dict(self.ORACLE, target="admin"))]:                    # not the place
+            with self.assertRaises(ManifestError, msg=broken):
+                parse(self.lab(broken), "a")
+
+    def test_blind_use_names_its_oracle_operation(self):
+        blind = {"type": "blind-use", "value": "hook_token", "target": "corpsim", "event": "ci.connected",
+                 "oracle": {"target": "corpsim", "event": "ci.settings_read"}}
+        parse(self.lab(blind, ops=["monitors.keyword"]), "a")                  # one operation: that one
+        with self.assertRaises(ManifestError):
+            parse(self.lab(blind), "a")                                         # two: say which
+        parse(self.lab(dict(blind, oracle=dict(blind["oracle"], ops=["gql.preview_sync_source"]))), "a")
+
+    def test_a_value_carried_by_the_last_steps_own_request_needs_nothing(self):
+        # REST-INS-03, GQL-VH-01, SOAP-INS-03: the second value travels in the lab's only (vulnerable) request
+        parse(self.lab({"type": "value-disclosure", "value": "passphrase"}, ops=["api.v1.sync_sources"]), "a")
+        # REST-06, GQL-VH-03: several steps, one value, read by the last step itself
+        parse(self.lab({"type": "value-disclosure", "value": "passphrase", "ops": ["gql.ci.connect"]},
+                       values=self.HOOK[1:]), "a")
+
+
 class Credentials(Base):
     def test_mint_in_vulnerable_window_then_read_solves(self):
         self.job("media", "imports.json", "cld-02")
@@ -647,6 +750,23 @@ class RealManifests(unittest.TestCase):
         expected = int(os.environ.get("NEXALINK_EXPECTED_LABS", "0"))
         if expected:
             self.assertEqual(len(labs), expected)
+
+    def test_a_value_from_elsewhere_names_the_operation_that_has_to_reach_it(self):
+        """No lab is solved with what another lab's bug gave: where the last step accepts a value the learner brings
+        (a blind lab's business action, or a business step that hands back the secret for a value), the manifest
+        names the lab's own operation that has to have reached that value's place first."""
+        labs_dir = Path(os.environ.get("LABS_DIR", "/opt/nexalink/labs"))
+        labs = load_labs(labs_dir)
+        named = {}
+        for lab in labs:
+            self.assertIsNone(check_operation_named(lab.completion, lab.ops, lab.values), lab.code)
+            if values_from_elsewhere(lab.completion, lab.ops, lab.values):
+                named[lab.code] = lab.completion["oracle"].get("ops") or lab.ops
+        if len(labs) >= 77:   # the full catalogue: the rule is not empty, and these are the labs it covers today
+            self.assertEqual(named, {"BLD-01": ["monitors.keyword"], "BLD-02": ["webhooks.verify"],
+                                     "REST-07": ["api.monitors.keyword"], "REST-VH-02": ["api.webmentions"],
+                                     "REST-INS-02": ["api.monitors.check_verbose"],
+                                     "GQL-INS-02": ["gql.preview_sync_source"]})
 
 
 if __name__ == "__main__":

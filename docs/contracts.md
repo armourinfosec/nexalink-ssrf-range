@@ -83,6 +83,7 @@ never waits for the validator before answering. `source_ip` is the peer address 
 | corpsim | `ci.release_settings_read` | `release_token` | `GET /api/release-settings` on :8080 |
 | corpsim | `ci.pending_read` | `pending_approval_key` | `GET /api/releases/pending` on :8080 |
 | corpsim | `ci.connected` | slot name matched | `POST /api/integrations/connect {"token"}` on :8080 with a valid token |
+| corpsim | `ci.hook_sent` | `hook_token` | `POST /api/hooks/test {"url"}` on :8080 delivered its hook, `X-CI-Token` included (detail: status) |
 | corpsim | `release.approved` | `release_token` | `POST /api/approvals {"release", "key"}` with the release token |
 | corpsim | `agent.hit` | `metrics` | any request on the metrics port |
 | corpsim | `metrics.connected` | `metrics` | `POST /api/v1/handshake` on the metrics port |
@@ -180,7 +181,12 @@ completion:
   target: admin                      # target-event, blind-use
   event: workspace.plan_changed      # target-event, blind-use (the business action)
   object: larkspur-sandbox           # target-event, blind-use; "{port}" style references use values
-  oracle: {target: corpsim, event: ci.settings_read}  # blind-use: evidence the oracle reached the value
+  oracle: {target: corpsim, event: ci.settings_read, ops: [monitors.keyword]}
+                                     # the lab's own operation that has to have reached the value's place first, in
+                                     # this generation: required for blind-use, and for value-disclosure whose last
+                                     # step hands back the secret for another of the lab's values (REST-INS-02,
+                                     # GQL-INS-02); ops may be left out when the lab has one operation. The validator
+                                     # refuses a manifest that leaves it out.
   condition: plain sentence
   evidence: plain sentence
 cloud: {bucket: nexalink-imports-backups, key: db/2026-12-23/nexalink-prod.sql}   # credential-use

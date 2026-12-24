@@ -220,7 +220,7 @@ def hook_sink():
     server.server_close()
 
 
-def test_ci_test_hook_sends_its_token_to_a_partner_address(ci, control, hook_sink):
+def test_ci_test_hook_sends_its_token_to_a_partner_address(ci, control, hook_sink, events):
     seed(control, CI_VALUES)
     status, body = ci.json("POST", "/api/hooks/test", {"url": "http://hooks.partner.test:8080/cb/x?y=1"})
     assert status == 200 and body["delivered"] and body["status"] == 200
@@ -228,6 +228,10 @@ def test_ci_test_hook_sends_its_token_to_a_partner_address(ci, control, hook_sin
     assert hit["path"] == "/cb/x?y=1"
     assert hit["headers"]["X-CI-Token"] == "HOOK_0189_TOKEN"
     assert hit["headers"]["Host"] == "hooks.partner.test:8080"
+    # the token left on behalf of the caller: the validator credits the job that asked for the hook (GQL-INS-02)
+    sent = events[-1]
+    assert (sent["event"], sent["object"], sent["detail"]) == ("ci.hook_sent", "hook_token", {"status": 200})
+    assert sent["source_ip"] == "127.0.0.1"
 
 
 @pytest.mark.parametrize("url", [
@@ -235,10 +239,11 @@ def test_ci_test_hook_sends_its_token_to_a_partner_address(ci, control, hook_sin
     "http://self.test:8080/", "http://lan.test/", "http://mixed.test:8080/", "http://six.test:8080/",
     "http://unknown.test/", "http://user@hooks.partner.test:8080/", "http://127.0.0.40:8080/", "http://[::1]:8080/",
     "http://hooks.partner.test:99999/", "not a url", ""])
-def test_ci_test_hook_refuses_other_destinations(ci, control, hook_sink, url):
+def test_ci_test_hook_refuses_other_destinations(ci, control, hook_sink, events, url):
     seed(control, CI_VALUES)
     assert ci.json("POST", "/api/hooks/test", {"url": url})[0] == 422
     assert not hook_sink
+    assert "ci.hook_sent" not in [e["event"] for e in events]
 
 
 def test_ci_hook_default_limits():

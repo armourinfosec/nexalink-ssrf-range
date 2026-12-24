@@ -60,8 +60,16 @@ completion:
   value: passphrase
   ops:
   - gql.ci.connect
-  condition: The release vault passphrase appears in what connectCi returned, and in none of your inputs.
-  evidence: The imports service's connectCi job returned the release vault passphrase.
+  oracle:
+    target: corpsim
+    event: ci.hook_sent
+    object: hook_token
+    ops:
+    - gql.preview_sync_source
+  condition: The release vault passphrase appears in what connectCi returned, and in none of your inputs, after this
+    lab's own previewSyncSource made the CI server send its test hook.
+  evidence: The academy shows the previewSyncSource request that made the CI server send its test hook, and the
+    imports service's connectCi job that returned the release vault passphrase.
 cloud: {}
 reset:
   objects: []

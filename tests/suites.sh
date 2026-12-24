@@ -31,6 +31,7 @@ if iso up -d --wait --wait-timeout 300; then
       --app-port "$(iso port gateway 8080 | sed 's/.*://')" --dashboard-port "$(iso port gateway 8090 | sed 's/.*://')"
   # End-to-end suites from the learner's position (the e2e container reaches only the gateway's two ports).
   for e2e_suite in "Labs: every lab exploitable in the vulnerable build, blocked in the patched build, same benign use|test_labs.py" \
+                   "Shortcuts: no lab is solved with what another lab's bug gave|test_shortcuts.py" \
                    "Realism: NexaLink stays in character for every role and build|test_realism.py" \
                    "Solve notification: the shared notify.js contract on both surfaces|test_solve_notify.py" \
                    "Attacker tools: exploit server, callbacks, DNS, rebinding and storage through the gateway|test_tools.py" \

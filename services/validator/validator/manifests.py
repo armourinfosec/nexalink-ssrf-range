@@ -70,6 +70,40 @@ def _parse_value(raw: dict, source: str) -> ValueSpec:
                      range=tuple(rng) if rng else None, seed=seeds)
 
 
+def values_from_elsewhere(comp: dict, ops: list[str], values: list[ValueSpec]) -> list[ValueSpec]:
+    """The lab's values that its last step accepts from the learner, who could have got them anywhere, another lab's
+    bug included: for blind-use the completion value (the business action takes it); for value-disclosure the lab's
+    other values, when the last step is not every operation of the lab (a business action hands back the secret in
+    exchange for a value that another operation of the lab finds, as REST-INS-02 and GQL-INS-02 do)."""
+    if comp.get("type") == "blind-use":
+        return [v for v in values if v.name == comp.get("value")]
+    if comp.get("type") == "value-disclosure" and set(comp.get("ops") or ops) != set(ops):
+        return [v for v in values if v.name != comp.get("value")]
+    return []
+
+
+def check_operation_named(comp: dict, ops: list[str], values: list[ValueSpec]) -> str | None:
+    """None when a completion that depends on a value from elsewhere names the operation of this lab that has to have
+    reached that value's place first (completion.oracle: an event of the target the value lives on, raised during a
+    job of that operation); otherwise what is missing."""
+    outside = values_from_elsewhere(comp, ops, values)
+    if not outside:
+        return None
+    oracle = comp.get("oracle") or {}
+    if not oracle.get("event"):
+        return f"its last step accepts {', '.join(v.name for v in outside)} from anywhere: it needs completion.oracle"
+    named = list(oracle.get("ops") or (ops if len(ops) == 1 else []))
+    if not named:
+        return "completion.oracle.ops must name the operation that has to have been used (the lab has several)"
+    final = set(comp.get("ops") or []) if comp.get("type") == "value-disclosure" else set()
+    if not set(named) <= set(ops) - final:
+        return "completion.oracle.ops must be operations of the lab other than its last step"
+    places = {service for v in outside for service, _slot in v.seed}
+    if oracle.get("target") not in places:
+        return f"completion.oracle.target must be where {', '.join(v.name for v in outside)} lives ({sorted(places)})"
+    return None
+
+
 def parse(data: dict, source: str) -> LabSpec:
     for key in ("id", "number", "code", "title", "engine", "application", "completion"):
         if key not in data:
@@ -94,6 +128,9 @@ def parse(data: dict, source: str) -> LabSpec:
     ops = list((data["application"] or {}).get("operations") or [])
     if not ops:
         raise ManifestError(f"{source}: application.operations is empty")
+    missing = check_operation_named(comp, ops, values)
+    if missing:
+        raise ManifestError(f"{source}: {missing}")
     return LabSpec(lab_id=str(data["id"]), number=int(data["number"]), code=str(data["code"]),
                    title=str(data["title"]), worker=worker, ops=ops, values=values, completion=comp, cloud=cloud,
                    reset=dict(data.get("reset") or {}), web_modes=list(data.get("web_modes") or []), data=data)

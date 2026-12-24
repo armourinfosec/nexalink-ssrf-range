@@ -175,6 +175,9 @@ Insane labs expect a script; each ships a reference `solution.py` that uses only
   internal service recorded the lab's effect from the lab's own job (*target-event*), storage served the lab's object
   to credentials minted for its job (*credential-use*), the callback listener heard from the lab's job (*callback*),
   or a business action succeeded with a value only a blind oracle could give you (*blind-use*).
+* **Another lab's bug never solves a lab.** Where the last step is a business action that takes a value you could
+  have got elsewhere (a blind lab's connection or approval, REST-INS-02's release approval, GQL-INS-02's connectCi),
+  it counts only after the lab's own vulnerable operation reached that value's place in the same reset.
 * **Values change at every reset**, so a walkthrough's answers never solve a lab; *Reset lab* draws new ones and
   restores that lab's objects without touching other labs. *Reset all* also restores NexaLink's data. Your exploit
   files, DNS records and callback log are kept until you clear them, and dashboard progress is kept unless you clear
@@ -197,8 +200,8 @@ runs every suite in a throwaway compose project (`nexalink-ssrf-test`) with its 
 `127.0.0.1` and fresh volumes, and removes it afterwards whatever the result. The suites: host checks (launcher,
 address checks, compose configuration, README, `main.py`), engine behaviour in each pinned image, unit tests of every
 service, isolation (privileges, routes, egress, the host, the LAN, the real metadata address, other ranges, secrets),
-every lab in both builds plus a benign use that must look the same in both, the Very Hard and Insane solutions,
-realism (no training wording in NexaLink), the solve notification, the attacker tools, the dashboard in both
+every lab in both builds plus a benign use that must look the same in both, the Very Hard and Insane solutions, no lab
+solved through another lab's bug, realism (no training wording in NexaLink), the solve notification, the attacker tools, the dashboard in both
 themes at 1280 and 390 px, and cleared progress staying cleared. The run ends with one line, and passes only with nothing failed and nothing skipped:
 
 ```

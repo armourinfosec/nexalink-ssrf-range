@@ -38,7 +38,8 @@ CI server signs its webhooks with.
 6. The callback listener shows the CI server's `POST` with `X-CI-Event: ping` and `X-CI-Token: …`.
 7. `mutation($t: String!) { connectCi(token: $t) { connected integration releaseVaultPassphrase } }` with that token
    returns the release vault passphrase. The academy marks the lab solved when the passphrase appears in what
-   connectCi returned.
+   connectCi returned, after your own previewSyncSource made the CI server send its test hook (a hook token
+   obtained another way does not count).
 
 `solution.py` in this folder does all of this.
 
