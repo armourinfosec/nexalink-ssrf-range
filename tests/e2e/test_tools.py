@@ -3,6 +3,7 @@ preview (Links → Add link) and the academy's Exploit server, Callbacks and DNS
 gateway. The preview runs in the patched build here, so every fetch is one a normal product would make."""
 from __future__ import annotations
 
+import os
 import secrets
 import time
 import urllib.parse
@@ -14,6 +15,8 @@ from conftest import load_labs
 from nexalink_e2e import APP_URL, App, Http, s3_request
 
 PREVIEW_LAB = next((lab for lab in load_labs() if lab["code"] == "CLD-01"), None)
+# The exploit server's address on the range's simulated internet (another subnet in the test copy).
+OUTSIDE = os.environ.get("INET_NET", "203.0.113") + ".10"
 
 
 @pytest.fixture(scope="module")
@@ -68,13 +71,13 @@ def test_zone_records_resolve_and_are_logged(app, academy):
     path = f"/zone-{secrets.token_hex(4)}"
     title = f"Zone check {secrets.token_hex(3)}"
     academy.put_file(path, f"<title>{title}</title>", 200, "Content-Type: text/html")
-    name = academy.add_record("tools" + secrets.token_hex(4), "A", "203.0.113.10", 0)
+    name = academy.add_record("tools" + secrets.token_hex(4), "A", OUTSIDE, 0)
     try:
         assert title in preview(app, f"http://{name}{path}")
         log = academy.get("/dns?format=json").json()["log"]
         assert any(name in str(entry) for entry in log), "the DNS page did not log the query"
         records = academy.get("/dns?format=json").json()["records"]
-        assert any(r.get("name") == name and r.get("value") == "203.0.113.10" for r in records)
+        assert any(r.get("name") == name and r.get("value") == OUTSIDE for r in records)
     finally:
         academy.delete_record(name)
     assert not any(r.get("name") == name for r in academy.get("/dns?format=json").json()["records"])
@@ -86,7 +89,7 @@ def test_rebinding_names_switch_after_the_counter(app, academy):
     path = f"/rebind-{secrets.token_hex(4)}"
     title = f"Rebind check {secrets.token_hex(3)}"
     academy.put_file(path, f"<title>{title}</title>", 200, "Content-Type: text/html")
-    name = f"r{secrets.token_hex(4)}-2.203-0-113-10.127-0-0-1.rebind.oast.test"
+    name = f"r{secrets.token_hex(4)}-2.{OUTSIDE.replace('.', '-')}.127-0-0-1.rebind.oast.test"
     results = [title in preview(app, f"http://{name}{path}") for _ in range(3)]
     assert results == [True, True, False], f"rebinding counter: {results}"
     answers = [entry for entry in academy.get("/dns?format=json").json()["log"] if name in str(entry)]

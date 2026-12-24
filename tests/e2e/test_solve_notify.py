@@ -58,7 +58,7 @@ class Stream:
                 elif line == "" and event:
                     self.events.put((event, json.loads("\n".join(data)) if data else None))
                     event, data = None, []
-        except (OSError, ValueError):
+        except (OSError, ValueError, AttributeError):   # AttributeError: http.client, once the stream is closed
             pass
 
     def until(self, check, timeout: float) -> list:

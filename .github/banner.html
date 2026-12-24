@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --brand: #1f8f3a;
+    --brand-deep: #17702d;
+    --accent: #4cc46a;
+    --ink: #eefbf1;
+    --muted: #97b3a1;
+    --amber: #f5a524;
+    --bg0: #070d0b;
+    --bg1: #0f172a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; }
+  body {
+    font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif;
+    background: radial-gradient(1100px 680px at 18% 8%, #123326 0%, var(--bg1) 46%, var(--bg0) 100%);
+    color: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  /* faint schema grid */
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(900px 560px at 20% 10%, #000 20%, transparent 78%);
+  }
+  .glow {
+    position: absolute; width: 760px; height: 760px; right: -230px; top: -280px;
+    background: radial-gradient(circle, rgba(31,143,58,.36) 0%, rgba(31,143,58,0) 68%);
+  }
+  .wrap { position: relative; height: 100%; padding: 74px 80px; display: flex; flex-direction: column; }
+
+  .mark { display: flex; align-items: center; gap: 20px; }
+  .logo {
+    width: 68px; height: 68px; border-radius: 17px; flex: none;
+    background: linear-gradient(160deg, var(--brand) 0%, var(--brand-deep) 100%);
+    box-shadow: 0 10px 34px rgba(31,143,58,.42);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brandname { font-size: 27px; font-weight: 700; letter-spacing: .035em; }
+  .brandsub { font-size: 15.5px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; margin-top: 5px; }
+
+  h1 {
+    margin-top: 34px;
+    font-size: 56px; line-height: 1.02; font-weight: 700; letter-spacing: -.021em;
+  }
+  h1 .accent {
+    background: linear-gradient(95deg, #8be3a0 0%, var(--accent) 62%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .tagline {
+    margin-top: 18px; font-size: 21px; line-height: 1.45; color: #c3e2cc; max-width: 648px;
+  }
+
+  .chips { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
+  .chip {
+    font-size: 17px; padding: 10px 17px; border-radius: 999px;
+    border: 1px solid rgba(160,235,185,.26); color: #cdeed6;
+    background: rgba(255,255,255,.045);
+  }
+  .chip.count { border-color: rgba(76,196,106,.72); background: rgba(31,143,58,.26); color: #e6ffec; font-weight: 700; }
+
+  .warn { margin-top: 26px; font-size: 16.5px; color: var(--amber); display: flex; align-items: center; gap: 11px; }
+
+  /* request card */
+  .card {
+    position: absolute; right: 80px; top: 176px; width: 396px;
+    border: 1px solid rgba(160,235,185,.2); border-radius: 15px;
+    background: rgba(7,13,11,.62);
+    padding: 22px 24px;
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+    font-size: 15px; line-height: 1.8;
+    box-shadow: 0 22px 60px rgba(0,0,0,.45);
+  }
+  .card .hdr {
+    font-size: 12.5px; letter-spacing: .17em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 14px; font-family: "DejaVu Sans", Arial, sans-serif;
+  }
+  .card .route { font-size: 13.5px; overflow-wrap: anywhere; }
+  .k { color: #7fd99a; }
+  .s { color: #9fd8ff; }
+  .c { color: #6b8a76; }
+  .hit { color: var(--amber); }
+
+  .rule { position: absolute; left: 0; right: 0; bottom: 0; height: 7px;
+          background: linear-gradient(90deg, var(--brand) 0%, var(--accent) 48%, var(--amber) 100%); }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <div class="card">
+    <div class="hdr">BAS-01 &middot; Basic SSRF</div>
+    <div class="route"><span class="k">POST</span> /integrations/webhooks/&lt;id&gt;/test</div>
+    <div style="height:8px"></div>
+    <div><span class="c">-- intended</span></div>
+    <div>Send a test event to your endpoint</div>
+    <div style="height:8px"></div>
+    <div><span class="c">-- input</span></div>
+    <div><span class="k">url</span>=<span class="hit">http://127.0.0.1:8001/</span></div>
+    <div>&nbsp;&nbsp;<span class="c">&rarr;</span> <span class="s">200 OK: Webhook service console</span></div>
+  </div>
+
+  <div class="wrap">
+    <div class="mark">
+      <div class="logo">
+        <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M9.5 22.5v-13l13 13v-13" stroke="white" stroke-width="3" fill="none"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="9.5" cy="9.5" r="2.6" fill="white"/>
+          <circle cx="22.5" cy="22.5" r="2.6" fill="white"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brandname">NexaLink</div>
+        <div class="brandsub">Armour Infosec · Training Range</div>
+      </div>
+    </div>
+
+    <h1>Server-Side<br>Request Forgery<br><span class="accent">Training Range</span></h1>
+    <p class="tagline">77 hands-on SSRF labs, from loopback and cloud metadata to DNS rebinding, gopher and
+      server-side browsers, each with a patched build.</p>
+
+    <div class="chips">
+      <span class="chip count">77 labs</span>
+      <span class="chip">10 categories</span>
+      <span class="chip">REST · SOAP · GraphQL</span>
+      <span class="chip">Python · Node · PHP · Chromium</span>
+      <span class="chip">CWE-918</span>
+      <span class="chip">Secure builds</span>
+    </div>
+
+    <div class="warn">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3L2 20h20L12 3z" stroke="#f5a524" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M12 9.5v5M12 17.4v.2" stroke="#f5a524" stroke-width="2.1" stroke-linecap="round"/>
+      </svg>
+      Intentionally vulnerable &mdash; runs on localhost only, never expose it to a network.
+    </div>
+  </div>
+
+  <div class="rule"></div>
+</body>
+</html>

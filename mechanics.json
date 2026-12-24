@@ -1,0 +1,768 @@
+{
+  "version": 1,
+  "values": [
+    {
+      "name": "app port",
+      "group": "ports",
+      "value": 9080,
+      "unit": "port",
+      "source": ".env.example APP_PORT"
+    },
+    {
+      "name": "dashboard port",
+      "group": "ports",
+      "value": 9090,
+      "unit": "port",
+      "source": ".env.example DASHBOARD_PORT"
+    },
+    {
+      "name": "default bind address",
+      "group": "ports",
+      "value": "127.0.0.1",
+      "source": "docker-compose.yml ${BIND_ADDRESS:-127.0.0.1}"
+    },
+    {
+      "name": "gateway app listener",
+      "group": "ports",
+      "value": 8080,
+      "unit": "port",
+      "source": "services/gateway/nginx.conf"
+    },
+    {
+      "name": "gateway dashboard listener",
+      "group": "ports",
+      "value": 8090,
+      "unit": "port",
+      "source": "services/gateway/nginx.conf"
+    },
+    {
+      "name": "web product port",
+      "group": "ports",
+      "value": 8000,
+      "unit": "port",
+      "source": "services/web/nexalink/config.py PRODUCT_PORT"
+    },
+    {
+      "name": "web internal port",
+      "group": "ports",
+      "value": 9000,
+      "unit": "port",
+      "source": "services/web/nexalink/config.py INTERNAL_PORT"
+    },
+    {
+      "name": "worker RPC port",
+      "group": "ports",
+      "value": 7000,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "validator observer port",
+      "group": "ports",
+      "value": 7101,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "validator control port",
+      "group": "ports",
+      "value": 7100,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "target control port",
+      "group": "ports",
+      "value": 7200,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "outside control port",
+      "group": "ports",
+      "value": 7300,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "hooks console port",
+      "group": "ports",
+      "value": 8001,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "previews console port",
+      "group": "ports",
+      "value": 8002,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "feeds console port",
+      "group": "ports",
+      "value": 8003,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "imports console port",
+      "group": "ports",
+      "value": 8004,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "connectors console port",
+      "group": "ports",
+      "value": 8005,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "media console port",
+      "group": "ports",
+      "value": 8081,
+      "unit": "port",
+      "source": "docs/contracts.md §1"
+    },
+    {
+      "name": "exploit server ports",
+      "group": "ports",
+      "value": "80, 8080",
+      "source": "services/outside/service/server.py"
+    },
+    {
+      "name": "metrics agent port range",
+      "group": "ports",
+      "value": "9100-9199",
+      "source": "services/corpsim/service/app.py corpsim.metrics.port"
+    },
+    {
+      "name": "unlisted host reconcile port range",
+      "group": "ports",
+      "value": "8000-8999",
+      "source": "PLAN.md §5.1 ledger"
+    },
+    {
+      "name": "unlisted host payroll-sync port range",
+      "group": "ports",
+      "value": "6000-6999",
+      "source": "PLAN.md §5.1 ledger"
+    },
+    {
+      "name": "unlisted host treasury port range",
+      "group": "ports",
+      "value": "9000-9199",
+      "source": "PLAN.md §5.1 ledger"
+    },
+    {
+      "name": "unlisted host archive port range",
+      "group": "ports",
+      "value": "10000-10999",
+      "source": "PLAN.md §5.1 ledger"
+    },
+    {
+      "name": "unlisted host backoffice port range",
+      "group": "ports",
+      "value": "11000-11999",
+      "source": "PLAN.md §5.1 ledger"
+    },
+    {
+      "name": "edge subnet",
+      "group": "networks",
+      "value": "172.31.90.0/24",
+      "source": ".env.example EDGE_NET"
+    },
+    {
+      "name": "front subnet",
+      "group": "networks",
+      "value": "172.31.91.0/24",
+      "source": ".env.example FRONT_NET"
+    },
+    {
+      "name": "appnet subnet",
+      "group": "networks",
+      "value": "172.31.92.0/24",
+      "source": ".env.example APP_NET"
+    },
+    {
+      "name": "corpnet subnet",
+      "group": "networks",
+      "value": "172.31.93.0/24",
+      "source": ".env.example CORP_NET"
+    },
+    {
+      "name": "control subnet",
+      "group": "networks",
+      "value": "172.31.94.0/24",
+      "source": ".env.example CONTROL_NET"
+    },
+    {
+      "name": "simulated internet subnet",
+      "group": "networks",
+      "value": "203.0.113.0/24",
+      "source": ".env.example INET_NET"
+    },
+    {
+      "name": "test copy subnets",
+      "group": "networks",
+      "value": "172.31.100-104.0/24, 198.51.100.0/24",
+      "source": "nexalink (test branch)"
+    },
+    {
+      "name": "self-test copy subnets",
+      "group": "networks",
+      "value": "172.31.105-109.0/24, 192.0.2.0/24",
+      "source": "main.py SELFTEST_NETS"
+    },
+    {
+      "name": "metadata address",
+      "group": "networks",
+      "value": "169.254.169.254",
+      "source": "services/_shared/netinit.sh"
+    },
+    {
+      "name": "metadata port translated",
+      "group": "networks",
+      "value": 80,
+      "unit": "port",
+      "source": "services/_shared/netinit.sh"
+    },
+    {
+      "name": "containers at rest",
+      "group": "networks",
+      "value": 19,
+      "unit": "containers",
+      "source": "docker-compose.yml (services without a profile)"
+    },
+    {
+      "name": "allowed schemes",
+      "group": "fetch policy",
+      "value": "http, https",
+      "source": "services/_shared/policy.json schemes"
+    },
+    {
+      "name": "allowed ports",
+      "group": "fetch policy",
+      "value": "80, 443, 8080",
+      "source": "services/_shared/policy.json ports"
+    },
+    {
+      "name": "max redirects",
+      "group": "fetch policy",
+      "value": 3,
+      "unit": "hops",
+      "source": "services/_shared/policy.json max_redirects"
+    },
+    {
+      "name": "connect timeout",
+      "group": "fetch policy",
+      "value": 5,
+      "unit": "s",
+      "source": "services/_shared/policy.json connect_timeout_s"
+    },
+    {
+      "name": "total timeout",
+      "group": "fetch policy",
+      "value": 10,
+      "unit": "s",
+      "source": "services/_shared/policy.json total_timeout_s"
+    },
+    {
+      "name": "max response size",
+      "group": "fetch policy",
+      "value": 2097152,
+      "unit": "bytes",
+      "source": "services/_shared/policy.json max_bytes"
+    },
+    {
+      "name": "max URL length",
+      "group": "fetch policy",
+      "value": 2048,
+      "unit": "characters",
+      "source": "services/_shared/python/nexalink_fetch/safe.py MAX_URL"
+    },
+    {
+      "name": "vulnerable client response cap",
+      "group": "fetch policy",
+      "value": 2097152,
+      "unit": "bytes",
+      "source": "services/_shared/python/nexalink_fetch/clients.py MAX_BYTES"
+    },
+    {
+      "name": "refusal message",
+      "group": "fetch policy",
+      "value": "We couldn't fetch that URL.",
+      "source": "docs/contracts.md §11"
+    },
+    {
+      "name": "jobs at once per worker",
+      "group": "jobs",
+      "value": 1,
+      "unit": "jobs",
+      "source": "services/_shared/python/nexalink_worker/runtime.py (job lock)"
+    },
+    {
+      "name": "job timeout",
+      "group": "jobs",
+      "value": 15,
+      "unit": "s",
+      "source": "services/_shared/python/nexalink_worker/runtime.py JOB_TIMEOUT_S"
+    },
+    {
+      "name": "job timeout (Node worker)",
+      "group": "jobs",
+      "value": 15000,
+      "unit": "ms",
+      "source": "services/_shared/node/worker.js JOB_TIMEOUT_MS"
+    },
+    {
+      "name": "render limit",
+      "group": "jobs",
+      "value": 30,
+      "unit": "s",
+      "source": "services/export/worker/ops/_engine.py RENDER_LIMIT_S"
+    },
+    {
+      "name": "renderer fetch timeout",
+      "group": "jobs",
+      "value": 8,
+      "unit": "s",
+      "source": "services/export/worker/ops/_engine.py URLFetcher(timeout=8)"
+    },
+    {
+      "name": "metrics agent answer delay",
+      "group": "jobs",
+      "value": 2.5,
+      "unit": "s",
+      "source": "services/corpsim/service/app.py metrics_delay"
+    },
+    {
+      "name": "unlisted host archive answer delay",
+      "group": "jobs",
+      "value": 1.0,
+      "unit": "s",
+      "source": "services/ledger/service/app.py ARCHIVE_DELAY"
+    },
+    {
+      "name": "internal request body cap",
+      "group": "jobs",
+      "value": 4194304,
+      "unit": "bytes",
+      "source": "services/_shared/python/nexalink_common/httpd.py MAX_BODY"
+    },
+    {
+      "name": "solve timer",
+      "group": "completion",
+      "value": 2,
+      "unit": "s",
+      "source": "services/academy/academy/solve.py TIMER_SECONDS"
+    },
+    {
+      "name": "solve stream poll",
+      "group": "completion",
+      "value": 0.5,
+      "unit": "s",
+      "source": "services/academy/academy/solve.py STREAM_POLL_SECONDS"
+    },
+    {
+      "name": "solve stream keepalive",
+      "group": "completion",
+      "value": 15,
+      "unit": "s",
+      "source": "services/academy/academy/solve.py KEEPALIVE_SECONDS"
+    },
+    {
+      "name": "solve replay window",
+      "group": "completion",
+      "value": 600,
+      "unit": "s",
+      "source": "services/academy/academy/solve.py REPLAY_SECONDS"
+    },
+    {
+      "name": "solve streams per address",
+      "group": "completion",
+      "value": 20,
+      "unit": "connections",
+      "source": "services/gateway/nginx.conf limit_conn solve_streams"
+    },
+    {
+      "name": "reconciler interval",
+      "group": "completion",
+      "value": 30,
+      "unit": "s",
+      "source": "services/validator/validator/config.py RECONCILE_INTERVAL"
+    },
+    {
+      "name": "jobs kept",
+      "group": "completion",
+      "value": 4000,
+      "unit": "jobs",
+      "source": "services/validator/validator/store.py keep_jobs"
+    },
+    {
+      "name": "activity rows kept",
+      "group": "completion",
+      "value": 8000,
+      "unit": "rows",
+      "source": "services/validator/validator/store.py"
+    },
+    {
+      "name": "completion types",
+      "group": "completion",
+      "value": "value-disclosure, target-event, credential-use, callback, blind-use",
+      "source": "docs/contracts.md §10"
+    },
+    {
+      "name": "labs",
+      "group": "completion",
+      "value": 77,
+      "unit": "labs",
+      "source": "PLAN.md §4 (docs/lab-catalog.md lists the manifests)"
+    },
+    {
+      "name": "levels",
+      "group": "completion",
+      "value": "Beginner, Intermediate, Advanced, Very Hard, Insane",
+      "source": "docs/contracts.md §10"
+    },
+    {
+      "name": "lab test solve wait",
+      "group": "completion",
+      "value": 10,
+      "unit": "s",
+      "source": "tests/e2e/test_labs.py (TIMEOUT default)"
+    },
+    {
+      "name": "solution script time limit",
+      "group": "completion",
+      "value": 300,
+      "unit": "s",
+      "source": "tests/e2e/test_labs.py run_solution"
+    },
+    {
+      "name": "token value length",
+      "group": "values",
+      "value": 20,
+      "unit": "characters",
+      "source": "services/validator/validator/manifests.py ValueSpec.length"
+    },
+    {
+      "name": "blind value length",
+      "group": "values",
+      "value": 8,
+      "unit": "characters",
+      "source": "services/validator/validator/manifests.py"
+    },
+    {
+      "name": "value alphabet",
+      "group": "values",
+      "value": "base32, lower case",
+      "source": "services/validator/validator/rules.py ALPHABET"
+    },
+    {
+      "name": "access key id length",
+      "group": "values",
+      "value": 20,
+      "unit": "characters",
+      "source": "services/validator/validator/service.py (ASIA + 16)"
+    },
+    {
+      "name": "credential lifetime",
+      "group": "values",
+      "value": 3600,
+      "unit": "s",
+      "source": "services/validator/validator/service.py mint"
+    },
+    {
+      "name": "metadata token TTL range",
+      "group": "values",
+      "value": "1-21600",
+      "unit": "s",
+      "source": "services/imds/service/server.py put_token"
+    },
+    {
+      "name": "storage region",
+      "group": "values",
+      "value": "eu-west-2",
+      "source": "services/storage/service/sigv4.py REGION"
+    },
+    {
+      "name": "storage clock skew allowed",
+      "group": "values",
+      "value": 900,
+      "unit": "s",
+      "source": "services/storage/service/sigv4.py SKEW"
+    },
+    {
+      "name": "presigned URL lifetime",
+      "group": "values",
+      "value": 900,
+      "unit": "s",
+      "source": "services/storage/service/app.py PRESIGN_SECONDS"
+    },
+    {
+      "name": "presigned URL max lifetime",
+      "group": "values",
+      "value": 604800,
+      "unit": "s",
+      "source": "services/storage/service/sigv4.py MAX_PRESIGN"
+    },
+    {
+      "name": "scratch object max size",
+      "group": "values",
+      "value": 1048576,
+      "unit": "bytes",
+      "source": "services/storage/service/app.py MAX_PUT"
+    },
+    {
+      "name": "scratch objects max",
+      "group": "values",
+      "value": 50,
+      "unit": "objects",
+      "source": "services/storage/service/app.py MAX_SCRATCH"
+    },
+    {
+      "name": "exploit server files max",
+      "group": "attacker tools",
+      "value": 30,
+      "unit": "files",
+      "source": "services/outside/service/server.py MAX_FILES"
+    },
+    {
+      "name": "exploit file body max",
+      "group": "attacker tools",
+      "value": 65536,
+      "unit": "bytes",
+      "source": "services/outside/service/server.py"
+    },
+    {
+      "name": "callback log length",
+      "group": "attacker tools",
+      "value": 500,
+      "unit": "events",
+      "source": "services/outside/service/server.py CALLBACKS"
+    },
+    {
+      "name": "DNS query log length",
+      "group": "attacker tools",
+      "value": 500,
+      "unit": "queries",
+      "source": "services/outside/service/server.py DNS_LOG"
+    },
+    {
+      "name": "exploit access log length",
+      "group": "attacker tools",
+      "value": 300,
+      "unit": "requests",
+      "source": "services/outside/service/server.py ACCESS"
+    },
+    {
+      "name": "rebinding first answers default",
+      "group": "attacker tools",
+      "value": 1,
+      "unit": "queries",
+      "source": "services/outside/service/server.py resolve"
+    },
+    {
+      "name": "rebinding answer TTL",
+      "group": "attacker tools",
+      "value": 0,
+      "unit": "s",
+      "source": "services/outside/service/server.py resolve"
+    },
+    {
+      "name": "zone record TTL range",
+      "group": "attacker tools",
+      "value": "0-86400",
+      "unit": "s",
+      "source": "services/outside/service/server.py"
+    },
+    {
+      "name": "zone record types",
+      "group": "attacker tools",
+      "value": "A, AAAA, CNAME",
+      "source": "services/outside/service/server.py"
+    },
+    {
+      "name": "default password",
+      "group": "accounts",
+      "value": "NexaLink!2026",
+      "source": ".env.example NEXALINK_LAB_PASSWORD"
+    },
+    {
+      "name": "published accounts",
+      "group": "accounts",
+      "value": "maya.chen, leo.martins, omar.haddad, priya.nair",
+      "source": "services/web seed accounts"
+    },
+    {
+      "name": "session lifetime",
+      "group": "accounts",
+      "value": 8,
+      "unit": "h",
+      "source": "services/web/nexalink/config.py session_hours"
+    },
+    {
+      "name": "active API keys per user",
+      "group": "accounts",
+      "value": 10,
+      "unit": "keys",
+      "source": "services/web/nexalink/views/settings.py"
+    },
+    {
+      "name": "GraphQL batch max",
+      "group": "accounts",
+      "value": 20,
+      "unit": "operations",
+      "source": "services/web/nexalink/api/graphql.py MAX_BATCH"
+    },
+    {
+      "name": "SOAP timestamp skew",
+      "group": "accounts",
+      "value": 300,
+      "unit": "s",
+      "source": "services/web/nexalink/api/soap.py MAX_SKEW_S"
+    },
+    {
+      "name": "default lab mode",
+      "group": "accounts",
+      "value": "vulnerable",
+      "source": ".env.example NEXALINK_DEFAULT_MODE"
+    },
+    {
+      "name": "gateway memory limit",
+      "group": "resources",
+      "value": 64,
+      "unit": "MB",
+      "source": "docker-compose.yml gateway mem_limit"
+    },
+    {
+      "name": "web memory limit",
+      "group": "resources",
+      "value": 256,
+      "unit": "MB",
+      "source": "docker-compose.yml web mem_limit"
+    },
+    {
+      "name": "academy memory limit",
+      "group": "resources",
+      "value": 192,
+      "unit": "MB",
+      "source": "docker-compose.yml academy mem_limit"
+    },
+    {
+      "name": "validator memory limit",
+      "group": "resources",
+      "value": 160,
+      "unit": "MB",
+      "source": "docker-compose.yml validator mem_limit"
+    },
+    {
+      "name": "worker memory limit",
+      "group": "resources",
+      "value": 160,
+      "unit": "MB",
+      "source": "docker-compose.yml x-worker mem_limit (previews, hooks, feeds, connectors)"
+    },
+    {
+      "name": "imports memory limit",
+      "group": "resources",
+      "value": 192,
+      "unit": "MB",
+      "source": "docker-compose.yml imports mem_limit"
+    },
+    {
+      "name": "media memory limit",
+      "group": "resources",
+      "value": 128,
+      "unit": "MB",
+      "source": "docker-compose.yml media mem_limit"
+    },
+    {
+      "name": "export memory limit",
+      "group": "resources",
+      "value": 768,
+      "unit": "MB",
+      "source": "docker-compose.yml export mem_limit"
+    },
+    {
+      "name": "target memory limit",
+      "group": "resources",
+      "value": 96,
+      "unit": "MB",
+      "source": "docker-compose.yml x-target mem_limit (admin, corpsim, partners)"
+    },
+    {
+      "name": "ledger memory limit",
+      "group": "resources",
+      "value": 48,
+      "unit": "MB",
+      "source": "docker-compose.yml ledger mem_limit"
+    },
+    {
+      "name": "storage memory limit",
+      "group": "resources",
+      "value": 128,
+      "unit": "MB",
+      "source": "docker-compose.yml storage mem_limit"
+    },
+    {
+      "name": "imds memory limit",
+      "group": "resources",
+      "value": 64,
+      "unit": "MB",
+      "source": "docker-compose.yml imds mem_limit"
+    },
+    {
+      "name": "cache memory limit",
+      "group": "resources",
+      "value": 64,
+      "unit": "MB",
+      "source": "docker-compose.yml cache mem_limit"
+    },
+    {
+      "name": "outside memory limit",
+      "group": "resources",
+      "value": 128,
+      "unit": "MB",
+      "source": "docker-compose.yml outside mem_limit"
+    },
+    {
+      "name": "e2e memory limit",
+      "group": "resources",
+      "value": 768,
+      "unit": "MB",
+      "source": "docker-compose.yml e2e mem_limit"
+    },
+    {
+      "name": "default CPU limit",
+      "group": "resources",
+      "value": 0.5,
+      "unit": "CPUs",
+      "source": "docker-compose.yml x-hardening cpus"
+    },
+    {
+      "name": "default process limit",
+      "group": "resources",
+      "value": 128,
+      "unit": "processes",
+      "source": "docker-compose.yml x-hardening pids_limit"
+    },
+    {
+      "name": "worker /tmp size",
+      "group": "resources",
+      "value": 16,
+      "unit": "MB",
+      "source": "docker-compose.yml x-worker tmpfs"
+    },
+    {
+      "name": "memory at rest",
+      "group": "resources",
+      "value": 0.45,
+      "unit": "GB",
+      "source": "measured: docker stats over the 19 containers 2 minutes after ./nexalink up, 444-469 MiB (2026-12-24)"
+    }
+  ]
+}
