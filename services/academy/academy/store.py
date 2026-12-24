@@ -11,6 +11,7 @@ made in the other gunicorn process cannot slip in between that check and the wri
 """
 from __future__ import annotations
 
+import fcntl
 import sqlite3
 import threading
 from datetime import datetime, timezone
@@ -62,6 +63,25 @@ def _epoch(value) -> float | None:
     return (parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)).timestamp()
 
 
+def create_database(path: Path, schema: str) -> None:
+    """Switch the database to WAL and create `schema`, one process at a time.
+
+    Both gunicorn workers open the same new database at start. Switching it from the rollback journal to WAL needs an
+    exclusive lock, and when two connections ask for it at once SQLite refuses one straight away with "database is
+    locked" (waiting could deadlock, so the busy timeout does not apply). An exclusive lock on a file beside the
+    database lets one process create it while the others wait and then find it ready. On an existing database both
+    steps change nothing."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(f"{path}.create.lock", "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)   # released when the file closes, also if this process dies
+        db = sqlite3.connect(path, timeout=10)
+        try:
+            db.execute("PRAGMA journal_mode=WAL")
+            db.executescript(schema)
+        finally:
+            db.close()
+
+
 def cleared_markers(db: sqlite3.Connection) -> dict[str, sqlite3.Row]:
     return {row["lab_id"]: row for row in db.execute("SELECT * FROM progress_cleared")}
 
@@ -81,10 +101,8 @@ def solve_was_cleared(markers: dict, lab_id: str, generation, solved_at) -> bool
 class ProgressStore:
     def __init__(self, path: Path):
         self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
-        with self._connect() as db:
-            db.executescript(SCHEMA + CLEARED_SCHEMA)
+        create_database(self.path, SCHEMA + CLEARED_SCHEMA)
 
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self.path, timeout=10)

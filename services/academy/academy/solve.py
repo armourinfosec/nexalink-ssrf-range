@@ -31,7 +31,7 @@ from pathlib import Path
 
 from flask import Blueprint, Response, current_app, request, stream_with_context
 
-from .store import CLEARED_SCHEMA, cleared_markers, solve_was_cleared
+from .store import CLEARED_SCHEMA, cleared_markers, create_database, solve_was_cleared
 
 log = logging.getLogger("academy.solve")
 
@@ -103,9 +103,7 @@ class SolveStore:
 
     def __init__(self, path: Path):
         self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self._connect() as db:
-            db.executescript(SCHEMA + CLEARED_SCHEMA)
+        create_database(self.path, SCHEMA + CLEARED_SCHEMA)   # one process at a time, beside the progress store
 
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self.path, timeout=10)
