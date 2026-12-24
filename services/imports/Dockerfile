@@ -11,6 +11,7 @@ RUN apt-get update \
  && groupadd -g 10001 nexalink && useradd -u 10001 -g 10001 -M -d /tmp -s /usr/sbin/nologin nexalink
 COPY services/_shared/netinit.sh /usr/local/sbin/netinit
 COPY services/_shared/python /opt/nexalink/lib
+COPY services/_shared/policy.json /opt/nexalink/policy.json
 COPY services/imports/worker /opt/nexalink/worker
 COPY services/imports/tests /opt/nexalink/tests
 WORKDIR /opt/nexalink

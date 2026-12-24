@@ -16,6 +16,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  && pip install weasyprint==70.0 playwright==1.66.1 \
  && rm -rf /root/.cache
+COPY services/_shared/policy.json /opt/nexalink/policy.json
 COPY services/export/worker /opt/nexalink/worker
 COPY services/export/tests /opt/nexalink/tests
 WORKDIR /opt/nexalink

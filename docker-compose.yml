@@ -38,14 +38,14 @@ x-worker: &worker
 
 x-worker-env: &worker-env
   <<: *nets
-  VALIDATOR_OBSERVER_URL: http://validator:7101
+  VALIDATOR_OBSERVER_URL: http://${APP_NET:-172.31.92}.30:7101
   NEXALINK_DEFAULT_MODE: ${NEXALINK_DEFAULT_MODE:-vulnerable}
   SERVICE_KEY: ${SERVICE_KEY:?run ./nexalink up to create .env}
   OBSERVER_TOKEN: ${OBSERVER_TOKEN:?run ./nexalink up to create .env}
 
 x-target-env: &target-env
   <<: *nets
-  VALIDATOR_CONTROL_URL: http://validator:7100
+  VALIDATOR_CONTROL_URL: http://${CONTROL_NET:-172.31.94}.31:7100
   TARGET_TOKEN: ${TARGET_TOKEN:?run ./nexalink up to create .env}
   TARGET_CONTROL_KEY: ${TARGET_CONTROL_KEY:?run ./nexalink up to create .env}
 
@@ -77,6 +77,101 @@ services:
       interval: 10s
       timeout: 3s
       retries: 5
+
+  # ---- NexaLink, the training dashboard and the judge ------------------------------------------------------------
+  web:
+    <<: *hardening
+    build: {context: ., dockerfile: services/web/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/web:1.0
+    user: "10001:10001"
+    mem_limit: 256m
+    cpus: 1.0
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev,mode=1777
+    volumes:
+      - web-data:/data
+    environment:
+      <<: *nets
+      WEB_SECRET_KEY: ${WEB_SECRET_KEY:?}
+      SERVICE_KEY: ${SERVICE_KEY:?}
+      LAB_CONTROL_TOKEN: ${LAB_CONTROL_TOKEN:?}
+      REDIS_WEB_PASSWORD: ${REDIS_WEB_PASSWORD:?}
+      NEXALINK_LAB_PASSWORD: ${NEXALINK_LAB_PASSWORD:-NexaLink!2026}
+      OPS_PLATFORM_PASSWORD: ${OPS_PLATFORM_PASSWORD:?}
+      NEXALINK_DEFAULT_MODE: ${NEXALINK_DEFAULT_MODE:-vulnerable}
+    networks:
+      front: {ipv4_address: "${FRONT_NET:-172.31.91}.20"}
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.20"}
+      control: {ipv4_address: "${CONTROL_NET:-172.31.94}.20"}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; urllib.request.urlopen('http://'+os.environ['FRONT_NET']+'.20:8000/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  academy:
+    <<: *hardening
+    build: {context: ., dockerfile: services/academy/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/academy:1.0
+    user: "10001:10001"
+    mem_limit: 192m
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev,mode=1777
+    volumes:
+      - academy-data:/data
+    environment:
+      <<: *nets
+      ACADEMY_SECRET_KEY: ${ACADEMY_SECRET_KEY:?}
+      ACADEMY_TOKEN: ${ACADEMY_TOKEN:?}
+      OUTSIDE_TOKEN: ${OUTSIDE_TOKEN:?}
+      VALIDATOR_URL: http://${CONTROL_NET:-172.31.94}.31:7100
+      OUTSIDE_URL: http://${CONTROL_NET:-172.31.94}.45:7300
+      PUBLIC_APP_URL: http://${BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-9080}
+      NEXALINK_LAB_PASSWORD: ${NEXALINK_LAB_PASSWORD:-NexaLink!2026}
+    networks:
+      front: {ipv4_address: "${FRONT_NET:-172.31.91}.30"}
+      control: {ipv4_address: "${CONTROL_NET:-172.31.94}.30"}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; urllib.request.urlopen('http://'+os.environ['FRONT_NET']+'.30:8100/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  validator:
+    <<: *hardening
+    build: {context: ., dockerfile: services/validator/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/validator:1.0
+    user: "10001:10001"
+    mem_limit: 160m
+    tmpfs:
+      - /tmp:size=8m,noexec,nosuid,nodev,mode=1777
+    volumes:
+      - validator-data:/data
+    environment:
+      <<: *nets
+      NEXALINK_DEFAULT_MODE: ${NEXALINK_DEFAULT_MODE:-vulnerable}
+      OBSERVER_TOKEN: ${OBSERVER_TOKEN:?}
+      ACADEMY_TOKEN: ${ACADEMY_TOKEN:?}
+      TARGET_TOKEN: ${TARGET_TOKEN:?}
+      TARGET_CONTROL_KEY: ${TARGET_CONTROL_KEY:?}
+      OUTSIDE_TOKEN: ${OUTSIDE_TOKEN:?}
+      LAB_CONTROL_TOKEN: ${LAB_CONTROL_TOKEN:?}
+      REDIS_VALIDATOR_PASSWORD: ${REDIS_VALIDATOR_PASSWORD:?}
+      CONTROL_KEY_PREVIEWS: ${CONTROL_KEY_PREVIEWS:?}
+      CONTROL_KEY_HOOKS: ${CONTROL_KEY_HOOKS:?}
+      CONTROL_KEY_IMPORTS: ${CONTROL_KEY_IMPORTS:?}
+      CONTROL_KEY_FEEDS: ${CONTROL_KEY_FEEDS:?}
+      CONTROL_KEY_CONNECTORS: ${CONTROL_KEY_CONNECTORS:?}
+      CONTROL_KEY_MEDIA: ${CONTROL_KEY_MEDIA:?}
+      CONTROL_KEY_EXPORT: ${CONTROL_KEY_EXPORT:?}
+    networks:
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.30"}
+      control: {ipv4_address: "${CONTROL_NET:-172.31.94}.31"}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,urllib.request; urllib.request.urlopen('http://'+os.environ['CONTROL_NET']+'.31:7100/healthz', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
 
   # ---- fetch workers (the SSRF surface) ------------------------------------------------------------------------
   previews:
@@ -161,6 +256,51 @@ services:
       inet: {ipv4_address: "${INET_NET:-203.0.113}.107"}
 
   # ---- the company's internal network ---------------------------------------------------------------------------
+  admin:
+    <<: *target
+    build: {context: ., dockerfile: services/admin/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/admin:1.0
+    environment: {<<: *target-env}
+    networks:
+      corpnet:
+        ipv4_address: "${CORP_NET:-172.31.93}.20"
+        aliases: [admin.nexalink.internal]
+      control: {ipv4_address: "${CONTROL_NET:-172.31.94}.40"}
+
+  corpsim:
+    <<: *target
+    build: {context: ., dockerfile: services/corpsim/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/corpsim:1.0
+    environment: {<<: *target-env}
+    networks:
+      corpnet:
+        ipv4_address: "${CORP_NET:-172.31.93}.30"
+        aliases: [config.nexalink.internal, wiki.nexalink.internal, ci.nexalink.internal, metrics.nexalink.internal]
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.40"}
+      control: {ipv4_address: "${CONTROL_NET:-172.31.94}.41"}
+
+  ledger:
+    <<: *target
+    build: {context: ., dockerfile: services/ledger/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/ledger:1.0
+    mem_limit: 48m
+    environment: {<<: *target-env}
+    networks:
+      corpnet: {ipv4_address: "${CORP_NET:-172.31.93}.187"}
+      control: {ipv4_address: "${CONTROL_NET:-172.31.94}.42"}
+
+  storage:
+    <<: *target
+    build: {context: ., dockerfile: services/storage/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/storage:1.0
+    mem_limit: 128m
+    environment: {<<: *target-env}
+    networks:
+      front: {ipv4_address: "${FRONT_NET:-172.31.91}.50"}
+      corpnet:
+        ipv4_address: "${CORP_NET:-172.31.93}.50"
+        aliases: [storage.nexalink.internal]
+      control: {ipv4_address: "${CONTROL_NET:-172.31.94}.44"}
   imds:
     <<: *target
     build: {context: ., dockerfile: services/imds/Dockerfile, network: "${BUILD_NETWORK:-host}"}
@@ -199,12 +339,41 @@ services:
     mem_limit: 128m
     environment:
       <<: *nets
-      VALIDATOR_CONTROL_URL: http://validator:7100
+      VALIDATOR_CONTROL_URL: http://${CONTROL_NET:-172.31.94}.31:7100
       TARGET_TOKEN: ${TARGET_TOKEN:?}
       OUTSIDE_TOKEN: ${OUTSIDE_TOKEN:?}
     networks:
       inet: {ipv4_address: "${INET_NET:-203.0.113}.10"}
       control: {ipv4_address: "${CONTROL_NET:-172.31.94}.45"}
+
+  partners:
+    <<: *target
+    build: {context: ., dockerfile: services/partners/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/partners:1.0
+    environment: {<<: *nets}
+    networks:
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.30"}
+
+  # ---- tests only: a learner's position (gateway only) ------------------------------------------------------------
+  e2e:
+    <<: *hardening
+    profiles: [test]
+    build: {context: ., dockerfile: tests/e2e/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/e2e:1.0
+    restart: "no"
+    user: "10001:10001"
+    mem_limit: 768m
+    pids_limit: 256
+    cpus: 1.0
+    tmpfs:
+      - /tmp:size=256m,nosuid,nodev,mode=1777
+    environment:
+      APP_URL: http://gateway:8080
+      ACADEMY_URL: http://gateway:8090
+      NEXALINK_LAB_PASSWORD: ${NEXALINK_LAB_PASSWORD:-NexaLink!2026}
+      HOME: /tmp
+    networks:
+      front: {ipv4_address: "${FRONT_NET:-172.31.91}.90"}
 
 networks:
   edge:
@@ -236,3 +405,8 @@ networks:
     <<: *isolated
     ipam:
       config: [{subnet: "${INET_NET:-203.0.113}.0/24"}]
+
+volumes:
+  web-data:
+  academy-data:
+  validator-data:

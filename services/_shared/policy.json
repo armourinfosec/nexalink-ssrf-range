@@ -1,1 +1,25 @@
-{}
+{
+  "_comment": "NexaLink's one destination policy for server-side requests (PLAN 5.0), read by nexalink_fetch (Python), safe-fetch.js (Node) and SafeFetch.php (PHP). ${INET_NET} is replaced from the environment. Inside the range the simulated internet is a documentation block, so it is named here instead of 'global unicast addresses only'; NexaLink's own addresses on it are denied. Everything else (loopback, RFC 1918, link-local including 169.254.169.254, CGNAT, unspecified, multicast, reserved, every IPv6 range after unwrapping) is refused.",
+  "schemes": ["http", "https"],
+  "ports": [80, 443, 8080],
+  "allow_networks": ["${INET_NET}.0/24"],
+  "deny_addresses": [
+    "${INET_NET}.40",
+    "${INET_NET}.101", "${INET_NET}.102", "${INET_NET}.103", "${INET_NET}.104",
+    "${INET_NET}.105", "${INET_NET}.106", "${INET_NET}.107"
+  ],
+  "max_redirects": 3,
+  "connect_timeout_s": 5,
+  "total_timeout_s": 10,
+  "max_bytes": 2097152,
+  "content_types": {
+    "image": ["image/"],
+    "feed": ["application/rss+xml", "application/atom+xml", "application/xml", "text/xml", "application/rdf+xml", "application/feed+json"],
+    "json": ["application/json", "application/ld+json", "text/json"],
+    "csv": ["text/csv", "text/plain", "application/csv", "application/vnd.ms-excel"],
+    "calendar": ["text/calendar", "text/plain"],
+    "html": ["text/html", "application/xhtml+xml"],
+    "document": [],
+    "generic": []
+  }
+}

@@ -9,6 +9,7 @@ declare(strict_types=1);
 require '/opt/nexalink/lib/Http.php';
 require '/opt/nexalink/lib/Worker.php';
 require '/opt/nexalink/lib/SafeFetch.php';
+require '/opt/nexalink/lib/Clients.php';
 foreach (glob(__DIR__ . '/*.php') as $file) {
     if (basename($file) !== 'server.php') {
         require_once $file;
