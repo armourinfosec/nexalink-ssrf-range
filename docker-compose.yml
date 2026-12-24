@@ -1,0 +1,238 @@
+# NexaLink SSRF Range: INTENTIONALLY VULNERABLE training environment.
+# Only the gateway publishes ports, on ${BIND_ADDRESS:-127.0.0.1}. Every other network is internal and isolated
+# (no host address, no route out). See docs/architecture.md and docs/security-model.md.
+name: nexalink-ssrf-range
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  pids_limit: 128
+  cpus: 0.5
+  ulimits:
+    nofile: {soft: 1024, hard: 1024}
+  dns: ["${INET_NET:-203.0.113}.10"]
+  logging:
+    driver: json-file
+    options: {max-size: "2m", max-file: "2"}
+
+x-nets: &nets
+  APP_NET: ${APP_NET:-172.31.92}
+  CORP_NET: ${CORP_NET:-172.31.93}
+  CONTROL_NET: ${CONTROL_NET:-172.31.94}
+  INET_NET: ${INET_NET:-203.0.113}
+  FRONT_NET: ${FRONT_NET:-172.31.91}
+
+# Workers start as root for services/_shared/netinit.sh only (metadata DNAT rule), which then drops to an
+# unprivileged user with no capabilities, an empty bounding set and no_new_privs before the server starts.
+x-worker: &worker
+  <<: *hardening
+  user: "0:0"
+  cap_add: [NET_ADMIN, SETUID, SETGID, SETPCAP]
+  mem_limit: 160m
+  tmpfs:
+    - /tmp:size=16m,noexec,nosuid,nodev,mode=1777
+    - /run/nexalink:size=1m,noexec,nosuid,nodev,mode=0750,uid=10001,gid=10001
+  stop_grace_period: 3s
+
+x-worker-env: &worker-env
+  <<: *nets
+  VALIDATOR_OBSERVER_URL: http://validator:7101
+  NEXALINK_DEFAULT_MODE: ${NEXALINK_DEFAULT_MODE:-vulnerable}
+  SERVICE_KEY: ${SERVICE_KEY:?run ./nexalink up to create .env}
+  OBSERVER_TOKEN: ${OBSERVER_TOKEN:?run ./nexalink up to create .env}
+
+x-target-env: &target-env
+  <<: *nets
+  VALIDATOR_CONTROL_URL: http://validator:7100
+  TARGET_TOKEN: ${TARGET_TOKEN:?run ./nexalink up to create .env}
+  TARGET_CONTROL_KEY: ${TARGET_CONTROL_KEY:?run ./nexalink up to create .env}
+
+x-target: &target
+  <<: *hardening
+  user: "10001:10001"
+  mem_limit: 96m
+  tmpfs:
+    - /tmp:size=8m,noexec,nosuid,nodev,mode=1777
+
+services:
+  gateway:
+    <<: *hardening
+    build: {context: ., dockerfile: services/gateway/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/gateway:1.0
+    user: "101:101"
+    mem_limit: 64m
+    pids_limit: 64
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev,mode=1777
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${APP_PORT-9080}:8080"
+      - "${BIND_ADDRESS:-127.0.0.1}:${DASHBOARD_PORT-9090}:8090"
+    networks:
+      edge: {ipv4_address: "${EDGE_NET:-172.31.90}.10"}
+      front: {ipv4_address: "${FRONT_NET:-172.31.91}.10"}
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/gateway-health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # ---- fetch workers (the SSRF surface) ------------------------------------------------------------------------
+  previews:
+    <<: *worker
+    build: {context: ., dockerfile: services/previews/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/previews:1.0
+    environment: {<<: *worker-env, CONTROL_KEY: "${CONTROL_KEY_PREVIEWS:?}"}
+    networks:
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.101"}
+      corpnet: {ipv4_address: "${CORP_NET:-172.31.93}.101"}
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.101"}
+
+  hooks:
+    <<: *worker
+    build: {context: ., dockerfile: services/hooks/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/hooks:1.0
+    environment: {<<: *worker-env, CONTROL_KEY: "${CONTROL_KEY_HOOKS:?}"}
+    networks:
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.102"}
+      corpnet: {ipv4_address: "${CORP_NET:-172.31.93}.102"}
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.102"}
+
+  imports:
+    <<: *worker
+    build: {context: ., dockerfile: services/imports/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/imports:1.0
+    mem_limit: 192m
+    environment: {<<: *worker-env, CONTROL_KEY: "${CONTROL_KEY_IMPORTS:?}"}
+    networks:
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.103"}
+      corpnet: {ipv4_address: "${CORP_NET:-172.31.93}.103"}
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.103"}
+
+  feeds:
+    <<: *worker
+    build: {context: ., dockerfile: services/feeds/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/feeds:1.0
+    environment: {<<: *worker-env, CONTROL_KEY: "${CONTROL_KEY_FEEDS:?}"}
+    networks:
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.104"}
+      corpnet: {ipv4_address: "${CORP_NET:-172.31.93}.104"}
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.104"}
+
+  connectors:
+    <<: *worker
+    build: {context: ., dockerfile: services/connectors/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/connectors:1.0
+    environment: {<<: *worker-env, CONTROL_KEY: "${CONTROL_KEY_CONNECTORS:?}"}
+    networks:
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.105"}
+      corpnet: {ipv4_address: "${CORP_NET:-172.31.93}.105"}
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.105"}
+
+  media:
+    <<: *worker
+    build: {context: ., dockerfile: services/media/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/media:1.0
+    mem_limit: 128m
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid,nodev,mode=1777
+      - /run/nexalink:size=1m,noexec,nosuid,nodev,mode=0750,uid=33,gid=33
+    environment: {<<: *worker-env, CONTROL_KEY: "${CONTROL_KEY_MEDIA:?}"}
+    networks:
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.106"}
+      corpnet: {ipv4_address: "${CORP_NET:-172.31.93}.106"}
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.106"}
+
+  export:
+    <<: *worker
+    build: {context: ., dockerfile: services/export/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/export:1.0
+    mem_limit: 768m
+    pids_limit: 256
+    cpus: 1.0
+    tmpfs:
+      - /tmp:size=128m,nosuid,nodev,mode=1777
+      - /run/nexalink:size=1m,noexec,nosuid,nodev,mode=0750,uid=10001,gid=10001
+    environment: {<<: *worker-env, CONTROL_KEY: "${CONTROL_KEY_EXPORT:?}"}
+    networks:
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.107"}
+      corpnet: {ipv4_address: "${CORP_NET:-172.31.93}.107"}
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.107"}
+
+  # ---- the company's internal network ---------------------------------------------------------------------------
+  imds:
+    <<: *target
+    build: {context: ., dockerfile: services/imds/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/imds:1.0
+    mem_limit: 64m
+    environment: {<<: *target-env}
+    networks:
+      corpnet: {ipv4_address: "${CORP_NET:-172.31.93}.40"}
+      control: {ipv4_address: "${CONTROL_NET:-172.31.94}.43"}
+
+  cache:
+    <<: *hardening
+    build: {context: ., dockerfile: services/cache/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/cache:1.0
+    user: "999:1000"
+    mem_limit: 64m
+    pids_limit: 32
+    tmpfs:
+      - /data:size=8m,noexec,nosuid,nodev,mode=0700,uid=999,gid=1000
+      - /tmp:size=1m,noexec,nosuid,nodev,mode=1777
+    environment:
+      <<: *nets
+      REDIS_WEB_PASSWORD: ${REDIS_WEB_PASSWORD:?}
+      REDIS_VALIDATOR_PASSWORD: ${REDIS_VALIDATOR_PASSWORD:?}
+    networks:
+      corpnet:
+        ipv4_address: "${CORP_NET:-172.31.93}.60"
+        aliases: [cache.nexalink.internal]
+      appnet: {ipv4_address: "${APP_NET:-172.31.92}.60"}
+
+  # ---- the simulated internet -------------------------------------------------------------------------------------
+  outside:
+    <<: *target
+    build: {context: ., dockerfile: services/outside/Dockerfile, network: "${BUILD_NETWORK:-host}"}
+    image: nexalink-ssrf-range/outside:1.0
+    mem_limit: 128m
+    environment:
+      <<: *nets
+      VALIDATOR_CONTROL_URL: http://validator:7100
+      TARGET_TOKEN: ${TARGET_TOKEN:?}
+      OUTSIDE_TOKEN: ${OUTSIDE_TOKEN:?}
+    networks:
+      inet: {ipv4_address: "${INET_NET:-203.0.113}.10"}
+      control: {ipv4_address: "${CONTROL_NET:-172.31.94}.45"}
+
+networks:
+  edge:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    ipam:
+      config: [{subnet: "${EDGE_NET:-172.31.90}.0/24"}]
+  front: &isolated
+    internal: true
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+    ipam:
+      config: [{subnet: "${FRONT_NET:-172.31.91}.0/24"}]
+  appnet:
+    <<: *isolated
+    ipam:
+      config: [{subnet: "${APP_NET:-172.31.92}.0/24"}]
+  corpnet:
+    <<: *isolated
+    ipam:
+      config: [{subnet: "${CORP_NET:-172.31.93}.0/24"}]
+  control:
+    <<: *isolated
+    ipam:
+      config: [{subnet: "${CONTROL_NET:-172.31.94}.0/24"}]
+  inet:
+    <<: *isolated
+    ipam:
+      config: [{subnet: "${INET_NET:-203.0.113}.0/24"}]

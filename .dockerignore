@@ -1,0 +1,14 @@
+# Build context is app/; each image copies only its own service folder, services/_shared and labs/.
+.git
+.env
+.env.*
+!.env.example
+**/__pycache__
+**/*.pyc
+**/node_modules
+**/.pytest_cache
+shots/
+reports/
+test-results/
+**/.shots/
+services/export/.cache/

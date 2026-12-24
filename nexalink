@@ -1,0 +1,321 @@
+#!/usr/bin/env bash
+# NexaLink SSRF Range: helper commands.
+#
+#   ./nexalink up [address]             build images and start the range on 127.0.0.1, or on one of this
+#                                       machine's IPv4 addresses for a trusted lab network (this run only)
+#   ./nexalink stop                     stop containers but keep them and their data
+#   ./nexalink down                     stop and REMOVE containers, networks, volumes and range images
+#   ./nexalink status                   show container status and URLs
+#   ./nexalink logs [service]           follow logs
+#   ./nexalink reset [lab-id|all]       restore one lab (or every lab and all NexaLink data)
+#   ./nexalink mode <lab-id|all> <vulnerable|secure>   switch labs between the two builds
+#   ./nexalink test                     run every test suite in a separate, throwaway copy of the range
+#
+# INTENTIONALLY VULNERABLE TRAINING ENVIRONMENT. NexaLink contains deliberate server-side request forgery
+# vulnerabilities. It runs on 127.0.0.1 by default; another address makes it reachable by every machine that can
+# reach that address, so use one only on a trusted, isolated network.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+PROJECT="nexalink-ssrf-range"
+compose() { docker compose "$@"; }
+
+random_hex() { head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n'; }
+
+ensure_env() {
+  if [ ! -f .env ]; then
+    cp .env.example .env
+    local key
+    for key in $(grep -E '^[A-Z0-9_]+=change-me$' .env | cut -d= -f1); do
+      sed -i "s/^${key}=change-me$/${key}=$(random_hex)/" .env
+    done
+    echo "Created .env with random internal secrets."
+  fi
+  set -a
+  # shellcheck disable=SC1091
+  . ./.env
+  set +a
+  case "${BIND_ADDRESS:-127.0.0.1}" in
+    127.0.0.1|localhost) ;;
+    *) echo "WARNING: BIND_ADDRESS=${BIND_ADDRESS} exposes an INTENTIONALLY VULNERABLE application beyond this machine." >&2 ;;
+  esac
+}
+
+# The address `up` binds to, for this run only: it reaches compose as BIND_ADDRESS in the environment and is
+# never written to .env or any other file. Prints the address, or exits 2 with a one-line reason.
+resolve_bind_address() {
+  local addr="${1:-}" octet
+  case "$addr" in
+    ""|127.0.0.1|localhost) echo "127.0.0.1"; return 0 ;;
+    0.0.0.0)
+      echo "Refusing 0.0.0.0 (every interface): name one of this machine's LAN addresses instead (ip -4 -o addr show)." >&2
+      exit 2 ;;
+  esac
+  if ! [[ "$addr" =~ ^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})$ ]]; then
+    echo "Not an IPv4 address: '$addr' (hostnames are not accepted; use one of this machine's IPv4 addresses)." >&2
+    exit 2
+  fi
+  for octet in "${BASH_REMATCH[@]:1}"; do
+    if [ "$((10#$octet))" -gt 255 ]; then
+      echo "Not an IPv4 address: '$addr' (each part must be 0-255)." >&2
+      exit 2
+    fi
+  done
+  if ! command -v ip >/dev/null 2>&1 \
+     || ! ip -4 -o addr show 2>/dev/null | awk '{print $4}' | cut -d/ -f1 | grep -qxF "$addr"; then
+    echo "$addr is not an address of this machine (see: ip -4 -o addr show)." >&2
+    exit 2
+  fi
+  echo "$addr"
+}
+
+# Address and port of the running range, read from the running gateway (never from a file).
+running_endpoint() {  # running_endpoint <container port> -> address:port, empty when not running
+  compose port gateway "$1" 2>/dev/null | head -n 1
+}
+
+check_docker() {
+  if ! command -v docker >/dev/null 2>&1; then
+    echo "Docker is required: https://docs.docker.com/engine/install/" >&2
+    exit 2
+  fi
+  local version major
+  version="$(docker version --format '{{.Server.Version}}' 2>/dev/null || echo 0)"
+  major="${version%%.*}"
+  if ! [ "${major:-0}" -ge 28 ] 2>/dev/null; then
+    echo "Docker Engine 28 or newer is required (isolated internal network gateway). Found: ${version}" >&2
+    exit 2
+  fi
+  if ! docker compose version >/dev/null 2>&1; then
+    echo "The Docker Compose plugin is required (docker compose)." >&2
+    exit 2
+  fi
+}
+
+# Refuse to start when one of the range's subnets is already used by another Docker network or a host route
+# (a VPN, another range). check_subnets <project> <prefix>...
+check_subnets() {
+  local project="$1" prefix net subnet clash=""
+  shift
+  local others own_bridges routes
+  others="$(docker network ls -q 2>/dev/null | while read -r net; do
+              docker network inspect "$net" --format '{{.Name}} {{range .IPAM.Config}}{{.Subnet}} {{end}}' 2>/dev/null
+            done | grep -v "^${project}_" || true)"
+  # host routes, minus the ones of this project's own bridges (its edge network while it runs)
+  own_bridges="$(docker network ls -q --no-trunc --filter "label=com.docker.compose.project=${project}" 2>/dev/null \
+                 | cut -c1-12 | sed 's/^/br-/')"
+  routes="$(ip -4 route show 2>/dev/null | awk '{dev=""; for (i=1;i<NF;i++) if ($i=="dev") dev=$(i+1); print $1, dev}' || true)"
+  for net in $own_bridges; do
+    routes="$(printf '%s\n' "$routes" | awk -v b="$net" '$2 != b')"
+  done
+  for prefix in "$@"; do
+    subnet="${prefix}.0/24"
+    if printf '%s\n' "$others" | grep -qF " ${subnet} "; then
+      clash="${clash} ${subnet} ($(printf '%s\n' "$others" | grep -F " ${subnet} " | awk '{print $1}' | head -n1))"
+    elif printf '%s\n' "$routes" | awk '{print $1}' | grep -qxF "$subnet"; then
+      clash="${clash} ${subnet} (a host route)"
+    fi
+  done
+  if [ -n "$clash" ]; then
+    echo "Subnet already in use:${clash}. Change EDGE_NET, FRONT_NET, APP_NET, CORP_NET, CONTROL_NET or INET_NET in .env." >&2
+    exit 2
+  fi
+}
+
+check_ports() {
+  local port
+  for port in "${APP_PORT:-9080}" "${DASHBOARD_PORT:-9090}"; do
+    if command -v ss >/dev/null 2>&1 && ss -ltnH "sport = :${port}" 2>/dev/null | grep -q . \
+       && ! compose ps --status running --services 2>/dev/null | grep -qx gateway; then
+      echo "Port ${port} is already in use on this machine. Free it or change APP_PORT / DASHBOARD_PORT in .env." >&2
+      exit 2
+    fi
+  done
+}
+
+wait_ready() {
+  local app="http://${BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-9080}"
+  local academy="http://${BIND_ADDRESS:-127.0.0.1}:${DASHBOARD_PORT:-9090}"
+  printf 'Waiting for NexaLink and the SSRF Range dashboard'
+  for _ in $(seq 1 150); do
+    if curl -fsS -o /dev/null "${app}/healthz" 2>/dev/null && curl -fsS -o /dev/null "${academy}/healthz" 2>/dev/null; then
+      echo " ready."
+      return 0
+    fi
+    printf '.'
+    sleep 2
+  done
+  echo
+  echo "Services did not become ready. Check: ./nexalink logs" >&2
+  return 1
+}
+
+print_urls() {
+  local app dashboard address
+  app="$(running_endpoint 8080)"
+  dashboard="$(running_endpoint 8090)"
+  [ -n "$app" ] || app="${BIND_ADDRESS:-127.0.0.1}:${APP_PORT:-9080}"
+  [ -n "$dashboard" ] || dashboard="${BIND_ADDRESS:-127.0.0.1}:${DASHBOARD_PORT:-9090}"
+  address="${app%:*}"
+  if [ "$address" = "127.0.0.1" ]; then
+    printf '\n  !! INTENTIONALLY VULNERABLE TRAINING ENVIRONMENT: keep it on 127.0.0.1, never expose it. !!\n'
+  else
+    remote_warning "$address"
+  fi
+  cat <<EOF
+
+  NexaLink (business application):     http://${app}
+  SSRF Range (training dashboard):     http://${dashboard}
+  Accounts: maya.chen, leo.martins, omar.haddad (Larkspur Logistics), priya.nair (Bluefin Analytics)
+            password: ${NEXALINK_LAB_PASSWORD:-NexaLink!2026}
+  Reset a lab:                    ./nexalink reset <lab-id>   (or: ./nexalink reset all)
+  Patched build for a lab:        ./nexalink mode <lab-id|all> secure
+  Stop and remove everything:     ./nexalink down
+
+EOF
+}
+
+remote_warning() {
+  cat <<EOF
+
+  !! WARNING: the INTENTIONALLY VULNERABLE range is bound to $1, not 127.0.0.1.
+  !! Every machine that can reach $1 can exploit it. Use this only on a trusted, isolated lab network.
+  !! Run ./nexalink up (no address) to return it to 127.0.0.1.
+EOF
+}
+
+known_lab() { [ -f "labs/$1/lab-manifest.yaml" ]; }
+
+validator_cli() { compose exec -T validator python -m validator.cli "$@"; }
+
+do_reset() {
+  local target="${1:-all}"
+  if [ "$target" = "all" ]; then
+    validator_cli reset all
+    echo "Every lab and all NexaLink data restored. Dashboard progress is kept (clear it on the Progress page)."
+  else
+    if ! known_lab "$target"; then
+      echo "Unknown lab id: $target (see labs/)" >&2
+      exit 2
+    fi
+    validator_cli reset "$target"
+    echo "Lab $target restored. Dashboard progress is kept."
+  fi
+}
+
+do_mode() {
+  local target="${1:-}" mode="${2:-}"
+  case "$mode" in vulnerable|secure) ;; *) echo "Usage: ./nexalink mode <lab-id|all> <vulnerable|secure>" >&2; exit 2 ;; esac
+  if [ "$target" != "all" ] && ! known_lab "$target"; then
+    echo "Unknown lab id: $target (see labs/)" >&2
+    exit 2
+  fi
+  validator_cli mode "$target" "$mode"
+  echo "Lab(s) $target now run the $mode build."
+}
+
+# A second, disposable copy of the range for tests: its own project name, subnets, volumes and random
+# localhost ports, so a running range and its progress are never touched.
+ISO_PROJECT="${TEST_PROJECT:-nexalink-ssrf-test}"
+iso() { docker compose -p "$ISO_PROJECT" "$@"; }
+
+run_isolated_image() {  # run_isolated_image <image> [-u uid] [-v host:container:ro] [-e VAR=value] [--dns ip] [--sysctl k=v] <command...>
+  local image="$1"; shift
+  local user="10001:10001" extra=()
+  while :; do
+    case "${1:-}" in
+      -u) user="$2"; shift 2 ;;
+      -v|-e|--dns|--sysctl) extra+=("$1" "$2"); shift 2 ;;
+      *) break ;;
+    esac
+  done
+  docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+    --user "$user" --pids-limit 256 --memory 768m --entrypoint "" \
+    --tmpfs "/tmp:size=128m,mode=1777" -e HOME=/tmp "${extra[@]}" \
+    "$image" "$@"
+}
+
+cmd="${1:-help}"
+shift || true
+case "$cmd" in
+  up)
+    address="$(resolve_bind_address "${1:-}")" || exit 2   # refused before anything is built or started
+    check_docker
+    ensure_env
+    export BIND_ADDRESS="$address"                        # this run only; wins over .env
+    check_subnets "$PROJECT" "$EDGE_NET" "$FRONT_NET" "$APP_NET" "$CORP_NET" "$CONTROL_NET" "$INET_NET"
+    check_ports
+    compose build
+    compose up -d --remove-orphans
+    wait_ready
+    print_urls
+    ;;
+  down)
+    compose --profile "*" down --volumes --remove-orphans --rmi all
+    echo "Environment removed (containers, networks, volumes and range images)."
+    ;;
+  stop)
+    compose --profile "*" stop
+    ;;
+  status)
+    ensure_env >/dev/null
+    compose ps
+    print_urls
+    ;;
+  logs)
+    compose logs -f "$@"
+    ;;
+  reset)
+    ensure_env >/dev/null
+    do_reset "${1:-all}"
+    ;;
+  mode)
+    ensure_env >/dev/null
+    do_mode "${1:-}" "${2:-}"
+    ;;
+  test)
+    check_docker
+    ensure_env
+    export BIND_ADDRESS=127.0.0.1    # the disposable copy always runs on loopback with random ports
+    export EDGE_NET=172.31.100 FRONT_NET=172.31.101 APP_NET=172.31.102 CORP_NET=172.31.103 \
+           CONTROL_NET=172.31.104 INET_NET=198.51.100 APP_PORT="" DASHBOARD_PORT=""
+    check_subnets "$ISO_PROJECT" "$EDGE_NET" "$FRONT_NET" "$APP_NET" "$CORP_NET" "$CONTROL_NET" "$INET_NET"
+    compose --profile "*" build
+    SUMMARY_DIR="$(mktemp -d "${TMPDIR:-/tmp}/nexalink-test.XXXXXX")"
+    trap 'echo "== Removing the test environment"; iso --profile "*" down --volumes --remove-orphans >/dev/null 2>&1 || true; rm -rf "$SUMMARY_DIR"' EXIT
+    RESULTS="$SUMMARY_DIR/results.jsonl"
+    : > "$RESULTS"
+    # run_suite <name> <kind> <command...>: runs one suite, shows its output, and records its counts
+    # (kind: pytest, unittest, result, node, tap or command; see tools/test_summary.py).
+    run_suite() {
+      local name="$1" kind="$2" log code
+      shift 2
+      log="$(mktemp "$SUMMARY_DIR/suite.XXXXXX")"
+      echo
+      echo "== ${name}"
+      set +e
+      "$@" 2>&1 | tee "$log"
+      code=${PIPESTATUS[0]}
+      set -e
+      python3 tools/test_summary.py record --name "$name" --kind "$kind" --exit "$code" --log "$log" >> "$RESULTS"
+    }
+    record_crash() {  # record_crash <name> <reason>: a step that could not run counts as a failure
+      local log
+      log="$(mktemp "$SUMMARY_DIR/suite.XXXXXX")"
+      echo "$2" > "$log"
+      python3 tools/test_summary.py record --name "$1" --kind pytest --exit 1 --log "$log" >> "$RESULTS"
+    }
+    # shellcheck source=tests/suites.sh
+    . tests/suites.sh
+    echo
+    echo "== Summary"
+    set +e
+    python3 tools/test_summary.py summarize "$RESULTS"
+    status=$?
+    set -e
+    exit $status
+    ;;
+  *)
+    sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'
+    ;;
+esac

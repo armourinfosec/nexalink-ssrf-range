@@ -1,0 +1,34 @@
+# Secrets: ship .env.example, never .env
+.env
+.env.*
+!.env.example
+
+# Runtime data and test output
+var/
+*.log
+.pytest_cache/
+playwright-report/
+test-results/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# Rust
+target/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# NexaLink SSRF Range
+shots/
+reports/
+**/.shots/
+services/export/.cache/
