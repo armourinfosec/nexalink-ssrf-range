@@ -71,7 +71,8 @@ def test_login_without_csrf_is_refused(client):
 
 def test_login_next_stays_on_site(client):
     token = csrf_of(client.get("/login"))
-    for target, want in (("/links/2", "/links/2"), ("//evil.example/", "/"), ("http://evil.example/", "/")):
+    for target, want in (("/links/2", "/links/2"), ("//evil.example/", "/"), ("http://evil.example/", "/"),
+                         ("/\t/evil.example/", "/"), ("/\\evil.example/", "/"), ("/ /evil.example", "/")):
         c = client.application.test_client()
         token = csrf_of(c.get("/login"))
         resp = c.post("/login", data={"username": "maya.chen", "password": MEMBER_PASSWORD, "csrf_token": token,

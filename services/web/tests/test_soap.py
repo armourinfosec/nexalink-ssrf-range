@@ -118,6 +118,13 @@ def test_digest_replay_stale_and_wrong_are_refused(app):
     assert first.status_code == 200
     replay, tree = post(c, envelope("<t:Echo/>", digest_token("maya.chen", key, created, nonce)))
     assert replay.status_code == 500 and "authenticated" in find(tree, "faultstring")[0].text
+    # the same nonce bytes in another base64 spelling (the unused low bits of the last character) are a replay too
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    last = nonce.rstrip("=")[-1]
+    respelled = nonce.rstrip("=")[:-1] + alphabet[alphabet.index(last) ^ 1] + "=" * (len(nonce) - len(nonce.rstrip("=")))
+    assert respelled != nonce and base64.b64decode(respelled) == base64.b64decode(nonce)
+    respelled_replay, _ = post(c, envelope("<t:Echo/>", digest_token("maya.chen", key, created, respelled)))
+    assert respelled_replay.status_code == 500
     stale, _ = post(c, envelope("<t:Echo/>", digest_token("maya.chen", key, now(-3600))))
     assert stale.status_code == 500
     wrong, _ = post(c, envelope("<t:Echo/>", digest_token("maya.chen", "nxk_wrong")))

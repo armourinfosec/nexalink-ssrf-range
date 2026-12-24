@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import secrets
 
+from urllib.parse import urlsplit
+
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 from werkzeug.security import generate_password_hash
 
@@ -13,8 +15,15 @@ bp = Blueprint("auth", __name__)
 
 
 def _safe_next(target: str | None) -> str:
-    if target and target.startswith("/") and not target.startswith("//") and "\\" not in target:
-        return target
+    """Only a path on this site: no scheme, no host, no backslash, no control characters or spaces."""
+    if (target and target.startswith("/") and not target.startswith("//") and "\\" not in target
+            and not any(ord(c) <= 0x20 or ord(c) == 0x7F for c in target)):
+        try:
+            parts = urlsplit(target)
+        except ValueError:
+            return url_for("core.home")
+        if not parts.scheme and not parts.netloc:
+            return target
     return url_for("core.home")
 
 

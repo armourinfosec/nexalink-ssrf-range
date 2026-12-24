@@ -318,20 +318,21 @@ def authenticate(sec: dict) -> tuple[dict, int] | None:
         if created_ts is None or not nonce or abs(time.time() - created_ts) > MAX_SKEW_S:
             return None
         try:
-            base64.b64decode(nonce, validate=True)
+            nonce_key = base64.b64decode(nonce, validate=True).hex()   # the bytes, so another encoding is no new nonce
         except ValueError:
             return None
-        with _nonce_lock:
-            now = time.time()
-            for k in [k for k, exp in _nonces.items() if exp < now]:
-                del _nonces[k]
-            if nonce in _nonces:
-                return None
+        if not nonce_key:
+            return None
         for row in keys:
             want = password_digest(nonce, sec["created"], auth.unseal(row["secret_enc"]))
             if hmac.compare_digest(want, sec["password"].strip()):
-                with _nonce_lock:
-                    _nonces[nonce] = time.time() + 2 * MAX_SKEW_S
+                with _nonce_lock:                       # check and record in one step: a nonce is used once
+                    now = time.time()
+                    for k in [k for k, exp in _nonces.items() if exp < now]:
+                        del _nonces[k]
+                    if nonce_key in _nonces:
+                        return None
+                    _nonces[nonce_key] = now + 2 * MAX_SKEW_S
                 return user, row["workspace_id"]
         return None
     digest = hashlib.sha256(sec["password"].strip().encode()).hexdigest()
