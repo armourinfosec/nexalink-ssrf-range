@@ -31,6 +31,8 @@ from pathlib import Path
 
 from flask import Blueprint, Response, current_app, request, stream_with_context
 
+from .store import CLEARED_SCHEMA, cleared_markers, solve_was_cleared
+
 log = logging.getLogger("academy.solve")
 
 PREFIX = "/__solve/"
@@ -103,7 +105,7 @@ class SolveStore:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self._connect() as db:
-            db.executescript(SCHEMA)
+            db.executescript(SCHEMA + CLEARED_SCHEMA)
 
     def _connect(self) -> sqlite3.Connection:
         db = sqlite3.connect(self.path, timeout=10)
@@ -151,8 +153,12 @@ class SolveStore:
 
     # solves ----------------------------------------------------------------------------------------------
     def record(self, lab: str, generation: int, title: str, solved_at: str, seq: int | None = None) -> bool:
-        """Record a solve once per lab generation. True when it is new."""
+        """Record a solve once per lab generation. True when it is new; never for a solve the learner has cleared
+        (checked in the same write transaction, so a clear from the other process cannot come in between)."""
         with self._connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            if solve_was_cleared(cleared_markers(db), lab, generation, solved_at):
+                return False
             cur = db.execute("INSERT OR IGNORE INTO solve_feed (kind, lab, generation, title, solved_at, seq) "
                              "VALUES ('solved', ?, ?, ?, ?, ?)", (lab, generation, title, solved_at, seq))
             return cur.rowcount == 1
@@ -162,20 +168,29 @@ class SolveStore:
             return db.execute("SELECT COALESCE(MAX(id), 0) FROM solve_feed").fetchone()[0]
 
     def replay(self, since: str) -> list[dict]:
-        """Each lab's solve of its *current* generation since `since`, oldest first (a reset makes it stale)."""
+        """Each lab's solve of its *current* generation since `since`, oldest first (a reset makes it stale, and so
+        does clearing that lab's progress)."""
         query = ("SELECT f.id, f.lab, f.generation, f.title, f.solved_at FROM solve_feed f "
                  "LEFT JOIN solve_generations g ON g.lab = f.lab "
                  "WHERE f.kind = 'solved' AND f.solved_at >= ? "
                  "AND (g.generation IS NULL OR g.generation = f.generation) ORDER BY f.solved_at, f.id")
         with self._connect() as db:
-            return [dict(r) for r in db.execute(query, (since,))]
+            markers = cleared_markers(db)
+            return [dict(r) for r in db.execute(query, (since,))
+                    if not solve_was_cleared(markers, r["lab"], r["generation"], r["solved_at"])]
 
     def after(self, after_id: int) -> list[dict]:
-        """Every feed row after `after_id`, in the order recorded (solves and switch changes)."""
+        """Every feed row after `after_id`, in the order recorded (solves and switch changes). A solve whose progress
+        the learner has cleared since it was recorded carries "cleared": True, so an open stream does not send it."""
         with self._connect() as db:
-            return [dict(r) for r in db.execute(
+            markers = cleared_markers(db)
+            rows = [dict(r) for r in db.execute(
                 "SELECT id, kind, lab, generation, title, solved_at, in_app FROM solve_feed WHERE id > ? "
                 "ORDER BY id", (after_id,))]
+        for row in rows:
+            row["cleared"] = row["kind"] == "solved" and solve_was_cleared(markers, row["lab"], row["generation"],
+                                                                         row["solved_at"])
+        return rows
 
 
 # ------------------------------------------------------------------------------------------ the relay
@@ -192,9 +207,12 @@ def sync_states(progress_store, catalog, states: dict[str, dict] | None, solve_s
         if isinstance(state.get("generation"), int):
             generations[lab_id] = (state["generation"], state.get("last_reset_at"))
         if state.get("solved"):
-            progress_store.mark_solved(lab_id, state.get("evidence"), state.get("solved_at"))
+            progress_store.mark_solved(lab_id, state.get("evidence"), state.get("solved_at"),
+                                       generation=state.get("generation"))
         elif (state.get("observations") or 0) > 0:
             progress_store.mark_started(lab_id)
+    if generations:
+        progress_store.forget_restarted_generations({lab: gen for lab, (gen, _reset) in generations.items()})
     if solve_store is not None and generations:
         solve_store.set_generations(generations)
 
@@ -244,11 +262,15 @@ def tick(app) -> int:
                 _generation_of(store, lab_id, solved_at)
             if generation is None:
                 break                       # no generation known yet: keep the cursor and try again next tick
+            if ext["store"].is_cleared(lab_id, generation, solved_at):
+                # made before the learner cleared this lab's progress: neither a message nor progress again
+                new_cursor = max(new_cursor, solve["seq"])
+                continue
             if store.record(lab_id, generation, lab.title, solved_at, solve["seq"]):
                 recorded += 1
                 log.info("solve relayed: %s generation %s (seq %s)", lab_id, generation, solve["seq"])
             state = states.get(lab_id) or {}
-            ext["store"].mark_solved(lab_id, state.get("evidence"), solved_at)
+            ext["store"].mark_solved(lab_id, state.get("evidence"), solved_at, generation=generation)
         new_cursor = max(new_cursor, solve["seq"])
     else:
         if not solves and isinstance(latest, int):
@@ -406,7 +428,7 @@ def events():
                         in_app = value
                         yield frame("settings", {"in_app": in_app})
                         sent = True
-                elif row["kind"] == "solved":
+                elif row["kind"] == "solved" and not row["cleared"]:
                     yield frame("solved", public(row))
                     sent = True
             if sent:

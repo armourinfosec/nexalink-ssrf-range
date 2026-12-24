@@ -34,7 +34,8 @@ if iso up -d --wait --wait-timeout 300; then
                    "Realism: NexaLink stays in character for every role and build|test_realism.py" \
                    "Solve notification: the shared notify.js contract on both surfaces|test_solve_notify.py" \
                    "Attacker tools: exploit server, callbacks, DNS, rebinding and storage through the gateway|test_tools.py" \
-                   "Academy: every page in both themes at 1280 and 390 px|test_academy_pages.py"; do
+                   "Academy: every page in both themes at 1280 and 390 px|test_academy_pages.py" \
+                   "Progress: a cleared solve stays cleared, a new solve after a reset counts|test_progress.py"; do
     run_suite "${e2e_suite%%|*}" pytest \
       iso --profile test run --rm --no-deps -T e2e python -m pytest -q -p no:cacheprovider "/opt/nexalink/e2e/${e2e_suite##*|}"
   done

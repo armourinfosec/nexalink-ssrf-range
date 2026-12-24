@@ -178,7 +178,8 @@ Insane labs expect a script; each ships a reference `solution.py` that uses only
 * **Values change at every reset**, so a walkthrough's answers never solve a lab; *Reset lab* draws new ones and
   restores that lab's objects without touching other labs. *Reset all* also restores NexaLink's data. Your exploit
   files, DNS records and callback log are kept until you clear them, and dashboard progress is kept unless you clear
-  it on the Progress page.
+  it on the Progress page. Clearing progress does not reset the labs, and a solve from before the clear stays
+  cleared; reset the lab and solve it again to record it anew.
 * **Two builds of every lab are always loaded.** *Launch lab* runs the vulnerable build; *Run against the patched
   build* (or `./nexalink mode <lab-id> secure`) switches that lab only. NexaLink looks the same in both; the patched
   build refuses the forged request where the connection is made, the dashboard shows it as *blocked*, and the lab
@@ -197,8 +198,8 @@ runs every suite in a throwaway compose project (`nexalink-ssrf-test`) with its 
 address checks, compose configuration, README, `main.py`), engine behaviour in each pinned image, unit tests of every
 service, isolation (privileges, routes, egress, the host, the LAN, the real metadata address, other ranges, secrets),
 every lab in both builds plus a benign use that must look the same in both, the Very Hard and Insane solutions,
-realism (no training wording in NexaLink), the solve notification, the attacker tools and the dashboard in both
-themes at 1280 and 390 px. The run ends with one line, and passes only with nothing failed and nothing skipped:
+realism (no training wording in NexaLink), the solve notification, the attacker tools, the dashboard in both
+themes at 1280 and 390 px, and cleared progress staying cleared. The run ends with one line, and passes only with nothing failed and nothing skipped:
 
 ```
 TOTAL: <n> passed, 0 failed, 0 skipped

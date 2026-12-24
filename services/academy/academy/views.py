@@ -170,7 +170,7 @@ def _sync(states: dict[str, dict] | None) -> None:
         if lab_id not in known:
             continue
         if state.get("solved"):
-            store.mark_solved(lab_id, state.get("evidence"), state.get("solved_at"))
+            store.mark_solved(lab_id, state.get("evidence"), state.get("solved_at"), generation=state.get("generation"))
         elif (state.get("observations") or 0) > 0:
             store.mark_started(lab_id)
 
@@ -295,7 +295,8 @@ def _record_if_solved(lab, state: dict) -> bool:
     if not state.get("online"):
         return False
     if state.get("solved"):
-        return _store().mark_solved(lab.id, state.get("evidence"), state.get("solved_at"))
+        return _store().mark_solved(lab.id, state.get("evidence"), state.get("solved_at"),
+                                    generation=state.get("generation"))
     if (state.get("observations") or 0) > 0:
         _store().mark_started(lab.id)
     return False
@@ -554,12 +555,33 @@ def progress_page():
                            labs_by_id=catalog.by_id)
 
 
+def cleared_generations(states: dict[str, dict] | None, lab_ids: list[str]) -> dict[str, int | None]:
+    """The last generation whose solve a progress clear removes, per lab: the current one when the validator reports
+    the lab solved in it, else the one before (a solve after the clear then counts). None when not known."""
+    out: dict[str, int | None] = {}
+    for lab_id in lab_ids:
+        state = (states or {}).get(lab_id) or {}
+        generation = state.get("generation")
+        if not isinstance(generation, int) or isinstance(generation, bool):
+            out[lab_id] = None
+        else:
+            out[lab_id] = generation if state.get("solved") else generation - 1
+    return out
+
+
 @bp.post("/progress/reset")
 def progress_reset():
     lab_id = request.form.get("lab_id") or None
     if lab_id and _catalog().get(lab_id) is None:
         abort(404)
-    _store().reset_progress(lab_id)
+    try:   # read now, not from the page cache: a solve made seconds ago must be cleared too
+        overview = _validator().labs()
+        states = {lab["id"]: lab for lab in overview.get("labs", []) if isinstance(lab, dict) and "id" in lab}
+    except ServiceError:
+        states = None   # the validator is unreachable: the time of the clear decides instead
+    _invalidate()
+    _store().reset_progress(lab_id, cleared_generations(states, [lab_id] if lab_id else
+                                                        [lab.id for lab in _catalog().labs]))
     flash("Progress cleared." if not lab_id else "Progress for this lab cleared.", "success")
     return redirect(url_for("academy.progress_page"))
 
