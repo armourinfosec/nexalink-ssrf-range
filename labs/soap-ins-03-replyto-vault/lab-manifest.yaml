@@ -1,0 +1,115 @@
+id: soap-ins-03-replyto-vault
+number: 68
+code: SOAP-INS-03
+title: Files, a password and a reply
+category: SOAP API
+difficulty: Insane
+api: soap
+technique: url-schemes
+techniques:
+- url-schemes
+- headers
+summary: An asynchronous import sends its result to any WS-Addressing ReplyTo; file:// gives up a config file and
+  gopher:// talks to the cache with the password inside it.
+scenario: 'MediaService.ImportFromUrl imports in the background: it acknowledges at once and sends an ImportFromUrlResult
+  message to the wsa:ReplyTo address of the request. When the source is not an image, the result says so and quotes
+  the start of it. The source address is checked properly, when it is an http or https URL.'
+objective: Read Larkspur's media key from the cache vault, delivered to your callback host.
+application:
+  feature: SOAP MediaService ImportFromUrl (asynchronous, WS-Addressing)
+  route: POST /soap/MediaService (ImportFromUrl)
+  entry: /developers
+  operations:
+  - soap.media.import_async
+  vulnerable_parameter: SourceUrl, wsa:ReplyTo
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /soap/MediaService (ImportFromUrl)
+  docs: /soap/MediaService?wsdl
+engine:
+  worker: media
+  client: PHP curl (ext-curl on libcurl 8.14.1)
+  version: PHP 8.4.29, libcurl 8.14.1
+  language: PHP
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-73
+  - CWE-522
+learning_objectives:
+- Use a protocol header (wsa:ReplyTo) as an exfiltration channel for an asynchronous operation.
+- Read local files with file:// (the process environment names the config file).
+- Authenticate to Redis and read a key through gopher://.
+prerequisites:
+- SCH-03
+- SOAP-VH-02
+values:
+- name: media_key
+  kind: token
+  length: 20
+  seed:
+  - cache:nexalink.vault.larkspur.media_key
+- name: media_redis_password
+  kind: token
+  length: 20
+  seed:
+  - media:media.file.media_redis_password
+  - cache-acl:media
+completion:
+  type: value-disclosure
+  value: media_key
+  ops:
+  - soap.media.import_async
+  condition: Larkspur's media key is in an ImportFromUrlResult delivered to a ReplyTo address.
+  evidence: The media service read the vault key from the cache and delivered it to the ReplyTo address.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - media_soap
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new media key is drawn and written to the cache vault.
+  - A new password is drawn for the cache's media user, written to the media service's configuration file and set
+    in the cache's ACL.
+  - The import history is cleared.
+web_modes: []
+implementation:
+  vulnerable: services/media/src/Ops/Soap.php#soap-ins-03-replyto-vault-vulnerable
+  secure: services/media/src/Ops/Soap.php#soap-ins-03-replyto-vault-secure
+source_to_sink:
+- 'POST /soap/MediaService, ImportFromUrl/SourceUrl and the wsa:ReplyTo header (web: features/media_soap.py)'
+- web acknowledges (202) and runs rpc.op('media', 'soap.media.import_async', {url, reply_to, …}) in the background
+- 'media: the address check runs only for http(s); file:// and gopher:// go straight to curl_exec'
+- file:///proc/self/environ → MEDIA_CONFIG=/run/nexalink/media.ini → the media user's cache password
+- gopher://cache.nexalink.internal:6379/_AUTH media <password> GET nexalink.vault.larkspur.media_key
+- The ImportFromUrlResult with the quoted answer is POSTed to the ReplyTo address
+root_cause: 'Two decisions were left to the caller: where the result goes (any ReplyTo) and which protocol the fetch
+  uses (validation only for http and https). Together they turn an image import into a file reader and a cache client
+  with its own delivery channel.'
+secure_implementation:
+  summary: A ReplyTo is only used when it is one of the workspace's registered, verified endpoints, checked in the
+    job before anything is fetched (R9); the source goes through SafeFetch, so only http and https reach the wire
+    (R5); results quote nothing (R8).
+  rules:
+  - R9
+  - R5
+  - R8
+  - R2
+  - R3
+  - R4
+remediation:
+- Deliver asynchronous results only to endpoints the workspace registered and verified.
+- Restrict client protocols to http and https on every request and redirect.
+- Keep credentials out of files the service process can be tricked into reading, and give every cache user the least
+  it needs.
+hints:
+- The acknowledgement says nothing. Where does the result go?
+- Callback hosts (anything.cb.oast.test) record what they receive.
+- Only http and https sources are checked. What does file:///proc/self/environ say?
+- The cache speaks plain text; gopher:// can send AUTH and GET in one go.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-INS-03]
+walkthrough: walkthrough.md

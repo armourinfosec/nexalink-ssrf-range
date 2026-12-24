@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, empty with context %}
+{% block title %}Feeds on {{ site.title or site_url }}{% endblock %}
+{% block content %}
+{{ page_header('Feeds on ' ~ (site.title or site_url), site_url) }}
+<section class="card">
+  {% if found %}
+  <ul class="feed-items">{% for f in found %}<li><div><strong>{{ f.title }}</strong><p class="small muted break"><code>{{ f.url }}</code> · {{ f.type }}</p></div>
+    <form method="post" action="{{ url_for('feeds_pages.subscribe') }}">{{ csrf() }}<input type="hidden" name="feed_url" value="{{ f.url }}"><input type="hidden" name="title" value="{{ f.title }}"><button class="btn btn-small btn-primary" type="submit">Subscribe</button></form></li>{% endfor %}</ul>
+  {% else %}
+  <h2>No feed found</h2>
+  <p class="break" id="discovery-result">No feed found on {{ site.title or site_url }}: {{ excerpt }}</p>
+  {% endif %}
+</section>
+<section class="card narrow">
+  <form method="post" action="{{ url_for('feeds_pages.discover') }}" class="form-stack">{{ csrf() }}
+    <label>Try another website<input name="site_url" required value="{{ site_url }}"></label>
+    <button class="btn" type="submit">Find feeds</button>
+  </form>
+</section>
+{% endblock %}

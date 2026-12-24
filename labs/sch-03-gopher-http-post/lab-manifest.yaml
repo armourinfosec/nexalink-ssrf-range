@@ -1,0 +1,93 @@
+id: sch-03-gopher-http-post
+number: 19
+code: SCH-03
+title: gopher writes a POST
+category: URL schemes
+difficulty: Advanced
+summary: The image proxy checks http and https URLs properly and nothing else, and gopher:// can write a complete
+  HTTP request to an internal API.
+scenario: Link previews show external images through NexaLink's image proxy, /media/proxy?url=, so that readers'
+  browsers never contact third-party hosts. The media service fetches the image with PHP curl and relays the bytes.
+  Its address checks are correct, but only for http and https URLs.
+objective: Promote jonas.weber to platform admin through the Ops Console's JSON API.
+application:
+  feature: Image proxy (link previews)
+  route: GET /media/proxy?url=
+  entry: /links
+  operations:
+  - proxy.image
+  vulnerable_parameter: url
+  accounts:
+  - maya.chen
+engine:
+  worker: media
+  client: PHP curl (ext-curl on libcurl 8.14.1)
+  version: PHP 8.4.29, libcurl 8.14.1
+  language: PHP
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-441
+learning_objectives:
+- Find out which URL schemes a client speaks when nobody restricted them (libcurl's default list).
+- 'Build a gopher:// URL whose path is a complete HTTP request: method, headers and a JSON body.'
+- Restrict the protocols of every request and every redirect to http and https.
+prerequisites:
+- SCH-01
+values: []
+completion:
+  type: target-event
+  target: admin
+  event: account.role_changed
+  object: jonas.weber
+  match:
+    role:
+    - platform_admin
+  ops:
+  - proxy.image
+  condition: The Ops Console records jonas.weber's role change to platform_admin, made by the media service during
+    an image proxy request.
+  evidence: The media service's proxy job made the Ops Console record account.role_changed for jonas.weber.
+cloud: {}
+reset:
+  objects:
+  - admin:account.jonas.weber
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts:
+  - jonas.weber
+  procedure:
+  - jonas.weber's role on the Ops Console is restored to member.
+  - jonas.weber's NexaLink sessions are revoked.
+web_modes: []
+implementation:
+  vulnerable: services/media/src/Ops/Proxy.php#sch-03-gopher-http-post-vulnerable
+  secure: services/media/src/Ops/Proxy.php#sch-03-gopher-http-post-secure
+source_to_sink:
+- 'GET /media/proxy?url= (web: features/media_proxy.py)'
+- rpc.op('media', 'proxy.image', {url})
+- 'media: the address checks (SafeFetch::checkUrl) run only when parse_url''s scheme is http or https'
+- 'Clients::curl($url) with libcurl''s default protocol list: gopher://admin.nexalink.internal:80/_POST%20…'
+- The Ops Console's POST /api/v1/accounts/jonas.weber/role receives the request
+root_cause: The validation only covers the schemes the developer thought of, while the client speaks every scheme
+  libcurl was built with. gopher:// sends its path as raw bytes, so it can carry any TCP request, including an HTTP
+  POST with headers and a body.
+secure_implementation:
+  summary: 'The proxy uses SafeFetch: CURLOPT_PROTOCOLS_STR and CURLOPT_REDIR_PROTOCOLS_STR are both "http,https",
+    the scheme is checked by the same parser that builds the request, and only image types are relayed.'
+  rules:
+  - R5
+  - R1
+  - R7
+remediation:
+- Set CURLOPT_PROTOCOLS_STR and CURLOPT_REDIR_PROTOCOLS_STR to "http,https" on every handle.
+- Apply the address checks to every request, whatever its scheme, and refuse other schemes.
+- Internal APIs should require real authentication, not a header any client can send.
+hints:
+- The proxy refuses internal http:// addresses. Does it look at other schemes at all?
+- gopher://host:port/_<bytes> sends the percent-decoded bytes after the underscore to host:port.
+- 'The Ops Console (admin.nexalink.internal) has a JSON API: POST /api/v1/accounts/<user>/role.'
+- 'It wants Content-Type: application/json, X-Requested-By: ops-console and a body like {"role": "platform_admin"};
+  mind Content-Length.'
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SCH-03]
+walkthrough: walkthrough.md

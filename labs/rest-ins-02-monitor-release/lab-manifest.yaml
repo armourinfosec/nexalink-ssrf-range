@@ -1,0 +1,81 @@
+id: rest-ins-02-monitor-release
+number: 59
+code: REST-INS-02
+title: Rebind, ask, approve
+category: REST API
+difficulty: Insane
+api: rest
+technique: dns-rebinding
+techniques: [dns-rebinding, blind]
+summary: A quick check looks the name up, checks it, then lets http.get look it up again; its keyword answer is enough to read a release key.
+scenario: >-
+  On the Monitors page, Check now runs a quick check of a monitor through the API, and the page's script asks for
+  the verbose answer, which also says whether the monitor's keyword was found. The check refuses internal
+  addresses. The build server has a release waiting for approval; releases are approved from NexaLink with the
+  release's approval key, which only the build server knows, and an unlocked release hands back its unlock code.
+objective: Read the unlock code that the build server returns when the pending release is approved.
+learning_objectives:
+  - Find an undocumented flag in a page's script and see what it adds to an API answer.
+  - Beat a check-then-use destination check with a DNS rebinding name, one fresh name per request.
+  - Extract a secret one character at a time from a yes/no keyword answer, then use it in a business action.
+prerequisites: [BLD-01, RBD-01]
+application:
+  feature: Monitors → Check now (POST /api/v2/monitors/check?verbose=1), then release approvals
+  route: POST /api/v2/monitors/check?verbose=1, then POST /api/v2/integrations/ci/approvals
+  entry: /monitors
+  operations: [api.monitors.check_verbose, api.ci.release_approve]
+  vulnerable_parameter: url (its host name), keyword
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /api/v2/monitors/check?verbose=1", docs: /api/v2/openapi.json}
+engine: {worker: connectors, client: http.get, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-367, CWE-350]}
+values:
+  - {name: approval_key, kind: blind, length: 8, seed: ["corpsim:corpsim.ci.pending_approval_key"]}
+  - {name: unlock_code, kind: token, length: 20, seed: ["corpsim:corpsim.ci.unlock_code"]}
+completion:
+  type: value-disclosure
+  value: unlock_code
+  ops: [api.ci.release_approve]
+  oracle:
+    target: corpsim
+    event: ci.pending_read
+    ops: [api.monitors.check_verbose]
+  condition: The release unlock code appears in the answer of a release approval the connectors service sent to the build server, and in nothing you sent, after this lab's own quick check read the pending releases on the build server.
+  evidence: The academy shows the quick check that reached the build server's pending releases, the approval the connectors service sent to the build server and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The pending release gets a new approval key and a new unlock code on the build server.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/b-rest-ins-02.js#rest-ins-02-monitor-release-vulnerable
+  secure: services/connectors/src/ops/b-rest-ins-02.js#rest-ins-02-monitor-release-secure
+source_to_sink:
+  - "static/js/monitors.js sends POST /api/v2/monitors/check?verbose=1 with url and keyword (web: features/connectors_b_rest.py)."
+  - "verbose=1 runs the connectors operation api.monitors.check_verbose; quickCheckVulnerable resolves the host with dns.lookup and checks that address."
+  - "http.get(url) resolves the name again: r<n>.203-0-113-10.<build server address>.rebind.oast.test answers the public address first and the build server next."
+  - "The verbose answer's keyword_found says whether \"approval_key\":\"<prefix> is in /api/releases/pending."
+  - "POST /api/v2/integrations/ci/approvals {release, key} runs api.ci.release_approve, and the build server's answer carries the unlock code."
+root_cause: >-
+  The check and the connection resolve the name separately. A name that answers differently the second time is
+  checked as public and used as internal, and the keyword answer leaks the internal page one guess at a time.
+secure_implementation:
+  summary: >-
+    The quick check uses safe-fetch.js, which resolves once, checks every address and connects to the checked one
+    (R2–R4), so the second lookup never happens; a refused destination gets no keyword answer (R8).
+  rules: [R2, R3, R4, R8]
+remediation:
+  - Resolve once and connect to the address you checked (pin it in the lookup the client uses).
+  - Treat debug flags such as verbose as part of the API surface; never let them add oracles.
+  - Keep secrets out of pages that internal clients can fetch without authentication.
+hints:
+  - Read the Monitors page's script. What does it add to the quick check?
+  - The dashboard's DNS page documents names that answer one address and then another. Use a fresh name for every request.
+  - The build server answers on port 8080 whatever the Host, and lists pending releases under /api/releases/pending.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-INS-02]
+walkthrough: walkthrough.md

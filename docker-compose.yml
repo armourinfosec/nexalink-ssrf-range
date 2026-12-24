@@ -373,6 +373,9 @@ services:
       ACADEMY_URL: http://gateway:8090
       NEXALINK_LAB_PASSWORD: ${NEXALINK_LAB_PASSWORD:-NexaLink!2026}
       HOME: /tmp
+      # the range's subnets, which a learner reads off the dashboard (rebinding names carry addresses)
+      CORP_NET: ${CORP_NET:-172.31.93}
+      INET_NET: ${INET_NET:-203.0.113}
     networks:
       front: {ipv4_address: "${FRONT_NET:-172.31.91}.90"}
 

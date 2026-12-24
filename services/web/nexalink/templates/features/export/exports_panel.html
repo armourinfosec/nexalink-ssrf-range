@@ -1,0 +1,15 @@
+{% from "macros.html" import csrf, status, when with context %}
+<div class="grid grid-main">
+  <section class="card">
+    <h2>Export a collection</h2>
+    {% if collections %}<ul class="status-list">{% for c in collections %}<li><span>{{ c.name }}</span>
+      <form method="post" action="{{ url_for('links.collection', collection_id=c.id) }}/export" class="inline">{{ csrf() }}<button class="btn btn-small" type="submit">Export PDF</button></form></li>{% endfor %}</ul>
+    <p class="small muted">PDFs use your <a href="{{ url_for('settings.branding') }}">report branding</a>.</p>
+    {% else %}<p class="muted">Create a collection to export it as a PDF.</p>{% endif %}
+  </section>
+  <aside class="card">
+    <h2>Recent files</h2>
+    {% if recent_files %}<ul class="status-list">{% for e in recent_files %}<li><a href="{{ url_for('export_common.detail', export_id=e.id) }}">{{ e.title }}</a> {{ status(e.status) }}</li>{% endfor %}</ul>
+    {% else %}<p class="muted">Files you export appear here.</p>{% endif %}
+  </aside>
+</div>

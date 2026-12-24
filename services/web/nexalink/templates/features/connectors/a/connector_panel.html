@@ -1,0 +1,42 @@
+{% from "macros.html" import status, when with context %}
+{% if result %}
+{% set out = result.result or {} %}
+<section class="card narrow" id="connector-result" aria-live="polite">
+{% if not result.ok %}
+  <h2>{{ 'Connection failed' if tab == 'connection' else ('Import failed' if tab == 'schema' else 'Discovery failed') }}</h2>
+  <div class="notice notice-error" data-outcome="error">{{ result.error or 'Something went wrong. Try again later.' }}</div>
+{% elif tab == 'connection' %}
+  <div class="card-head"><h2>Connection test</h2>{{ status('connected') }}</div>
+  <dl class="dl"><dt>Status</dt><dd data-outcome="connected">HTTP {{ out.http_status }}</dd><dt>Content type</dt><dd>{{ out.content_type or '—' }}</dd><dt>Response time</dt><dd>{{ out.response_ms }} ms</dd></dl>
+  <h3>Response</h3><pre class="code" id="connection-preview">{{ out.preview }}</pre>
+{% elif tab == 'schema' %}
+  {% if out.imported %}
+  <div class="card-head"><h2>Schema imported</h2>{{ status('ready') }}</div>
+  <p class="muted small" data-outcome="imported">{{ out.fields|length }} fields{% if out.title %} from <strong>{{ out.title }}</strong>{% endif %} ({{ 'JSON Schema' if out.kind == 'schema' else 'sample record' }}).</p>
+  {% else %}
+  <h2>Invalid schema</h2>
+  <div class="notice notice-error" data-outcome="invalid">The document at this URL is not a JSON Schema or a JSON record (HTTP {{ out.http_status }}{% if out.content_type %}, {{ out.content_type }}{% endif %}).</div>
+  <pre class="code" id="schema-excerpt">{{ out.excerpt }}</pre>
+  {% endif %}
+{% else %}
+  {% if out.valid %}
+  {% set p = out.provider %}
+  <div class="card-head"><h2>Provider metadata</h2>{{ status('verified') }}</div>
+  <dl class="dl" data-outcome="valid"><dt>Issuer</dt><dd><code>{{ p.issuer }}</code></dd><dt>Authorization</dt><dd><code>{{ p.authorization_endpoint }}</code></dd><dt>Token</dt><dd><code>{{ p.token_endpoint or '—' }}</code></dd><dt>User info</dt><dd><code>{{ p.userinfo_endpoint or '—' }}</code></dd><dt>Keys</dt><dd><code>{{ p.jwks_uri or '—' }}</code></dd><dt>Scopes</dt><dd>{{ p.scopes|join(', ') or '—' }}</dd><dt>Client authentication</dt><dd>{{ p.auth_methods|join(', ') or '—' }}</dd></dl>
+  {% else %}
+  <h2>Not valid provider metadata</h2>
+  <div class="notice notice-error" data-outcome="invalid">{{ out.discovery_url }} did not return OpenID provider metadata (HTTP {{ out.http_status }}{% if out.content_type %}, {{ out.content_type }}{% endif %}).</div>
+  <pre class="code" id="discovery-excerpt">{{ out.excerpt }}</pre>
+  {% endif %}
+{% endif %}
+</section>
+{% endif %}
+{% if schema %}
+<section class="card scroll-x" id="connector-schema">
+  <div class="card-head"><h2>Current schema{% if schema.title %}: {{ schema.title }}{% endif %}</h2><span class="small muted">imported {{ when(schema.imported_at) }}</span></div>
+  <p class="small muted break">{{ schema.source_url }}</p>
+  <table class="table"><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody>
+  {% for f in schema.field_list %}<tr><td><code>{{ f.name }}</code></td><td>{{ f.type }}</td><td>{{ 'Yes' if f.required else '—' }}</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+{% endif %}

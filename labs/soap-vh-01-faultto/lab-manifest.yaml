@@ -1,0 +1,78 @@
+id: soap-vh-01-faultto
+number: 62
+code: SOAP-VH-01
+title: Faults go elsewhere
+category: SOAP API
+difficulty: Very Hard
+api: soap
+technique: headers
+techniques: [headers]
+summary: Notify checks wsa:ReplyTo against the partner domains, but SOAP 1.2 sender faults go to wsa:FaultTo, which nobody checks.
+scenario: >
+  After the ReplyTo incident, NotificationService's Notify operation only accepts reply addresses on the workspace's
+  partner domains. WS-Addressing has a second destination header for faults, and the service honours it in one
+  case only, which is easy to miss when you test it. The internal Ops Console takes alert messages on an intake
+  endpoint that accepts any body.
+objective: Make the Ops Console's alert intake receive a fault message from NexaLink.
+learning_objectives:
+  - Know every WS-Addressing destination header (ReplyTo, FaultTo, From) and which ones a service honours.
+  - Tell SOAP 1.1 and 1.2 faults apart (Client/Server versus env:Sender/env:Receiver) and when each is produced.
+  - Find the one header outside a layered check.
+prerequisites: [SOAP-02]
+application:
+  feature: SOAP API → NotificationService → Notify (SOAP 1.2)
+  route: POST /soap/NotificationService (Notify)
+  entry: /developers
+  operations: [soap.notification.fault]
+  vulnerable_parameter: wsa:FaultTo/wsa:Address
+  accounts: [maya.chen]
+api_entry: {endpoint: /soap/NotificationService, docs: "/soap/NotificationService?wsdl"}
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: []}
+values: []
+completion:
+  type: target-event
+  ops: [soap.notification.fault]
+  target: admin
+  event: alert.ingested
+  object: intake
+  condition: The Ops Console's alert intake records a message from the hooks service while it delivers a NotificationService fault.
+  evidence: The academy names the Ops Console event (alert.ingested) and the request line that caused it.
+cloud: {}
+reset:
+  objects: ["admin:alerts"]
+  web_datasets: [webhooks]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The Ops Console's alert list is restored.
+    - Webhooks and partner subscriptions are restored from the seed.
+    - The API keys you created stay valid.
+web_modes: []
+implementation:
+  vulnerable: services/hooks/worker/ops/soap.py#soap-vh-01-vulnerable
+  secure: services/hooks/worker/ops/soap.py#soap-vh-01-secure
+source_to_sink:
+  - "A SOAP 1.2 Notify request with wsa:FaultTo/wsa:Address (web: features/hooks_soap.py, notify)."
+  - "Validation raises an env:Sender fault (unknown channel, invalid severity, or a ReplyTo outside the partner domains)."
+  - "_send_fault builds the fault message addressed to wsa:FaultTo and calls hooks soap.notification.fault."
+  - "hooks: fault_vulnerable posts the fault with requests to the address; the Ops Console's POST /alerts/intake accepts it."
+root_cause: >
+  One addressing header is checked and the other is not. The unchecked one is only used for SOAP 1.2 sender faults,
+  so tests with SOAP 1.1 or with valid requests never see it.
+secure_implementation:
+  summary: >
+    Every WS-Addressing destination follows R9: a fault goes to a registered, verified endpoint under the
+    destination policy, or back in the HTTP response. Any other FaultTo is refused in the hooks service.
+  rules: [R2, R3, R9]
+remediation:
+  - Apply the same destination rules to ReplyTo, FaultTo and every other addressing header.
+  - Prefer anonymous replies and faults; accept non-anonymous addresses only when registered in advance.
+  - Test error paths of every binding, not only successful requests.
+hints:
+  - The WSDL describes ReplyTo and FaultTo. Which one does Notify check?
+  - A fault in the HTTP response means it was not sent anywhere. Try the other SOAP version.
+  - "Only SOAP 1.2 env:Sender faults are sent to FaultTo. An invalid Severity is a sender fault; the intake is http://admin.nexalink.internal/alerts/intake."
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-VH-01]
+walkthrough: walkthrough.md

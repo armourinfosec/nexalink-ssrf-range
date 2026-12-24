@@ -1,0 +1,73 @@
+id: soap-05-xop-include
+number: 42
+code: SOAP-05
+title: An include that is not an attachment
+category: SOAP API
+difficulty: Intermediate
+api: soap
+technique: documents
+techniques: [documents]
+summary: RenderDocument resolves an MTOM xop:Include href as a URL instead of a MIME part of the message.
+scenario: >-
+  DocumentService renders branded PDFs from HTML for partner systems. Its WSDL describes RenderDocument: Content is
+  base64 HTML, or, for large documents, an MTOM attachment referenced from Content with an xop:Include element.
+  The export service assembles the document and renders it.
+objective: Get the legal hold notice from the internal wiki into a rendered document.
+learning_objectives:
+  - Send SOAP messages with MTOM/XOP (multipart/related, an xop:Include pointing at a MIME part).
+  - Recognise an attachment reference that a server resolves as a URL.
+  - Read the rendered PDF that the SOAP answer carries in base64.
+prerequisites: [SOAP-01]
+application:
+  feature: SOAP API → DocumentService.RenderDocument (MTOM/XOP)
+  route: POST /soap/DocumentService
+  entry: /developers
+  operations: [soap.document.render]
+  vulnerable_parameter: xop:Include/@href
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /soap/DocumentService (RenderDocument)", docs: "/soap/DocumentService?wsdl"}
+engine: {worker: export, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: []}
+values:
+  - {name: notice, kind: token, length: 20, seed: ["corpsim:corpsim.wiki.legal_hold"]}
+completion:
+  type: value-disclosure
+  value: notice
+  ops: [soap.document.render]
+  condition: RenderDocument fetches the internal legal hold notice for an xop:Include and renders it into the PDF.
+  evidence: The export soap.document.render job fetched wiki.nexalink.internal/legal/hold for an xop:Include and the document held the matter reference.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new matter reference and seed it into the internal wiki's legal hold notice.
+    - Remove the documents rendered during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/documents.py#soap-05-vulnerable
+  secure: services/export/worker/ops/documents.py#soap-05-secure
+source_to_sink:
+  - POST /soap/DocumentService accepts a plain envelope or an MTOM multipart/related message, whose MIME parts are kept by Content-ID (web, api/soap.py).
+  - RenderDocument (web, features/export_documents.py) passes the xop:Include href and the message's parts to the export operation soap.document.render.
+  - soap.document.render looks the href up among the parts when it starts with cid:, and otherwise calls requests.get(href) with no destination check.
+  - The fetched body becomes the document's HTML, rendered to a PDF and returned in the Document element.
+root_cause: >-
+  XOP references are meant to name MIME parts of the same message, but the service treats any other href as a URL
+  and fetches it from the export service's network position.
+secure_implementation:
+  summary: >-
+    The patched build resolves xop:Include only as cid: references to parts of the same message; anything else is a
+    Client.InvalidReference fault, and no connection is made. The HTML is rendered with safe.policy_url_fetcher.
+  rules: [R5, R1]
+remediation:
+  - Resolve XOP includes against the message's MIME parts only (cid:), as the specification requires.
+  - Never let a document format's reference turn into a network fetch without the destination policy.
+hints:
+  - The WSDL says Content can be an xop:Include. What does the href of an include name?
+  - Try an href that is not a cid reference.
+  - The internal wiki is wiki.nexalink.internal; the legal pages are under /legal/.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-05]
+walkthrough: walkthrough.md

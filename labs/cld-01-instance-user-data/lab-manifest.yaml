@@ -1,0 +1,70 @@
+id: cld-01-instance-user-data
+number: 4
+code: CLD-01
+title: Instance user data in a preview
+category: Cloud metadata
+difficulty: Beginner
+summary: A saved link's preview card shows whatever the previews service fetched, including its own instance's user data.
+scenario: >-
+  When a Larkspur member saves a link, NexaLink's previews service fetches the page and builds a card from its title
+  and description. If the address is not a web page, the card shows the start of the body instead. The previews
+  service runs on a cloud instance whose metadata service answers anyone on the instance without a token.
+objective: Save a link whose preview card shows the registration token from the previews instance's user data.
+learning_objectives:
+  - Recognise that the instance metadata address 169.254.169.254 is reachable from any server-side fetch on a cloud instance.
+  - Read the metadata tree (meta-data, user-data) through a feature that shows what it fetched.
+  - See why bootstrap scripts in user data are a common source of secrets.
+prerequisites: []
+application:
+  feature: Links → Add link (the preview card)
+  route: POST /links
+  entry: /links/new
+  operations: [links.preview]
+  vulnerable_parameter: url
+  accounts: [maya.chen]
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-200]}
+values:
+  - {name: token, kind: token, length: 20, seed: ["imds:imds.previews.bootstrap_token"]}
+completion:
+  type: value-disclosure
+  value: token
+  ops: [links.preview]
+  condition: The previews service returns the instance's registration token from its user data in a link preview.
+  evidence: The previews links.preview job connected to the metadata service and its card held the lab's token.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [links]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new registration token and seed it into the previews instance's user data.
+    - Restore Larkspur's links, previews and short-link data, removing links saved during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/links.py#cld-01-vulnerable
+  secure: services/previews/worker/ops/links.py#cld-01-secure
+source_to_sink:
+  - The Add link form posts url to POST /links (web, features/previews_links.py).
+  - web calls the previews operation links.preview with that url.
+  - links.preview passes it unchanged to requests.get, which connects to whatever the URL names.
+  - The body becomes the card's description (the first 300 characters when it is not HTML), shown on the link page.
+root_cause: >-
+  The preview fetch has no destination check at all, so the link-local metadata address is just another reachable
+  host, and the instance's metadata service answers version 1 requests without a session token.
+secure_implementation:
+  summary: >-
+    The patched build fetches through safe_fetch, which resolves the host once, refuses link-local, loopback and
+    private addresses (169.254.169.254 is link-local) and connects only to the checked address.
+  rules: [R1, R2, R3, R4, R7]
+remediation:
+  - Send every server-side fetch of a user-supplied URL through one destination policy that refuses link-local addresses.
+  - Require IMDSv2 session tokens on instances, so a plain GET cannot read metadata.
+  - Keep secrets out of user data; deliver them through a secrets manager with a scoped role.
+hints:
+  - The card shows the start of the body when the address is not an HTML page.
+  - Cloud instances answer metadata requests on a fixed link-local address.
+  - Bootstrap configuration lives under /latest/user-data.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[CLD-01]
+walkthrough: walkthrough.md

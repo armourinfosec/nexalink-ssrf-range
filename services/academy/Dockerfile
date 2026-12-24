@@ -19,7 +19,7 @@ COPY services/academy/tests /opt/nexalink/academy-tests
 # Copied through a bind mount of the context so the build also works while labs/, docs/ or a service's lab
 # sources are still being written (a plain COPY fails on a missing folder):
 #   labs/<id>/lab-manifest.yaml, walkthrough.md and the solution script -> /opt/nexalink/labs/<id>/
-#   docs/*.md                                                            -> /opt/nexalink/docs/
+#   docs/*.md (not contracts.md, the builders' address map)              -> /opt/nexalink/docs/
 #   services/**/*.py|*.js|*.php (not the academy's own)                  -> /opt/nexalink/src-view/services/...
 RUN --mount=type=bind,source=.,target=/mnt/ctx \
     mkdir -p /opt/nexalink/labs /opt/nexalink/docs /opt/nexalink/src-view /data \
@@ -31,7 +31,7 @@ RUN --mount=type=bind,source=.,target=/mnt/ctx \
         if [ -f "$dir/$extra" ]; then cp "$dir/$extra" "/opt/nexalink/labs/$lab/"; fi; \
       done; \
     done \
- && if [ -d /mnt/ctx/docs ]; then find /mnt/ctx/docs -maxdepth 1 -type f -name '*.md' -exec cp {} /opt/nexalink/docs/ \; ; fi \
+ && if [ -d /mnt/ctx/docs ]; then find /mnt/ctx/docs -maxdepth 1 -type f -name '*.md' ! -name contracts.md -exec cp {} /opt/nexalink/docs/ \; ; fi \
  && cd /mnt/ctx \
  && find services -path services/academy -prune -o -path '*/node_modules' -prune -o -path '*/__pycache__' -prune \
       -o -type f \( -name '*.py' -o -name '*.js' -o -name '*.php' \) -size -512k -print \

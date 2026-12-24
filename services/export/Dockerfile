@@ -20,7 +20,7 @@ COPY services/_shared/policy.json /opt/nexalink/policy.json
 COPY services/export/worker /opt/nexalink/worker
 COPY services/export/tests /opt/nexalink/tests
 WORKDIR /opt/nexalink
-ENV WORKER_NAME=export CHROMIUM_PATH=/usr/bin/chromium \
+ENV WORKER_NAME=export CHROMIUM_PATH=/usr/lib/chromium/chromium \
     NEXALINK_SECRET_ENV="SERVICE_KEY OBSERVER_TOKEN CONTROL_KEY" \
     NEXALINK_PASS_ENV="PYTHONPATH PYTHONDONTWRITEBYTECODE PYTHONUNBUFFERED WORKER_NAME CHROMIUM_PATH APP_NET CORP_NET INET_NET VALIDATOR_OBSERVER_URL NEXALINK_DEFAULT_MODE"
 ENTRYPOINT ["/usr/local/sbin/netinit"]

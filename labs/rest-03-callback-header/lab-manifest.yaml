@@ -1,0 +1,71 @@
+id: rest-03-callback-header
+number: 31
+code: REST-03
+title: Tell me when it's done
+category: REST API
+difficulty: Beginner
+api: rest
+technique: headers
+techniques: [headers]
+summary: A queued export posts a notification to whatever URL the X-Callback-URL header names.
+scenario: >-
+  Large collection exports run in the background. The OpenAPI document describes POST /api/v2/exports: poll the
+  export's status, or pass an X-Callback-URL header and the export service posts a JSON notification there when
+  the file is ready. Integrators use it to pick up exports from their own systems.
+objective: Get the export service to call a callback host of your own.
+learning_objectives:
+  - Find request headers documented as parameters in an OpenAPI document.
+  - Detect a server-side request out of band with a callback host.
+  - See why a destination taken from a header must be a registered, verified endpoint.
+prerequisites: []
+application:
+  feature: REST API → POST /api/v2/exports (X-Callback-URL)
+  route: POST /api/v2/exports
+  entry: /developers
+  operations: [api.exports.callback]
+  vulnerable_parameter: X-Callback-URL header
+  accounts: [maya.chen]
+api_entry: {endpoint: POST /api/v2/exports, docs: /api/v2/openapi.json}
+engine: {worker: export, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: []}
+values: []
+completion:
+  type: callback
+  ops: [api.exports.callback]
+  condition: The callback listener receives a request from the export service's api.exports.callback job.
+  evidence: The callback listener logged an HTTP request or DNS query for your callback host from the export api.exports.callback job.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Remove the exports queued during the attempt and their files.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/documents.py#rest-03-vulnerable
+  secure: services/export/worker/ops/documents.py#rest-03-secure
+source_to_sink:
+  - POST /api/v2/exports takes collection_id in the body and X-Callback-URL from the headers (web, features/export_documents.py).
+  - web answers 202 at once and runs the export operation api.exports.callback in the background with the callback URL.
+  - api.exports.callback renders the PDF, then calls requests.post(callback_url, json=notification) with no destination check.
+  - The listener on the callback host records the POST and the DNS query for its name.
+root_cause: >-
+  A destination chosen by a request header is used as is: the API never compares it with the endpoints the
+  workspace registered and verified, and the POST goes wherever the header points.
+secure_implementation:
+  summary: >-
+    The patched build only notifies callback URLs that match one of the workspace's active, verified webhook
+    endpoints; any other value is refused before a connection is made, and registered ones are sent through
+    safe_fetch.
+  rules: [R9, R2, R3, R4]
+remediation:
+  - Never send requests to a destination taken from a request header; let integrators register and verify endpoints first.
+  - Deliver to registered endpoints through the destination policy, checked again at each delivery.
+hints:
+  - Read the parameters of POST /api/v2/exports in the OpenAPI document, headers included.
+  - The dashboard's Callbacks page gives you hosts that record every request and DNS query.
+  - The notification is sent when the export is ready, a few seconds after the 202 answer.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-03]
+walkthrough: walkthrough.md

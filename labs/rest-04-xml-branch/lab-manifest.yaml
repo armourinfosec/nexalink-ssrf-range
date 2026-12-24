@@ -1,0 +1,101 @@
+id: rest-04-xml-branch
+number: 32
+code: REST-04
+title: The XML branch
+category: REST API
+difficulty: Intermediate
+technique: filter-bypass
+techniques:
+- filter-bypass
+api: rest
+summary: POST /api/v2/imports checks JSON bodies properly, but an application/xml body still goes through the 1.x
+  importer's validator, which only recognises private addresses written as dotted quads.
+scenario: The REST API imports CSV or JSON files from a URL. Its OpenAPI document describes a JSON body, and the JSON
+  branch uses the same checked fetch as the rest of the product. Partner systems built on the 1.x importer still send
+  XML, and that branch kept its old validator before it hands the URL to libcurl.
+objective: Read the legacy SFTP settings from the config service with a numeric address form.
+application:
+  feature: REST API → POST /api/v2/imports (XML body)
+  route: POST /api/v2/imports
+  entry: /developers
+  operations:
+  - api.imports.xml
+  vulnerable_parameter: <source>
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /api/v2/imports
+  docs: /developers
+engine:
+  worker: imports
+  client: pycurl (libcurl)
+  version: libcurl 8.14.1, pycurl 7.49.1
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-1289
+learning_objectives:
+- Switch an API's content type to reach a second parser with a second validator.
+- Write an IPv4 address in hexadecimal, octal or short form that a dotted-quad regex does not recognise.
+- Make every input format end in the same checked fetch.
+prerequisites:
+- REST-01
+- FLT-02
+values:
+- name: sftp_settings
+  kind: token
+  length: 20
+  seed:
+  - corpsim:corpsim.config.legacy_sftp
+completion:
+  type: value-disclosure
+  value: sftp_settings
+  ops:
+  - api.imports.xml
+  condition: The legacy SFTP value from the config service appears in what an XML import returned, and in none of
+    your inputs.
+  evidence: The imports service's XML import job returned the config service's legacy SFTP settings.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - imports
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new legacy SFTP value is drawn on the config service.
+  - The workspace's import history is restored to its seed.
+web_modes:
+- rest.imports.xml
+implementation:
+  vulnerable: services/web/nexalink/features/imports_api.py#rest-04-xml-branch-vulnerable
+  secure: services/imports/worker/ops/api_imports.py#rest-04-xml-branch-secure
+source_to_sink:
+- 'POST /api/v2/imports with Content-Type: application/xml and <import><source>…</source></import>'
+- 'web: _legacy_source_problem(source): the private-range check runs only on dotted quads'
+- rpc.op('imports', 'api.imports.xml', {source})
+- 'imports: curl_fetch(url): libcurl reads 0xac.0x1f.0x5d.0x1e as 172.31.93.30'
+- the config service's /legacy/sftp page comes back in the error excerpt
+root_cause: Two input formats lead to two validators. The JSON branch uses the shared checked fetch; the XML branch
+  kept a regex that recognises private addresses only as four decimal octets, while libcurl accepts hexadecimal,
+  octal and short IPv4 forms.
+secure_implementation:
+  summary: Both branches hand the URL to safe_fetch in the imports service, which resolves and classifies the address
+    whatever its spelling and refuses non-canonical IPv4 literals.
+  rules:
+  - R1
+  - R2
+  - R3
+remediation:
+- Normalise every input format into one request model and validate it in one place, at the fetch.
+- Classify the resolved address, never a regular expression over the host string.
+- Retire legacy branches, or give them the same checks as the current ones.
+hints:
+- The API answers 415 when the content type is not what it expects. Read the message.
+- 'XML clients send <import><source>…</source><format>csv</format></import>.'
+- The config service answers on 172.31.93.30 for any host name it does not know; its legacy SFTP page is
+  /legacy/sftp.
+- An IPv4 address has more spellings than four decimal octets.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-04]
+walkthrough: walkthrough.md

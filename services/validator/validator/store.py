@@ -104,7 +104,7 @@ class Store:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.lock = threading.RLock()
         self._local = threading.local()
-        self._conns: list[sqlite3.Connection] = []
+        self._conns: list[tuple[threading.Thread, sqlite3.Connection]] = []
         with self.db() as db:
             db.executescript(SCHEMA)
 
@@ -117,12 +117,21 @@ class Store:
             conn.execute("PRAGMA synchronous=NORMAL")
             self._local.conn = conn
             with self.lock:
-                self._conns.append(conn)
+                # Every HTTP request runs on a new thread: close the connections of threads that have ended, or
+                # their open files pile up until SQLite can no longer open the database.
+                kept = []
+                for thread, other in self._conns:
+                    if thread.is_alive():
+                        kept.append((thread, other))
+                    else:
+                        other.close()
+                kept.append((threading.current_thread(), conn))
+                self._conns = kept
         return _Tx(conn, self.lock)
 
     def close(self) -> None:
         with self.lock:
-            for conn in self._conns:
+            for _thread, conn in self._conns:
                 conn.close()
             self._conns.clear()
         self._local = threading.local()

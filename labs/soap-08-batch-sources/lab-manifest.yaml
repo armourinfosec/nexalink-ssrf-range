@@ -1,0 +1,101 @@
+id: soap-08-batch-sources
+number: 45
+code: SOAP-08
+title: Only the first one was checked
+category: SOAP API
+difficulty: Advanced
+technique: url-schemes
+techniques:
+- url-schemes
+api: soap
+summary: ImportService ImportBatch validates the first Source of the batch and hands every Source to libcurl.
+scenario: Partner systems import up to ten CSV or JSON files in one ImportBatch request. The validation was written
+  for the single-source operation and applied to Sources[0]; the loop that fetches the files came later and uses
+  libcurl with its default protocol list.
+objective: Turn on priority support for Larkspur in the cache.
+application:
+  feature: SOAP → ImportService ImportBatch
+  route: POST /soap/ImportService
+  entry: /developers
+  operations:
+  - soap.import.batch
+  vulnerable_parameter: a later <Source>
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /soap/ImportService
+  docs: /soap/ImportService?wsdl
+engine:
+  worker: imports
+  client: pycurl (libcurl)
+  version: libcurl 8.14.1, pycurl 7.49.1
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-1284
+learning_objectives:
+- Put the payload in an array element the validator never looks at.
+- Send Redis commands with gopher:// inside a SOAP message.
+- Validate every element of an array where each one is used.
+prerequisites:
+- SCH-02
+- SOAP-01
+values: []
+completion:
+  type: target-event
+  target: cache
+  event: redis.key_set
+  object: nexalink.flags.larkspur.priority_support
+  match:
+    value:
+    - '1'
+    - 'true'
+    - 'on'
+    - 'yes'
+  ops:
+  - soap.import.batch
+  condition: The cache records SET nexalink.flags.larkspur.priority_support to a true value, sent by the imports
+    service during an ImportBatch.
+  evidence: The imports service's ImportBatch job set nexalink.flags.larkspur.priority_support in the cache.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - imports
+  cache_keys:
+  - nexalink.flags.larkspur.priority_support
+  revoke_accounts: []
+  procedure:
+  - The priority-support flag is deleted from the cache.
+  - The workspace's import history is restored to its seed.
+web_modes: []
+implementation:
+  vulnerable: services/imports/worker/ops/soap_services.py#soap-08-batch-sources-vulnerable
+  secure: services/imports/worker/ops/soap_services.py#soap-08-batch-sources-secure
+source_to_sink:
+- 'POST /soap/ImportService, <ImportBatch><Sources><Source>…</Source>…</Sources></ImportBatch>'
+- rpc.op('imports', 'soap.import.batch', {sources})
+- 'imports: _source_problem(sources[0]) only'
+- 'every source: curl_fetch(url) with libcurl''s default protocol list'
+- gopher://cache.nexalink.internal:6379/_SET%20nexalink.flags.larkspur.priority_support%201… reaches Redis
+root_cause: The validation is applied to the first array element only, and the client behind it speaks every
+  protocol libcurl was built with.
+secure_implementation:
+  summary: Every Source goes through safe_fetch in the imports service (R1 to R5); one refused source stops the
+    whole batch before anything is imported.
+  rules:
+  - R5
+  - R2
+  - R3
+  - R4
+remediation:
+- Validate every element of an array, in the code that uses the element.
+- Allow only http and https in the client itself.
+- Give the cache's default user a password and least privilege.
+hints:
+- The WSDL allows up to ten Source elements.
+- A gopher:// first source is refused. What about the second?
+- 'Flags are keys like nexalink.flags.<workspace>.<flag>; Redis accepts inline commands such as SET key 1.'
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-08]
+walkthrough: walkthrough.md

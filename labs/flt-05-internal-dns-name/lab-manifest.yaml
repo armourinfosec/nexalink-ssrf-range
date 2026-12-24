@@ -1,0 +1,93 @@
+id: flt-05-internal-dns-name
+number: 11
+code: FLT-05
+title: A name that points inside
+category: Filter bypass
+difficulty: Intermediate
+summary: The avatar check validates IP literals and trusts host names, so a public-looking name that resolves to
+  an internal address gets through.
+scenario: 'On Settings → Profile, NexaLink lets you set your avatar from an image URL. The media service downloads
+  it with PHP curl. Someone added a check after a security review: private and reserved IP addresses are refused,
+  and so are names ending in .internal. When the downloaded file is not an image, the page tells you so and quotes
+  the start of the file.'
+objective: Read the SMTP relay password from the internal config service.
+application:
+  feature: Settings → Profile → Avatar from URL
+  route: POST /settings/profile/avatar-url
+  entry: /settings/profile
+  operations:
+  - profile.avatar_from_url
+  vulnerable_parameter: avatar_url
+  accounts:
+  - maya.chen
+engine:
+  worker: media
+  client: PHP curl (ext-curl on libcurl 8.14.1)
+  version: PHP 8.4.29, libcurl 8.14.1
+  language: PHP
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-184
+learning_objectives:
+- See why filter_var with FILTER_FLAG_NO_PRIV_RANGE and FILTER_FLAG_NO_RES_RANGE only protects you from IP literals.
+- Use a DNS name that resolves to an internal address to get past a check that looks at the spelling of the host.
+- Explain why the address the client connects to is the only thing worth checking.
+prerequisites:
+- FLT-01
+values:
+- name: smtp_relay_password
+  kind: token
+  length: 20
+  seed:
+  - corpsim:corpsim.config.smtp_relay_password
+completion:
+  type: value-disclosure
+  value: smtp_relay_password
+  ops:
+  - profile.avatar_from_url
+  condition: The SMTP relay password comes back in the answer of an Avatar from URL request.
+  evidence: The media service fetched the config service's SMTP page and quoted the password in its error message.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - branding
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new SMTP relay password is drawn and seeded into the config service.
+  - Avatars and logos are restored from the seed data.
+web_modes: []
+implementation:
+  vulnerable: services/media/src/Ops/Avatars.php#flt-05-internal-dns-name-vulnerable
+  secure: services/media/src/Ops/Avatars.php#flt-05-internal-dns-name-secure
+source_to_sink:
+- 'POST /settings/profile/avatar-url, form field avatar_url (web: features/media_profile.py)'
+- rpc.op('media', 'profile.avatar_from_url', {url})
+- 'media: parse_url($url)[''host''], then filter_var only if the host is an IP literal; names only checked for a
+  dot and the .internal suffix'
+- Clients::curl($url) → curl_exec resolves the name and connects to whatever address it gets
+- 'A non-image answer becomes "Unsupported image (type, N bytes): <first 1,024 characters>" on the page'
+root_cause: The check decides on the name as written instead of on the address the connection will use. DNS is controlled
+  by whoever owns the name, so config.172-31-93-30.ip.oast.test is a perfectly public-looking name for 172.31.93.30.
+secure_implementation:
+  summary: SafeFetch resolves the name itself (A and AAAA), classifies every address, refuses if any is internal,
+    and pins curl to the checked address with CURLOPT_RESOLVE; CURLOPT_PREREQFUNCTION confirms the connected address
+    before a byte is sent. Errors no longer quote the response.
+  rules:
+  - R2
+  - R3
+  - R4
+  - R8
+remediation:
+- Resolve the host yourself and check every address it resolves to, not the name.
+- Pin the connection to the checked address (CURLOPT_RESOLVE) so curl cannot resolve again.
+- Never quote a fetched response back in an error message.
+hints:
+- The check looks at the host as you typed it. What does it do with a name?
+- The internal config service is config.nexalink.internal, at 172.31.93.30.
+- Names under ip.oast.test resolve to the address written in them with dashes, for example config.172-31-93-30.ip.oast.test.
+- The config service shows its SMTP settings at /smtp.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[FLT-05]
+walkthrough: walkthrough.md

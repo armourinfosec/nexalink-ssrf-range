@@ -1,0 +1,72 @@
+id: so-01-stored-webhook
+number: 26
+code: SO-01
+title: Resolved again at delivery
+category: Second-order
+difficulty: Intermediate
+techniques: [second-order]
+summary: A webhook's host is checked when you save it and resolved again at every delivery, when nobody checks.
+scenario: >
+  New webhooks are checked when they are saved: NexaLink resolves the endpoint's host name and refuses internal
+  addresses. The dispatcher that sends the events later, one delivery per event, trusts the stored URL and lets the
+  HTTP client resolve the name again. The delivery log shows the status and the first kilobyte of every response.
+objective: Read the platform backup codes page of the Ops Console in a webhook's delivery log.
+learning_objectives:
+  - See how validation at save time is undone by a fresh name lookup at use time (time of check, time of use).
+  - Control a DNS name and change its answer between two requests that happen minutes apart.
+  - Read a second-order SSRF's result where it surfaces later (a delivery log).
+prerequisites: [BAS-01]
+application:
+  feature: Webhooks → New webhook, then its deliveries (Send ping or any subscribed event)
+  route: POST /integrations/webhooks, then POST /integrations/webhooks/<id>/ping
+  entry: /integrations/webhooks/new
+  operations: [webhooks.deliver]
+  vulnerable_parameter: the stored endpoint's host name
+  accounts: [maya.chen]
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-367]}
+values:
+  - {name: codes, kind: token, length: 20, seed: ["admin:admin.security.backup_codes"]}
+completion:
+  type: value-disclosure
+  value: codes
+  ops: [webhooks.deliver]
+  condition: The Ops Console's emergency access code appears in the answer of a webhook delivery the hooks service made, and in nothing you sent.
+  evidence: The academy names the address the delivery connected to (the Ops Console) and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [webhooks]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - A new emergency access code is generated and loaded into the Ops Console.
+    - Webhooks, their origins and their delivery logs are restored from the seed; webhooks you created are removed.
+    - Delete your zone.oast.test records on the academy's DNS page if you want a clean start.
+web_modes: []
+implementation:
+  vulnerable: services/hooks/worker/ops/webhooks.py#so-01-vulnerable
+  secure: services/hooks/worker/ops/webhooks.py#so-01-secure
+source_to_sink:
+  - "POST /integrations/webhooks stores url after the hooks check webhooks.check_endpoint resolved and classified it (features/hooks_pages.py, webhook_create)."
+  - "An event (or Send ping) makes the dispatcher deliver to the stored URL (features/hooks_common.py, deliver)."
+  - "hooks: deliver_vulnerable posts with requests to the stored URL; requests resolves the name again for this delivery."
+  - "The delivery log keeps the status and the first 1 KB of the response."
+root_cause: >
+  The URL is validated once, when it is saved, and used much later. Between the two, whoever controls the name's
+  DNS can point it anywhere.
+secure_implementation:
+  summary: >
+    Every delivery goes through safe_fetch (R9): the stored name is resolved, classified and pinned at the moment of
+    each delivery, so a record that now points at an internal address is refused.
+  rules: [R2, R3, R4, R9]
+remediation:
+  - Check stored URLs again at every use, not only when they are saved.
+  - Pin each connection to the address checked for that connection.
+  - Treat webhook deliveries as untrusted outbound traffic and send them from a network that cannot reach internal services.
+hints:
+  - The check happens when you save the webhook. When does the name get resolved again?
+  - The academy's DNS page lets you create names under zone.oast.test and change their answers.
+  - Save the webhook while your name points at the exploit server (203.0.113.10), then point it at the Ops Console (172.31.93.20) and send a ping to /security/backup-codes.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SO-01]
+walkthrough: walkthrough.md

@@ -1,0 +1,73 @@
+id: flt-03-ipv6-mapped
+number: 9
+code: FLT-03
+title: The IPv6 door
+category: Filter bypass
+difficulty: Intermediate
+techniques: [filter-bypass]
+summary: The chat channel test checks addresses with an IPv4-only lookup that fails open, so an IPv6 literal walks past it.
+scenario: >
+  Larkspur posts monitor alerts to its team chat through an incoming-webhook URL. Settings → Notifications has a Send
+  test button that posts a test message to the URL and shows the answer. After an incident, someone added a check:
+  the host is looked up and private addresses are refused. The check was written for IPv4, and when the lookup
+  fails it only logs a warning.
+objective: Read the support access token from the internal Ops Console, past the chat channel's address check.
+learning_objectives:
+  - Understand IPv6 literals in URLs and IPv4-mapped IPv6 addresses (::ffff:a.b.c.d).
+  - See how an IPv4-only check (gethostbyname) and a client that speaks IPv6 disagree.
+  - Learn why a check that fails open on errors is not a check.
+prerequisites: [BAS-01]
+application:
+  feature: Settings → Notifications → chat channel → Send test
+  route: POST /settings/notifications/channel/test
+  entry: /settings/notifications
+  operations: [notifications.channel_test]
+  vulnerable_parameter: webhook_url
+  accounts: [maya.chen]
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-184]}
+values:
+  - {name: token, kind: token, length: 20, seed: ["admin:admin.support.access_token"]}
+completion:
+  type: value-disclosure
+  value: token
+  ops: [notifications.channel_test]
+  condition: The Ops Console's support access token appears in the answer of a chat channel test the hooks service made, and in nothing you sent.
+  evidence: The academy names the address hooks connected to (the Ops Console, 172.31.93.20) and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [notifications]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - A new support access token is generated and loaded into the Ops Console.
+    - The workspace's chat channels are restored from the seed.
+web_modes: []
+implementation:
+  vulnerable: services/hooks/worker/ops/notifications.py#flt-03-vulnerable
+  secure: services/hooks/worker/ops/notifications.py#flt-03-secure
+source_to_sink:
+  - "The form field webhook_url of POST /settings/notifications/channel/test (features/hooks_pages.py, channel_test)."
+  - "web calls the hooks operation notifications.channel_test over the service RPC."
+  - "hooks: channel_test_vulnerable takes the host from the netloc up to the first colon and calls socket.gethostbyname; a gaierror is logged and ignored."
+  - "requests.post(webhook_url, …) connects to the IPv6 literal, which maps 172.31.93.20; the panel shows the first 2 KB of the answer."
+root_cause: >
+  The check resolves with an IPv4-only function, cuts the host at the first colon (which breaks IPv6 literals), and
+  fails open when the lookup fails. The HTTP client resolves and connects on its own, IPv6 included.
+secure_implementation:
+  summary: >
+    The test goes through safe_fetch: getaddrinfo for both families (R2), IPv4-mapped and other embedded addresses
+    unwrapped before classification (R3), any lookup error refuses, and the connection is pinned to the checked
+    address (R4).
+  rules: [R1, R2, R3, R4, R8]
+remediation:
+  - Resolve with getaddrinfo for both address families and refuse on any error (fail closed).
+  - Classify addresses, not names, after unwrapping IPv4-mapped (::ffff:0:0/96), NAT64, 6to4 and Teredo forms.
+  - Parse the URL once with one parser and connect to the address you checked.
+hints:
+  - The test refuses http://admin.nexalink.internal/ and 172.31.93.20. How else can you write that address in a URL?
+  - "URLs accept IPv6 literals in brackets: http://[::1]/. Which IPv6 addresses carry an IPv4 address inside them?"
+  - "The Ops Console is 172.31.93.20, which is ::ffff:ac1f:5d14 as an IPv4-mapped address. Its support tokens are at /support/tokens."
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[FLT-03]
+walkthrough: walkthrough.md

@@ -1,0 +1,93 @@
+id: flt-04-percent-encoded-host
+number: 10
+code: FLT-04
+title: A host in percent-encoding
+category: Filter bypass
+difficulty: Intermediate
+summary: The calendar subscription refuses internal hosts by name, but it never decodes the host, and the HTTP
+  client does.
+scenario: Data → Imports → Calendar subscription keeps a team calendar (iCalendar) in sync. The imports service
+  checks the URL first (internal names, localhost and private address literals are refused) and then fetches it
+  with urllib.request. A service console that operators use runs on the same machine, on loopback.
+objective: Read the SFTP vault password from the imports console past a host-name denylist.
+application:
+  feature: Data → Imports → Calendar subscription
+  route: POST /data/imports/ics
+  entry: /data/imports
+  operations:
+  - imports.ics
+  vulnerable_parameter: ics_url
+  accounts:
+  - maya.chen
+engine:
+  worker: imports
+  client: urllib.request
+  version: Python 3.12.16
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-184
+learning_objectives:
+- See how urlsplit keeps a percent-encoded host exactly as written while urllib.request decodes it before it
+  connects.
+- Recognise checks that inspect a different string from the one the client uses.
+- Fix it by parsing once, refusing encoded hosts and building the request from the parsed parts.
+prerequisites:
+- BAS-01
+values:
+- name: vault_password
+  kind: token
+  length: 20
+  seed:
+  - imports:imports.console.sftp_vault_password
+completion:
+  type: value-disclosure
+  value: vault_password
+  ops:
+  - imports.ics
+  condition: The SFTP vault password appears in what a calendar subscription returned, and in none of your inputs.
+  evidence: The imports service's calendar job returned the console's SFTP vault password.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - imports
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new SFTP vault password is drawn for the imports console.
+  - The workspace's import history is restored to its seed.
+web_modes: []
+implementation:
+  vulnerable: services/imports/worker/ops/data_imports.py#flt-04-percent-encoded-host-vulnerable
+  secure: services/imports/worker/ops/data_imports.py#flt-04-percent-encoded-host-secure
+source_to_sink:
+- 'POST /data/imports/ics, field ics_url (web: features/imports_data.py)'
+- rpc.op('imports', 'imports.ics', {url})
+- 'imports: _calendar_url_problem(url) reads urlsplit(url).hostname, which stays "%31%32%37.0.0.1"'
+- 'urllib_fetch(url): urllib.request unquotes the host and connects to 127.0.0.1:8004'
+- the calendar reader fails and the page shows the first kilobyte of the answer
+root_cause: The check and the client read the host differently. urlsplit leaves percent-escapes in the host
+  untouched, so "%31%32%37.0.0.1" is neither an address nor an internal name to the check, while urllib.request
+  decodes the host to 127.0.0.1 before it connects.
+secure_implementation:
+  summary: The calendar is fetched with safe_fetch. Its strict parser refuses percent-encoded hosts outright (R1),
+    the request is rebuilt from the parsed parts, and the resolved address is classified and pinned.
+  rules:
+  - R1
+  - R2
+  - R3
+  - R4
+remediation:
+- Parse the URL once with a strict parser and refuse hosts that contain percent-escapes or other non-canonical
+  forms.
+- Check the resolved address, not the spelling of the host, and connect to exactly that address.
+- Loopback consoles still need authentication; "only reachable from the machine" is not access control.
+hints:
+- The subscription refuses localhost, 127.0.0.1, 127.1, [::1] and *.internal. What does the check actually compare?
+- A calendar that is not iCalendar still shows you what the server returned.
+- The imports console listens on port 8004 on the service's own loopback.
+- 'RFC 3986 allows percent-encoding in the host: %31 is the digit 1.'
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[FLT-04]
+walkthrough: walkthrough.md

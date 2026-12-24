@@ -1,0 +1,89 @@
+id: gql-02-nested-test
+number: 47
+code: GQL-02
+title: An argument three levels down
+category: GraphQL API
+difficulty: Beginner
+api: graphql
+technique: cloud-metadata
+techniques:
+- cloud-metadata
+summary: FeedSource.test(url:), nested under workspace and feedSource, fetches any address and returns the body.
+scenario: The GraphQL API exposes a workspace's feeds as feed sources. Each source has a test field that fetches an address
+  the way the source would, to check a new address before switching to it, and returns the status and the body.
+objective: Read the feeds instance's bootstrap token from its cloud user data.
+application:
+  feature: GraphQL → workspace.feedSource.test
+  route: POST /graphql
+  entry: /developers/graphql
+  operations:
+  - gql.feed_source_test
+  vulnerable_parameter: workspace.feedSource.test(url:)
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /graphql (workspace { feedSource(id:) { test(url:) } })
+  docs: /developers/graphql
+engine:
+  worker: feeds
+  client: requests
+  version: 2.34.2
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-200
+learning_objectives:
+- Find arguments on nested fields with introspection.
+- Read instance user data from the metadata service.
+- Fix it with the shared safe fetch, wherever the argument sits.
+prerequisites:
+- CLD-01
+values:
+- name: bootstrap_token
+  kind: token
+  length: 20
+  seed:
+  - imds:imds.feeds.bootstrap_token
+completion:
+  type: value-disclosure
+  value: bootstrap_token
+  ops:
+  - gql.feed_source_test
+  condition: The feeds instance's bootstrap token comes back in a test result.
+  evidence: The feeds service read its own instance user data, and the job's output holds the per-reset token.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - feeds
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new bootstrap token is drawn and seeded into the feeds instance's user data.
+web_modes: []
+implementation:
+  vulnerable: services/feeds/worker/ops/apis.py#gql-02-nested-test-vulnerable
+  secure: services/feeds/worker/ops/apis.py#gql-02-nested-test-secure
+source_to_sink:
+- 'POST /graphql: workspace { feedSource(id: 1) { test(url: …) } } (web: features/feeds_api.py)'
+- rpc.op('feeds', 'gql.feed_source_test', {url})
+- 'feeds: requests.get(url)'
+- 'FeedSourceTest.body: the first 4 KB of the answer'
+root_cause: A field resolver deep in the schema fetches its argument with no destination check. Reviews that look at top-level
+  fields miss it.
+secure_implementation:
+  summary: The resolver's fetch goes through safe_fetch, which refuses link-local and private addresses.
+  rules:
+  - R2
+  - R3
+  - R4
+remediation:
+- Use the one safe fetch for every server-side request, however deep the resolver is.
+- Require IMDSv2 tokens on instances and block metadata from application containers.
+hints:
+- Introspect the schema. Which type has a field that takes a URL?
+- workspace → feedSource(id:) → test(url:) returns what it fetched.
+- Ask it for `http://169.254.169.254/latest/user-data`.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-02]
+walkthrough: walkthrough.md

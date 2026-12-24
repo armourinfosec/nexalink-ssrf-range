@@ -1,0 +1,67 @@
+id: hdr-01-referer-callback
+number: 28
+code: HDR-01
+title: The analytics follow your Referer
+category: Request headers
+difficulty: Beginner
+summary: Visiting a public short link with a Referer header makes the previews service fetch the referring site.
+scenario: >-
+  Short links (/l/<code>) are public. When a visit arrives from a site NexaLink has not seen before, Links → Insights
+  lists that site as a referrer, and a few seconds later the previews service fetches the referring site's home
+  page to show its title next to it. Nothing about that fetch is shown to the visitor.
+objective: Make the previews service send a request to a callback host of your own through the Referer header.
+learning_objectives:
+  - Recognise request headers (Referer) as server-side request inputs, even on anonymous pages.
+  - Detect a blind server-side request out of band with a callback host.
+  - See why background enrichment jobs need the same destination policy as interactive fetches.
+prerequisites: []
+application:
+  feature: Public short link visit, then Links → Insights (referrer site titles)
+  route: GET /l/<code>
+  entry: /links/1/insights
+  operations: [referrers.site_title]
+  vulnerable_parameter: Referer header
+  accounts: [maya.chen]
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: []}
+values: []
+completion:
+  type: callback
+  ops: [referrers.site_title]
+  condition: The callback listener receives a request from the previews service's referrer title job.
+  evidence: The callback listener logged an HTTP request or DNS query for your callback host from the previews referrers.site_title job.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [links]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Restore Larkspur's links, short links, visits and referrer insights.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/referrers.py#hdr-01-vulnerable
+  secure: services/previews/worker/ops/referrers.py#hdr-01-secure
+source_to_sink:
+  - GET /l/<code> records the Referer header as a referrer insight and emits referrer.visit (web, views/links.py).
+  - The previews feature in web (features/previews_links.py) starts a background job for each new referrer.
+  - The previews operation referrers.site_title calls requests.get on the referrer's home page.
+  - The title is stored and shown in the Page title column of Links → Insights.
+root_cause: >-
+  A header any anonymous visitor controls is used as a URL to fetch, with no destination check, from a background
+  job whose result is never shown to the visitor (so only an out-of-band callback reveals it).
+secure_implementation:
+  summary: >-
+    The patched build never fetches a referrer URL. Insights shows the host, and a title only when a member saved a
+    link to that page (taken from the preview cache).
+  rules: [R9]
+remediation:
+  - Do not fetch URLs taken from request headers; show the host instead.
+  - If enrichment is needed, take it from data members created themselves, under the destination policy.
+  - Run background jobs with the same policy and logging as interactive fetches.
+hints:
+  - The short links of a link are listed on its page; anyone can open them.
+  - Your browser sends a header naming the page you came from. You can set it to anything.
+  - The dashboard's Callbacks page shows requests to any name under cb.oast.test.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[HDR-01]
+walkthrough: walkthrough.md

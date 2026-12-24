@@ -1,0 +1,81 @@
+id: rest-ins-04-report-presign
+number: 61
+code: REST-INS-04
+title: A report that signs its own URL
+category: REST API
+difficulty: Insane
+api: rest
+technique: cloud-metadata
+techniques: [cloud-metadata, documents]
+summary: HTML reports run their scripts in the server's browser; a sanitiser checks the markup, not what the scripts build.
+scenario: >-
+  Workspace owners can try Reports (preview): design an HTML report and render it to PDF with the export service's
+  browser, scripts included, so charts can be drawn from live data. Attributes that name internal addresses are
+  removed before rendering. The export service runs on a cloud instance; its role can read render assets, not the
+  board's reports, and the config service signs storage URLs for instances that present a metadata session token.
+objective: >-
+  Read the Q4 board report (object 2026/q4/board-report.txt in the bucket nexalink-board-reports) through a
+  presigned URL, inside a rendered report.
+learning_objectives:
+  - Build requests at run time with JavaScript, past a static markup sanitiser.
+  - Read instance role credentials through a server-side browser.
+  - Chain a metadata session token into an internal signing service and a presigned storage URL.
+prerequisites: [CLD-02, DOC-02]
+application:
+  feature: Reports (preview) → Render PDF
+  route: POST /api/v2/reports/render
+  entry: /reports
+  operations: [api.reports.render]
+  vulnerable_parameter: html (scripts that add frames and requests at run time)
+  accounts: [maya.chen]
+api_entry: {endpoint: POST /api/v2/reports/render, docs: /static/js/reports.js}
+engine: {worker: export, client: Chromium (Playwright), version: "156 (Playwright 1.66.1)", language: Python}
+cwe: {primary: CWE-918, related: [CWE-79, CWE-522]}
+values:
+  - {name: code, kind: token, length: 20, seed: ["storage:storage.board_report.code"]}
+completion:
+  type: value-disclosure
+  value: code
+  ops: [api.reports.render]
+  condition: A rendered report frames the board report object through a presigned storage URL and shows its code.
+  evidence: The export api.reports.render job's browser loaded the presigned board report object from storage and the PDF held its code.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new board report code and seed it into the board report object in storage.
+    - Presigned URLs and session tokens from earlier attempts still expire on their own; the new code makes old reads worthless.
+    - Remove the reports rendered during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/browser.py#rest-ins-04-vulnerable
+  secure: services/export/worker/ops/browser.py#rest-ins-04-secure
+source_to_sink:
+  - The Reports page (Owner only) posts {title, html} to POST /api/v2/reports/render (web, features/export_browser.py), which is not in the OpenAPI document.
+  - web calls the export operation api.reports.render with the HTML.
+  - api.reports.render removes attributes naming internal addresses, then loads the HTML into Chromium with no proxy and lets its scripts run.
+  - A script adds an iframe of http://169.254.169.254/latest/meta-data/iam/security-credentials/nexalink-export-svc; the PDF shows the role's credentials, Token included.
+  - A second report's script posts the Token to http://config.nexalink.internal/cloud/presign (CORS *) and frames the presigned URL for nexalink-board-reports/2026/q4/board-report.txt; the PDF shows the object.
+root_cause: >-
+  The control is a static filter on markup that a browser will change as it runs, and the browser itself connects
+  anywhere: the metadata service, the config service and storage are all reachable from the report renderer.
+secure_implementation:
+  summary: >-
+    The patched build renders reports behind the per-job policy proxy, so every request the browser makes, whether it
+    comes from markup or from a script, is checked by the destination policy; 169.254.169.254 and the config service
+    are refused and the report fails with one message.
+  rules: [R1, R2, R3, R4, R5, R6, R7]
+remediation:
+  - Route a renderer's every request through the destination policy; static markup filters cannot see what scripts build.
+  - Turn scripts off when rendering user-supplied HTML, or render with data the server passes in, not fetched by the page.
+  - Require IMDSv2 with a hop limit of 1, and do not sign storage URLs for anyone who merely holds a session token.
+solution: solution.py
+hints:
+  - The sanitiser reads the HTML you send. Does it see what your script writes into the page?
+  - The export service's role name is in its metadata, and so are its credentials.
+  - The config service signs storage URLs for instances; it answers browsers from any origin.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-INS-04]
+walkthrough: walkthrough.md

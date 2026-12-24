@@ -1,0 +1,78 @@
+id: gql-04-alias-scan
+number: 49
+code: GQL-04
+title: A hundred aliases
+category: GraphQL API
+difficulty: Intermediate
+api: graphql
+technique: blind
+techniques: [blind, basic]
+summary: reachable(url:) answers only true or false and is limited per request, but aliases put hundreds of checks in one request.
+scenario: >-
+  The GraphQL API's reachable(url:) tells an integration whether anything answers a URL, so it can warn before it
+  creates a monitor with createMonitor. The answer is a plain Boolean, and an account may send ten such requests a
+  minute. The finance host nobody listed (the one you found in BAS-03) runs its payroll sync service on a port that
+  changes with every reset, somewhere between 6000 and 6999.
+objective: Find the payroll sync service's port on the unlisted finance host and create a monitor on it that reports Up.
+learning_objectives:
+  - Use GraphQL aliases to ask the same field many times in one operation.
+  - Turn a yes/no reachability answer into a port scan of an internal host.
+  - See why a rate limit must count the work a request does, not the requests.
+prerequisites: [BAS-03]
+application:
+  feature: GraphQL API → reachable and createMonitor
+  route: POST /graphql (reachable, createMonitor)
+  entry: /developers/graphql
+  operations: [gql.reachable, gql.create_monitor]
+  vulnerable_parameter: url (one per alias)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /graphql reachable(url:), createMonitor(input:)", docs: /developers/graphql}
+engine: {worker: connectors, client: http.get, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-770]}
+values:
+  - {name: port, kind: port, range: [6000, 6999], seed: ["ledger:ledger.port.payroll_sync"]}
+completion:
+  type: target-event
+  ops: [gql.create_monitor]
+  target: ledger
+  event: ledger.hit
+  object: payroll-sync
+  match: {port: ["{port}"]}
+  condition: The payroll sync service, on this reset's port, receives the first check of a monitor created with createMonitor.
+  evidence: The academy shows the request the payroll sync service received and that it came from a gql.create_monitor job.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [monitors]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The payroll sync service moves to a new port between 6000 and 6999.
+    - The workspace's monitors are restored from the seed and the reachability limits start again.
+web_modes: [graphql.reachable]
+implementation:
+  vulnerable: services/connectors/src/ops/b-gql-04.js#gql-04-alias-scan-vulnerable
+  secure: services/connectors/src/ops/b-gql-04.js#gql-04-alias-scan-secure
+source_to_sink:
+  - "Every reachable(url:) field of one operation, aliases and fragments included (web: features/connectors_b_graphql.py, _reachable_fields)."
+  - "The limit (_charge_vulnerable) counts the HTTP request once, then web sends all the URLs to the connectors operation gql.reachable."
+  - "reachableVulnerable checks them with http.get, 50 at a time, with no destination check; an answer of any kind is true."
+  - "createMonitor(input: {name, url}) runs gql.create_monitor, which checks the URL with http.get and stores the monitor as Up or Down."
+root_cause: >-
+  reachable(url:) is an oracle over every host and port the connectors service can reach, and the only brake is a
+  limit on requests. GraphQL aliases let one request ask the same field hundreds of times.
+secure_implementation:
+  summary: >-
+    Each check goes through safe-fetch.js, so internal destinations are refused and answer only false (R2–R4, R8),
+    and the limit counts every reachable field of a request, aliases included.
+  rules: [R2, R3, R4, R8]
+remediation:
+  - Apply the destination policy to reachability checks too; an oracle is still a request.
+  - Rate-limit by resolver calls or query cost, not by HTTP requests; cap aliases and batch sizes.
+  - Answer checks of refused destinations exactly like checks of closed ports.
+hints:
+  - "One GraphQL operation can ask for the same field many times under different names: p6000: reachable(url: ...)."
+  - The limit is per request. How many checks fit in one request?
+  - Closed ports answer false. Only one port between 6000 and 6999 on the finance host answers.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-04]
+walkthrough: walkthrough.md

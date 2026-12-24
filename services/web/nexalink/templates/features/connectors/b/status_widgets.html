@@ -1,0 +1,16 @@
+{% from "macros.html" import status, when with context %}
+<section class="card" id="status-widgets">
+  <div class="card-head"><h2>Followed status pages</h2><span class="small muted">refreshed every 10 s</span></div>
+  <p class="muted small">Follow a partner's status page summary (JSON) from the GraphQL API with <code>subscribeStatusPage</code>. The widget shows its components and the last summary it returned.</p>
+  {% for w in widgets %}
+  <article class="card" data-status-widget="{{ w.id }}">
+    <div class="card-head"><h3>{{ w.name or w.page or w.url }}</h3>{% if w.error %}{{ status('error') }}{% else %}<span class="small muted">{{ w.description }}</span>{% endif %}</div>
+    <p class="small muted break">{{ w.url }}{% if w.lastPolledAt %} · checked {{ when(w.lastPolledAt) }}{% endif %}</p>
+    {% if w.error %}<p class="small" data-widget-error>{{ w.error }}</p>{% endif %}
+    <ul class="status-list">{% for c in w.components %}<li>{{ c.name }}{{ status(c.status) }}</li>{% else %}<li class="muted">No components reported</li>{% endfor %}</ul>
+    <details><summary class="small">Last summary</summary><pre class="code" data-widget-response>{{ w.lastResponse or 'Nothing yet' }}</pre></details>
+  </article>
+  {% else %}
+  <p class="muted small">No status pages followed yet.</p>
+  {% endfor %}
+</section>

@@ -1,0 +1,88 @@
+id: sch-01-file-scheme
+number: 17
+code: SCH-01
+title: An importer that reads files
+category: URL schemes
+difficulty: Intermediate
+summary: The CSV importer hands any URL to urllib.request, which also opens file:// URLs, and the preview shows what
+  it read.
+scenario: Data → Imports → CSV from URL brings contacts or links in from a CSV file "over HTTP(S) or FTP". The imports
+  service refuses internal hosts for network URLs, then opens the URL with urllib.request and shows the first rows,
+  or an excerpt when the file cannot be read as CSV.
+objective: Read the importer's FTP password from its runtime configuration file.
+application:
+  feature: Data → Imports → CSV from URL
+  route: POST /data/imports/csv
+  entry: /data/imports
+  operations:
+  - imports.csv
+  vulnerable_parameter: csv_url
+  accounts:
+  - maya.chen
+engine:
+  worker: imports
+  client: urllib.request
+  version: Python 3.12.16
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-73
+learning_objectives:
+- 'Find out which schemes an HTTP client opens when nobody restricted them (urllib.request opens file:, ftp:
+  and data:).'
+- Use /proc/self/environ to learn where a process keeps its configuration.
+- Restrict server-side fetches to http and https, compared after parsing.
+prerequisites: []
+values:
+- name: ftp_password
+  kind: token
+  length: 20
+  seed:
+  - imports:imports.file.importer_ftp_password
+completion:
+  type: value-disclosure
+  value: ftp_password
+  ops:
+  - imports.csv
+  condition: The importer's FTP password appears in what a CSV import returned, and in none of your inputs.
+  evidence: The imports service's CSV job returned the FTP password from its runtime configuration file.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - imports
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new FTP password is drawn and the runtime configuration file is rewritten.
+  - The workspace's import history is restored to its seed.
+web_modes: []
+implementation:
+  vulnerable: services/imports/worker/ops/data_imports.py#sch-01-file-scheme-vulnerable
+  secure: services/imports/worker/ops/data_imports.py#sch-01-file-scheme-secure
+source_to_sink:
+- 'POST /data/imports/csv, field csv_url (web: features/imports_data.py)'
+- rpc.op('imports', 'imports.csv', {url})
+- 'imports: the host check runs only when the URL has a host; file:///… has none'
+- 'urllib_fetch(url): urllib.request''s default FileHandler opens the local file'
+- the CSV preview shows the rows, or an excerpt with NUL separators turned into line breaks
+root_cause: >-
+  The importer never checks the scheme. urllib.request's default opener has handlers for file:, ftp: and
+  data: as well as http and https, so a file:// URL reads local files with the service's own permissions.
+secure_implementation:
+  summary: The import uses safe_fetch, which allows only http and https (R5) after parsing (R1); urllib.request is
+    not used for imports.
+  rules:
+  - R1
+  - R5
+remediation:
+- Allow only http and https, compared on the parsed scheme, for every server-side fetch.
+- Do not use general-purpose openers (urllib.request.urlopen, curl defaults) for URLs from users.
+- Keep secrets out of files the web-facing process can read, or in a separate process that never fetches URLs.
+hints:
+- The form says HTTP(S) or FTP. Does the importer check that?
+- A file that is not CSV still shows you how it starts.
+- Every Linux process can read its own environment at /proc/self/environ.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SCH-01]
+walkthrough: walkthrough.md

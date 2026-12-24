@@ -15,8 +15,13 @@ COPY services/_shared/policy.json /opt/nexalink/policy.json
 COPY services/imports/worker /opt/nexalink/worker
 COPY services/imports/tests /opt/nexalink/tests
 WORKDIR /opt/nexalink
+# The runtime configuration files' paths (never their contents) are passed to the server; the seed hooks write the
+# files on the /run/nexalink tmpfs.
 ENV WORKER_NAME=imports \
+    IMPORTER_CONFIG=/run/nexalink/importer.env \
+    SYNC_AGENT_CONFIG=/run/nexalink/sync-agent.env \
+    SYNC_REDIS_CONFIG=/run/nexalink/sync-redis.env \
     NEXALINK_SECRET_ENV="SERVICE_KEY OBSERVER_TOKEN CONTROL_KEY" \
-    NEXALINK_PASS_ENV="PYTHONPATH PYTHONDONTWRITEBYTECODE PYTHONUNBUFFERED WORKER_NAME APP_NET CORP_NET INET_NET VALIDATOR_OBSERVER_URL NEXALINK_DEFAULT_MODE"
+    NEXALINK_PASS_ENV="IMPORTER_CONFIG SYNC_AGENT_CONFIG SYNC_REDIS_CONFIG PYTHONPATH PYTHONDONTWRITEBYTECODE PYTHONUNBUFFERED WORKER_NAME APP_NET CORP_NET INET_NET VALIDATOR_OBSERVER_URL NEXALINK_DEFAULT_MODE"
 ENTRYPOINT ["/usr/local/sbin/netinit"]
 CMD ["python", "-m", "worker.server"]

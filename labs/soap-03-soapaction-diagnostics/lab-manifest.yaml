@@ -1,0 +1,77 @@
+id: soap-03-soapaction-diagnostics
+number: 40
+code: SOAP-03
+title: The action in the header
+category: SOAP API
+difficulty: Beginner
+api: soap
+technique: cloud-metadata
+techniques: [cloud-metadata]
+summary: DiagnosticsService checks CheckEndpoint, but the old ProbeEndpoint action in the SOAPAction header still reaches an unchecked probe.
+scenario: >
+  Partner systems use NexaLink's SOAP DiagnosticsService to check that an endpoint answers before they register it.
+  Its WSDL lists one operation, CheckEndpoint, which goes through NexaLink's destination policy and only says whether
+  the endpoint is reachable. The service description also says that CheckEndpoint replaced ProbeEndpoint and that
+  agents still sending the ProbeEndpoint SOAPAction get the old full probe report. The connectors service runs on a
+  cloud instance whose metadata carries instance tags, one of them a deploy key.
+objective: Read the connectors instance's DeployKey tag from the metadata service through DiagnosticsService.
+learning_objectives:
+  - Understand how SOAP 1.1 dispatches on the SOAPAction header (and SOAP 1.2 on the action parameter) as well as on the body.
+  - Find a legacy operation that a WSDL no longer lists but a server still routes.
+  - Read instance tags from cloud metadata at /latest/meta-data/tags/instance/.
+prerequisites: [CLD-01]
+application:
+  feature: SOAP API → DiagnosticsService → CheckEndpoint with the ProbeEndpoint action
+  route: POST /soap/DiagnosticsService
+  entry: /developers
+  operations: [soap.diagnostics.probe]
+  vulnerable_parameter: Endpoint (with SOAPAction urn:nexalink:diagnostics#ProbeEndpoint)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /soap/DiagnosticsService", docs: "/soap/DiagnosticsService?wsdl"}
+engine: {worker: connectors, client: http.get, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-1059]}
+values:
+  - {name: key, kind: token, length: 20, seed: ["imds:imds.connectors.tag.DeployKey"]}
+completion:
+  type: value-disclosure
+  value: key
+  ops: [soap.diagnostics.probe]
+  condition: The DeployKey tag of the connectors instance appears in the answer of a probe the connectors service ran, and in nothing you sent.
+  evidence: The academy names the address connectors connected to (169.254.169.254:80) and that the lab's value came back in a ProbeEndpoint report.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The connectors instance gets a new DeployKey tag in its metadata.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/a-soap.js#soap-03-soapaction-diagnostics-vulnerable
+  secure: services/connectors/src/ops/a-soap.js#soap-03-soapaction-diagnostics-secure
+source_to_sink:
+  - "The Endpoint element of a DiagnosticsService request whose SOAPAction is urn:nexalink:diagnostics#ProbeEndpoint (web: features/connectors_a_soap.py, check_endpoint)."
+  - "The handler routes the legacy action to the connectors operation soap.diagnostics.probe instead of the checked CheckEndpoint."
+  - "connectors: probeVulnerable runs http.get on the endpoint with no destination check."
+  - "The ProbeEndpointResponse returns the status, content type and the first 4 KB of the answer in Content."
+root_cause: >
+  The service validates the operation named in the body but dispatches on the action header, and the old action
+  still leads to code that never had a destination check. Removing an operation from the WSDL did not remove it from
+  the server.
+secure_implementation:
+  summary: >
+    The legacy probe goes through safeFetch like CheckEndpoint: 169.254.169.254 is link-local and refused before a
+    connection is made, and the caller gets the fault "We couldn't fetch that URL."
+  rules: [R1, R2, R3, R4, R8]
+remediation:
+  - Remove retired operations from the server, not just from the WSDL, or route them to the current, checked code.
+  - Dispatch on one thing (the body element) and reject requests whose SOAPAction does not match it.
+  - Apply the destination policy in the one function every operation uses to fetch.
+  - Require IMDSv2 session tokens so a plain GET cannot read metadata.
+hints:
+  - Read the WSDL's documentation, not only its operations.
+  - SOAP 1.1 sends the action in the SOAPAction HTTP header. Keep the CheckEndpoint body and change the header.
+  - Instance tags are listed at /latest/meta-data/tags/instance/ on 169.254.169.254.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-03]
+walkthrough: walkthrough.md

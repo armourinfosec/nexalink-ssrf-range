@@ -1,0 +1,81 @@
+id: soap-ins-04-legacy-directory
+number: 69
+code: SOAP-INS-04
+title: The directory's blind spot
+category: SOAP API
+difficulty: Insane
+api: soap
+technique: basic
+techniques: [basic, blind]
+summary: A legacy directory service checks endpoints with no destination check and answers only with a fault class, enough to map the office network.
+scenario: >-
+  Integration health lists the legacy SOAP endpoints NexaLink still runs for older partner integrations. One is
+  LegacyDirectoryService, the office network directory: ListEntries lists the internal endpoints, and
+  LookupEndpoint checks that one answers. It never shows what an endpoint returned, only OK or a fault that names
+  why the check failed. Its description mentions a finance backoffice host that is not in the directory yet, with
+  a board pack export action.
+objective: Find the unlisted backoffice host and its port, and run the 2026-q4 board pack export on it.
+learning_objectives:
+  - Read a WSDL's documentation and operations for what a legacy service can do.
+  - Map hosts and ports from failure classes alone (unreachable, connection refused, invalid response, OK).
+  - Chain discovery into an action on a host nobody listed.
+prerequisites: [BAS-03, SOAP-03]
+application:
+  feature: Admin → Integration health → LegacyDirectoryService
+  route: POST /soap/LegacyDirectoryService (LookupEndpoint)
+  entry: /admin/integrations/health
+  operations: [soap.directory.lookup]
+  vulnerable_parameter: Endpoint
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /soap/LegacyDirectoryService (LookupEndpoint)", docs: "/soap/LegacyDirectoryService?wsdl"}
+engine: {worker: connectors, client: http.get, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-209]}
+values:
+  - {name: port, kind: port, range: [11000, 11999], seed: ["ledger:ledger.port.backoffice"]}
+completion:
+  type: target-event
+  ops: [soap.directory.lookup]
+  target: ledger
+  event: ledger.hit
+  object: backoffice
+  match: {port: ["{port}"]}
+  match_prefix: {path: /exports/run}
+  condition: The backoffice application, on this reset's port, receives a request for /exports/run from a LookupEndpoint job.
+  evidence: The academy shows the request the backoffice application received and that it came from a soap.directory.lookup job.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The backoffice application moves to a new port between 11000 and 11999.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/b-soap-ins-04.js#soap-ins-04-legacy-directory-vulnerable
+  secure: services/connectors/src/ops/b-soap-ins-04.js#soap-ins-04-legacy-directory-secure
+source_to_sink:
+  - "Admin → Integration health links /soap/LegacyDirectoryService?wsdl; its documentation names the office network and the unlisted backoffice host's /exports/run action."
+  - "LookupEndpoint's Endpoint elements (up to 32) go to the connectors operation soap.directory.lookup (web: features/connectors_b_soap.py)."
+  - "lookupVulnerable calls http.get on each, in parallel, with no destination check, and keeps only the failure class."
+  - "One Endpoint gives Status OK or a fault (Client.Unreachable, Client.ConnectionRefused, Server.Timeout, Server.InvalidResponse); several give one Result each."
+root_cause: >-
+  The lookup connects anywhere the caller names, and the failure class is a side channel: an absent address,
+  a closed port and a listening service each answer differently, so the network can be mapped without ever seeing a
+  response.
+secure_implementation:
+  summary: >-
+    Every endpoint is fetched with safe-fetch.js, which refuses internal destinations (R1–R7), and every failure,
+    refused or not, gets the same fault (R8).
+  rules: [R2, R3, R4, R8]
+remediation:
+  - Retire legacy endpoints or put them behind the same destination policy as everything else.
+  - Give one error for every kind of failure; failure classes are an oracle.
+  - Keep internal hosts out of public descriptions and documentation.
+hints:
+  - Admin → Integration health lists the legacy endpoints. Read the directory service's WSDL closely.
+  - Compare the directory's entries with what LookupEndpoint says about every address of the office network.
+  - LookupEndpoint takes several Endpoint elements at once. The backoffice port is in the 11000 range.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-INS-04]
+walkthrough: walkthrough.md

@@ -39,7 +39,8 @@ PARTNER_NAMES = (
 )
 MAX_FILES = 30
 
-LOCK = threading.Lock()
+# Re-entrant: the DNS answers log under LOCK and take an id from next_id(), which locks too.
+LOCK = threading.RLock()
 FILES: dict[str, dict] = {}
 CALLBACKS: deque = deque(maxlen=500)
 DNS_LOG: deque = deque(maxlen=500)

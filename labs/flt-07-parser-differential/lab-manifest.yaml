@@ -1,0 +1,92 @@
+id: flt-07-parser-differential
+number: 13
+code: FLT-07
+title: Two parsers, two hosts
+category: Filter bypass
+difficulty: Advanced
+techniques:
+- filter-bypass
+summary: Add feed checks the host that urllib.parse finds; requests connects to the host that urllib3 finds.
+scenario: 'Larkspur Logistics follows its publishers'' feeds in NexaLink. Add feed takes a feed URL from an approved publisher
+  (Northwind News or Harbor Weekly) only: the feeds service reads the URL''s host, checks it against the list, then fetches
+  the feed. When the answer is not a feed, the page shows the first kilobyte of what came back.'
+objective: Read the publisher API key from the feeds service's ingest console, which listens on 127.0.0.1:8003.
+application:
+  feature: Feeds → Add feed (approved publishers)
+  route: POST /feeds
+  entry: /feeds/new
+  operations:
+  - feeds.add
+  vulnerable_parameter: feed_url
+  accounts:
+  - maya.chen
+engine:
+  worker: feeds
+  client: requests checked by urllib.parse
+  version: 2.34.2
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-436
+learning_objectives:
+- Find a URL that a checker and a client parse into different hosts.
+- Use the userinfo and backslash rules of two URL parsers against each other.
+- Fix it by letting one parser decide and building the request from its result.
+prerequisites:
+- FLT-06
+values:
+- name: api_key
+  kind: token
+  length: 20
+  seed:
+  - feeds:feeds.console.publisher_api_key
+completion:
+  type: value-disclosure
+  value: api_key
+  ops:
+  - feeds.add
+  condition: The publisher API key comes back in the Add feed answer.
+  evidence: The feeds service connected to its own ingest console on 127.0.0.1:8003 and the job's output holds the per-reset
+    key, which none of your inputs did.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - feeds
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new publisher API key is drawn and seeded into the feeds ingest console.
+  - Larkspur's feeds are restored to the seeded set.
+web_modes: []
+implementation:
+  vulnerable: services/feeds/worker/ops/feeds.py#flt-07-parser-differential-vulnerable
+  secure: services/feeds/worker/ops/feeds.py#flt-07-parser-differential-secure
+source_to_sink:
+- 'POST /feeds, field feed_url (web: features/feeds_feeds.py add())'
+- rpc.op('feeds', 'feeds.add', {feed_url})
+- 'feeds: urlsplit(feed_url).hostname must be an approved publisher'
+- 'requests.get(feed_url): urllib3 splits the authority at the backslash and connects to 127.0.0.1:8003'
+- 'Not a valid feed. The server returned: the console page'
+root_cause: The allowlist and the HTTP client use two different URL parsers. urllib.parse treats everything up to the last
+  @ as userinfo, so `127.0.0.1:8003\@www.northwind-news.example` has the host www.northwind-news.example; urllib3 ends the
+  authority at the backslash and connects to 127.0.0.1:8003.
+secure_implementation:
+  summary: 'One strict parser decides: a backslash or userinfo is refused, its host is the one checked against the publishers,
+    and safe_fetch builds the request from those parts.'
+  rules:
+  - R1
+  - R2
+  - R3
+  - R4
+remediation:
+- Parse the URL once, check the parsed host, and build the request from the parsed parts, never from the original string.
+- Refuse userinfo, backslashes and control characters in server-side URLs.
+- Keep debug consoles off production workers, even on loopback.
+hints:
+- Add feed checks the host. Which library decides what the host is, and which one connects?
+- urllib.parse and urllib3 disagree about where the authority of a URL ends.
+- 'Put a backslash between a loopback address and the approved host: `http://127.0.0.1:8003\@www.northwind-news.example/`.'
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[FLT-07]
+walkthrough: walkthrough.md

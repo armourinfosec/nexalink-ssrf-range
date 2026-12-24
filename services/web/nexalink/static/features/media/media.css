@@ -1,0 +1,4 @@
+/* Media pages: the weekly digest preview. */
+.digest-preview { width: 100%; min-height: 480px; border: 1px solid var(--border, #d8dee4); border-radius: 8px; background: #fff; }
+@media (max-width: 480px) { .digest-preview { min-height: 560px; } }
+.link-preview-image { max-width: 100%; height: auto; border-radius: 6px; display: block; }

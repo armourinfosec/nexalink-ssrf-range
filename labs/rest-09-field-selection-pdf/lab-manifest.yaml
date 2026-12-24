@@ -1,0 +1,76 @@
+id: rest-09-field-selection-pdf
+number: 37
+code: REST-09
+title: One field too many
+category: REST API
+difficulty: Advanced
+api: rest
+technique: documents
+techniques: [documents, second-order]
+summary: The PDF endpoint's field selection accepts an internal column that holds a publisher's raw description markup.
+scenario: >-
+  GET /api/v2/collections/{id}/export.pdf prints a collection as a table, and ?fields= picks the columns: the
+  OpenAPI document lists links.title, links.url, links.description, links.site_name, links.created_at and
+  links.notes. Link previews keep more than the API documents, including the description markup the publisher's
+  page declared.
+objective: Get the PDF signing notes from the config service into a collection export.
+learning_objectives:
+  - Probe a field-selection parameter for columns the API does not document.
+  - Plant HTML through one feature (a link preview) and have another feature (a PDF export) render it.
+  - Recognise that a renderer turns stored markup into server-side requests.
+prerequisites: [DOC-01]
+application:
+  feature: REST API → GET /api/v2/collections/{id}/export.pdf?fields=
+  route: GET /api/v2/collections/{id}/export.pdf
+  entry: /developers
+  operations: [api.collections.export_pdf]
+  vulnerable_parameter: fields (links.description_html)
+  accounts: [maya.chen]
+api_entry: {endpoint: "GET /api/v2/collections/{id}/export.pdf?fields=", docs: /api/v2/openapi.json}
+engine: {worker: export, client: WeasyPrint, version: "70.0", language: Python}
+cwe: {primary: CWE-918, related: [CWE-213]}
+values:
+  - {name: notes, kind: token, length: 20, seed: ["corpsim:corpsim.config.pdf_signing_notes"]}
+completion:
+  type: value-disclosure
+  value: notes
+  ops: [api.collections.export_pdf]
+  condition: A collection PDF from the field-selection endpoint carries the config service's PDF signing notes.
+  evidence: The export api.collections.export_pdf job fetched config.nexalink.internal/pdf/signing-notes while rendering and the PDF held the passphrase hint.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [links, exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new passphrase hint and seed it into the config service's PDF signing notes.
+    - Restore Larkspur's links and link previews, removing links saved during the attempt, and remove exports.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/documents.py#rest-09-vulnerable
+  secure: services/export/worker/ops/documents.py#rest-09-secure
+source_to_sink:
+  - Saving a link (POST /links) stores its preview, including the description markup from the page's og:description, in link_previews.
+  - GET /api/v2/collections/{id}/export.pdf?fields= passes the selected columns and the collection's rows to the export operation api.collections.export_pdf (web, features/export_documents.py).
+  - api.collections.export_pdf accepts any column the rows carry and prints *_html columns as markup, not text.
+  - WeasyPrint's default URL fetcher loads what that markup names; a <a rel="attachment"> or <link rel="attachment"> response is embedded in the PDF.
+root_cause: >-
+  Field selection is checked against the row's columns, not against the documented fields, so an internal column of
+  stored third-party markup reaches the PDF template unescaped, and the renderer fetches its references with no
+  destination check.
+secure_implementation:
+  summary: >-
+    The patched build accepts only the documented fields (any other is a 422), prints every value as escaped text,
+    and renders with safe.policy_url_fetcher, which applies the destination policy to every reference.
+  rules: [R1, R2, R3, R4, R5, R7]
+remediation:
+  - Validate field selection against an allowlist of documented, public fields.
+  - Escape every value placed in a document template; never store third-party markup as trusted HTML.
+  - Give renderers a URL fetcher that applies the destination policy.
+hints:
+  - Ask the PDF endpoint for a field that does not exist and read the error.
+  - Link previews keep the description markup the publisher's page declared.
+  - Your own page on the exploit server can declare any og:description you like.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-09]
+walkthrough: walkthrough.md

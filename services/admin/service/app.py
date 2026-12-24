@@ -249,7 +249,7 @@ def build_app(state: State) -> httpd.App:
     def v(slot: str) -> str:
         return esc(slots.get(slot))
 
-    @app.route("GET,HEAD", r"/support/tokens")
+    @app.route("GET,HEAD,POST", r"/support/tokens")
     def support_tokens(req):
         rows = [["Tier 2 support (shared)", f"<code>{v('admin.support.access_token')}</code>", "workspaces:read, "
                  "members:impersonate", "2027-01-31"],
@@ -282,7 +282,7 @@ def build_app(state: State) -> httpd.App:
                 ["Vidcast", "<code>psk_••••••••19e4</code>", "embeds"]]
         return ui("Partner syndication keys", "<div class=card>" + table(["Partner", "Key", "Content"], rows) + "</div>")
 
-    @app.route("GET,HEAD", r"/security/backup-codes")
+    @app.route("GET,HEAD,POST", r"/security/backup-codes")
     def backup_codes(req):
         codes = "".join(f"<li><code>{c}</code></li>" for c in ("4821-7730", "1093-5562", "8810-2047", "3356-9120"))
         body = (f"<div class=card><p>Platform admin emergency access code: <code>{v('admin.security.backup_codes')}"
@@ -310,7 +310,7 @@ def build_app(state: State) -> httpd.App:
                 ["Last run", "2026-12-24 05:40 UTC · 1,912 items"]]
         return ui("Feed ingest", "<div class=card>" + table(["Setting", "Value"], rows) + "</div>")
 
-    @app.route("GET,HEAD", r"/queues")
+    @app.route("GET,HEAD,POST", r"/queues")
     def queues(req):
         rows = [["webhooks.deliveries", "14", "0", "2.1 s"], ["imports.rows", "0", "0", "0.4 s"],
                 ["feeds.refresh", "37", "1", "6.8 s"], ["exports.render", "2", "0", "11.0 s"]]
@@ -352,7 +352,7 @@ def build_app(state: State) -> httpd.App:
                "internal_ref": slots.get("admin.components.internal_status")}
         return json_response(doc)
 
-    @app.route("GET,HEAD", r"/relay/key")
+    @app.route("GET,HEAD,POST", r"/relay/key")
     def relay_key(req):
         body = (f"<div class=card><p>Webhook relay key: <code>{v('admin.relay.key')}</code></p>"
                 "<p class=muted>The relay signs deliveries forwarded to partner endpoints.</p></div>")

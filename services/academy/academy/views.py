@@ -32,8 +32,10 @@ DOC_TITLES = {
     "remediation": "Remediation",
     "security-model": "Security model",
     "troubleshooting": "Troubleshooting",
-    "contracts": "Internal contracts",
 }
+# Never listed or served: the README is the repository's front page and contracts.md is the builders'
+# address and port map, which would give away every lab's target.
+_HIDDEN_DOCS = {"readme", "contracts"}
 _DOC_SLUG = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 _LAB_REF = re.compile(r"^[A-Z]+(?:-(?:VH|INS))?-\d{2}$")
 LABS_TTL = 3.0
@@ -682,9 +684,10 @@ def _available_docs() -> list[tuple[str, str]]:
     docs_dir = _settings().docs_dir
     if not docs_dir.is_dir():
         return []
-    present = {p.stem: p for p in docs_dir.glob("*.md") if p.is_file() and _DOC_SLUG.match(p.stem)}
+    present = {p.stem: p for p in docs_dir.glob("*.md")
+               if p.is_file() and _DOC_SLUG.match(p.stem) and p.stem.lower() not in _HIDDEN_DOCS}
     ordered = [slug for slug in DOC_TITLES if slug in present]
-    ordered += sorted(slug for slug in present if slug not in DOC_TITLES and slug.lower() != "readme")
+    ordered += sorted(slug for slug in present if slug not in DOC_TITLES)
     return [(slug, _doc_title(slug, present[slug])) for slug in ordered]
 
 

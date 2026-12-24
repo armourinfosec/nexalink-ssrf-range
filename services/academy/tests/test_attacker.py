@@ -143,3 +143,18 @@ def test_deleting_records_and_clearing_the_zone(env, outside):
     assert outside.requests("DELETE", "/v1/dns/records")[-1]["query"] == {}
     assert outside.records == {} and outside.dns_log == []
     assert env.post("/dns/records/delete", {"name": ""}).status_code == 302
+
+
+# ------------------------------------------------------------------------------------------ JSON views for scripts
+def test_attacker_pages_answer_in_json_for_scripts(env, outside):
+    cbs = env.client.get("/callbacks?format=json")
+    assert cbs.status_code == 200 and cbs.is_json
+    hosts = [c.get("host") or c.get("name") for c in cbs.get_json()["callbacks"]]
+    assert any("zzhttpprobe" in str(h) for h in hosts) or "zzhttpprobe" in cbs.get_data(as_text=True)
+    accept = env.client.get("/callbacks", headers={"Accept": "application/json"})
+    assert accept.is_json
+    exploit = env.client.get("/exploit?format=json")
+    assert exploit.is_json and set(exploit.get_json()) >= {"files", "access"}
+    dns = env.client.get("/dns", headers={"Accept": "application/json"})
+    assert dns.is_json and set(dns.get_json()) >= {"records", "log"}
+    assert not env.client.get("/dns").is_json      # a browser still gets the page

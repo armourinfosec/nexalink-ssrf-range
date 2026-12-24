@@ -1,0 +1,70 @@
+id: gql-07-batched-verdict
+number: 52
+code: GQL-07
+title: Validated in one operation, fetched in the next
+category: GraphQL API
+difficulty: Advanced
+api: graphql
+technique: dns-rebinding
+techniques: [dns-rebinding, cloud-metadata]
+summary: A batch shares one verdict per host name, and the preview that trusts it resolves the name again.
+scenario: >-
+  Integrations call validateLink before previewLink, often in one batched GraphQL request. To save work, the API
+  keeps validateLink's verdict for each host name for the rest of the request, and previewLink skips its own check
+  when the host was already approved. The previews instance's metadata service hands out role credentials.
+objective: Get the previews role's credentials and download the newest object of the nexalink-preview-cache bucket.
+learning_objectives:
+  - Use batched GraphQL operations that share request state.
+  - Build a DNS rebinding name that answers a public address first and an internal one next.
+  - Turn instance role credentials into a signed storage request.
+prerequisites: [CLD-01]
+application:
+  feature: GraphQL API → batch [validateLink, previewLink]
+  route: POST /graphql (a batched array)
+  entry: /developers/graphql
+  operations: [gql.validate_link, gql.preview_link]
+  vulnerable_parameter: url (the host name in both operations)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /graphql [validateLink, previewLink]", docs: /developers/graphql}
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-367, CWE-350]}
+values: []
+completion:
+  type: credential-use
+  condition: Storage serves the newest object of nexalink-preview-cache to credentials the previews role got from instance metadata.
+  evidence: Storage served the preview cache object to nexalink-previews-svc credentials minted for a gql.preview_link job.
+cloud: {bucket: nexalink-preview-cache, key: cache/2026-12-23/previews.json}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Revoke the role credentials handed out during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/graphql.py#gql-07-vulnerable
+  secure: services/previews/worker/ops/graphql.py#gql-07-secure
+source_to_sink:
+  - In one batched request, validateLink(url) asks the previews service to resolve and classify the host (gql.validate_link).
+  - web stores the verdict per host name in the request's shared cache (features/previews_graphql.py).
+  - previewLink(url) finds an "allowed" verdict for the same name and the previews operation gql.preview_link calls requests.get(url).
+  - requests resolves the name again; a rebinding name now answers 169.254.169.254 and the metadata response comes back in the excerpt.
+root_cause: >-
+  The verdict belongs to a name, not to the address the fetch connects to. Between the check and the use the name is
+  resolved twice, and a name with a zero TTL can answer differently each time.
+secure_implementation:
+  summary: >-
+    previewLink no longer trusts a cached verdict: safe_fetch resolves the name, checks every address and connects to
+    the one it checked, so a second answer can never be used.
+  rules: [R2, R3, R4]
+remediation:
+  - Check and connect in one step, to one resolved address; never cache a verdict by name.
+  - Keep request-scoped caches to data that cannot change between operations.
+  - Require IMDSv2 tokens and scope instance roles to what the service needs.
+hints:
+  - Send a JSON array to /graphql to run several operations in one request.
+  - The dashboard's DNS page documents names that change their answer after a number of lookups.
+  - The role credentials are under /latest/meta-data/iam/security-credentials/ on the metadata service.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-07]
+walkthrough: walkthrough.md

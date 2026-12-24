@@ -16,6 +16,8 @@ from email.utils import formatdate
 from nexalink_common import httpd
 from nexalink_common.httpd import Response, json_response
 
+from .syndication import Syndication, load_seed
+
 NORTHWIND = ("northwind-news.example", "www.northwind-news.example")
 HARBOR = ("harbor-weekly.example", "www.harbor-weekly.example")
 ARTICLES = [
@@ -143,9 +145,10 @@ def northwind() -> httpd.App:
     return app
 
 
-def harbor() -> httpd.App:
+def harbor(synd: Syndication | None = None) -> httpd.App:
     app = httpd.App("harbor")
     base = "http://harbor-weekly.example"
+    published = synd.feed_for("http://www.harbor-weekly.example/rss.xml") if synd else None
 
     @app.route("GET,HEAD", r"/")
     def home(req):
@@ -165,8 +168,14 @@ def harbor() -> httpd.App:
 
     @app.route("GET,HEAD", r"/rss\.xml")
     def feed(req):
-        return rss("Harbor Weekly", base + "/", "Ports, ferries and harbour news",
-                   [(t, f"{base}/news/{s}", d, f"{t}.") for s, t, d in HARBOR_ITEMS])
+        if published is None:
+            return rss("Harbor Weekly", base + "/", "Ports, ferries and harbour news",
+                       [(t, f"{base}/news/{s}", d, f"{t}.") for s, t, d in HARBOR_ITEMS])
+        # This week's stories first, then the earlier issues the feed still carries.
+        this_week = "".join(f"<item><title>{esc(t)}</title><link>{base}/news/{s}</link><guid>{base}/news/{s}</guid>"
+                            f"<pubDate>{rfc822(d)}</pubDate><description>{esc(t)}.</description></item>"
+                            for s, t, d in HARBOR_ITEMS)
+        return synd.rss(published, before=this_week)
 
     return app
 
@@ -271,6 +280,10 @@ def partner_sso() -> httpd.App:
     def jwks(req):
         return {"keys": []}
 
+    @app.route("GET,HEAD", r"/health")
+    def health(req):
+        return {"status": "ok", "version": "4.12.3"}
+
     @app.route("GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS", r"/continue")
     def cont(req):
         target = req.query.get("to", "")
@@ -333,6 +346,20 @@ def statusbeam() -> httpd.App:
                 "components": [{"name": "API", "status": "operational"}, {"name": "Dashboard", "status": "operational"},
                                {"name": "Notifications", "status": "operational"}]}
 
+    @app.route("GET,HEAD", r"/api/v2/summary\.json")
+    def summary(req):
+        """The status-page format NexaLink's status pages poll: page, overall status, components, incidents."""
+        names = [("Partner SSO", "operational"), ("Acme CRM", "degraded_performance"), ("PartnerDrive", "operational"),
+                 ("Survey platform", "operational"), ("Open data mirror", "operational")]
+        return {"page": {"id": "sb-7f3k2", "name": "StatusBeam", "url": "http://status.statusbeam.example",
+                         "time_zone": "Etc/UTC", "updated_at": "2026-12-24T07:55:00Z"},
+                "status": {"indicator": "minor", "description": "Partially Degraded Service"},
+                "components": [{"id": f"cmp-{n}", "name": name, "status": state, "position": n,
+                                "updated_at": "2026-12-24T07:55:00Z"} for n, (name, state) in enumerate(names, 1)],
+                "incidents": [{"id": "inc-2412", "name": "Slower webhook delivery for Acme CRM",
+                               "status": "monitoring", "impact": "minor", "created_at": "2026-12-24T06:40:00Z"}],
+                "scheduled_maintenances": []}
+
     @app.route("GET,HEAD", r"/")
     def home(req):
         return html_page("StatusBeam status", "<h1>All Systems Operational</h1>", "StatusBeam")
@@ -340,18 +367,20 @@ def statusbeam() -> httpd.App:
     return app
 
 
-def build_app() -> httpd.App:
+def build_app(seed: dict | None = None) -> httpd.App:
+    synd = Syndication(seed if seed is not None else load_seed())
     sites: dict[str, httpd.App] = {}
     for name in NORTHWIND:
         sites[name] = northwind()
     for name in HARBOR:
-        sites[name] = harbor()
+        sites[name] = harbor(synd)
     sites["cdn.brightpixel.example"] = brightpixel()
     sites["files.partnerdrive.example"] = partnerdrive()
     sites["hooks.acmecrm.example"] = acmecrm()
     sites["id.partner-sso.example"] = partner_sso()
     sites["video.vidcast.example"] = vidcast()
     sites["status.statusbeam.example"] = statusbeam()
+    synd.install(sites)
     front = httpd.App("partners", "nginx/1.26.2")
 
     @front.route("GET,HEAD", r"/healthz")

@@ -1,0 +1,77 @@
+id: gql-ins-03-header-template
+number: 76
+code: GQL-INS-03
+title: A deprecated header template
+category: GraphQL API
+difficulty: Insane
+api: graphql
+technique: documents
+techniques: [documents, redirects]
+summary: A deprecated theme field loads a header page from the brand CDN, whose redirect leads anywhere, into the PDF.
+scenario: >-
+  Collection exports through GraphQL take a theme. Header templates (pages drawn at the top of each export) were
+  retired from the documentation, but exportCollection still accepts them, as long as the template's address is on
+  the brand CDN, cdn.brightpixel.example, which also serves the click-tracking links of partner newsletters
+  (/r?u=). The export service draws the collection page in its browser and prints it to PDF.
+objective: Read the Project Heron page from the internal wiki in an exported PDF.
+learning_objectives:
+  - Find deprecated fields with introspection (includeDeprecated).
+  - Chain an allowlisted host's open redirect to reach a page of your own.
+  - Use frames in a server-rendered page to load internal addresses.
+prerequisites: [GQL-01, RED-01, DOC-02]
+application:
+  feature: "GraphQL API → Mutation.exportCollection(id:, theme: {headerTemplateUrl})"
+  route: POST /graphql
+  entry: /developers/graphql
+  operations: [gql.export_collection_theme]
+  vulnerable_parameter: theme.headerTemplateUrl (deprecated)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /graphql (Mutation.exportCollection)", docs: /developers/graphql}
+engine: {worker: export, client: Chromium (Playwright), version: "156 (Playwright 1.66.1)", language: Python}
+cwe: {primary: CWE-918, related: [CWE-601]}
+values:
+  - {name: memo, kind: token, length: 20, seed: ["corpsim:corpsim.wiki.m_and_a"]}
+completion:
+  type: value-disclosure
+  value: memo
+  ops: [gql.export_collection_theme]
+  condition: A themed collection export's header template frames the internal Project Heron page and the PDF shows it.
+  evidence: The export gql.export_collection_theme job's browser loaded wiki.nexalink.internal/finance/m-and-a and the PDF held the data room access code.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new data room access code and seed it into the internal wiki's Project Heron page.
+    - Remove the exports made during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/browser.py#gql-ins-03-vulnerable
+  secure: services/export/worker/ops/browser.py#gql-ins-03-secure
+source_to_sink:
+  - Introspection with includeDeprecated shows ExportThemeInput.headerTemplateUrl (web, features/export_browser.py).
+  - Mutation.exportCollection passes the theme to the export operation gql.export_collection_theme.
+  - gql.export_collection_theme checks that the template URL's host is cdn.brightpixel.example, then puts it in an iframe of the collection page and renders it in Chromium with no proxy.
+  - cdn.brightpixel.example/r?u= redirects to your exploit page, whose own iframe loads http://wiki.nexalink.internal/finance/m-and-a; the PDF header shows it.
+root_cause: >-
+  Only the address as given is checked against the allowlist; the browser then follows the CDN's redirect and
+  loads whatever the template page frames, with no destination policy of its own.
+secure_implementation:
+  summary: >-
+    The patched build keeps the CDN rule and renders behind the per-job policy proxy: each redirect hop and every
+    frame the template loads is checked by the destination policy, so the internal wiki is refused and the export
+    fails with one message.
+  rules: [R1, R2, R3, R4, R5, R6, R7]
+remediation:
+  - Remove deprecated inputs from the schema once nothing uses them, instead of only hiding them.
+  - Check every hop and every request a renderer makes, not just the first URL.
+  - Close open redirects on hosts you put on allowlists.
+solution: solution.py
+hints:
+  - Introspection hides deprecated fields unless you ask for them.
+  - The brand CDN has a redirect endpoint.
+  - The header template is a page, and pages can frame other pages.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-INS-03]
+walkthrough: walkthrough.md

@@ -1,0 +1,93 @@
+id: flt-06-userinfo-prefix
+number: 12
+code: FLT-06
+title: The part before the @
+category: Filter bypass
+difficulty: Advanced
+summary: Workspace logos must come from the brand CDN, checked as a string prefix of the URL, and everything before
+  an @ is only a user name.
+scenario: Owners and admins can set the workspace logo from the Brightpixel CDN on Settings → Workspace. To make
+  sure logos only come from there, the media service checks that the URL starts with http://cdn.brightpixel.example.
+  It downloads the logo with PHP curl and, when the file is not an image, quotes the start of it.
+objective: Read the image CDN signing key from the media service's loopback console.
+application:
+  feature: Settings → Workspace → Logo from CDN
+  route: POST /settings/workspace/logo-url
+  entry: /settings/workspace
+  operations:
+  - workspace.logo_from_cdn
+  vulnerable_parameter: logo_url
+  accounts:
+  - maya.chen
+  - leo.martins
+engine:
+  worker: media
+  client: PHP curl (ext-curl on libcurl 8.14.1)
+  version: PHP 8.4.29, libcurl 8.14.1
+  language: PHP
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-20
+learning_objectives:
+- 'Read a URL the way a client does: scheme, userinfo, host, port and path.'
+- Use the userinfo part (allowed@target) or a longer host name to satisfy a string-prefix allowlist.
+- Compare an allowlist with the parsed host, never with the string.
+prerequisites:
+- FLT-01
+values:
+- name: cdn_signing_key
+  kind: token
+  length: 20
+  seed:
+  - media:media.console.cdn_signing_key
+completion:
+  type: value-disclosure
+  value: cdn_signing_key
+  ops:
+  - workspace.logo_from_cdn
+  condition: The CDN signing key comes back in the answer of a Logo from CDN request.
+  evidence: The media service fetched its own loopback console and quoted the signing key.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - branding
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new CDN signing key is drawn and seeded into the media console.
+  - Avatars and logos are restored from the seed data.
+web_modes: []
+implementation:
+  vulnerable: services/media/src/Ops/Logos.php#flt-06-userinfo-prefix-vulnerable
+  secure: services/media/src/Ops/Logos.php#flt-06-userinfo-prefix-secure
+source_to_sink:
+- 'POST /settings/workspace/logo-url, form field logo_url (web: features/media_workspace.py)'
+- rpc.op('media', 'workspace.logo_from_cdn', {url})
+- 'media: str_starts_with($url, ''http://cdn.brightpixel.example'')'
+- Clients::curl($url) → libcurl takes cdn.brightpixel.example as the user name and 127.0.0.1:8081 as the host
+- 'A non-image answer is quoted back: "Unsupported image (text/html, N bytes): …"'
+root_cause: 'A string prefix says nothing about the host: in http://cdn.brightpixel.example@127.0.0.1:8081/ the
+  allowed name is userinfo, and in http://cdn.brightpixel.example.127-0-0-1.ip.oast.test:8081/ it is only the first
+  labels of another name.'
+secure_implementation:
+  summary: SafeFetch parses the URL once with a strict parser, refuses userinfo, compares the parsed host with the
+    CDN name, then resolves, classifies and pins the address (loopback is refused).
+  rules:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R8
+remediation:
+- Parse the URL and compare the parsed host with the allowlist (exact match or a dot-anchored suffix).
+- Refuse URLs with userinfo.
+- Check the resolved address as well, and pin it.
+hints:
+- What exactly does the check compare? Try a URL that starts with the CDN address but goes elsewhere.
+- In a URL, everything between // and @ is a user name and password.
+- The media service has a console on its own loopback interface, port 8081.
+- The console's /cdn page shows the signing key.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[FLT-06]
+walkthrough: walkthrough.md

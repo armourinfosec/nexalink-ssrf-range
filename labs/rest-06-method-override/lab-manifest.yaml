@@ -1,0 +1,76 @@
+id: rest-06-method-override
+number: 34
+code: REST-06
+title: PATCH by another name
+category: REST API
+difficulty: Intermediate
+api: rest
+technique: second-order
+techniques: [second-order]
+summary: POST with X-HTTP-Method-Override PATCH reaches a legacy webhook update that skips the endpoint check, and deliveries trust what it stored.
+scenario: >
+  The REST API updates webhooks with PATCH /api/v2/webhooks/{id}, which checks a new endpoint before saving it. Long
+  ago, SDK 1.x sent its updates as POST with an X-HTTP-Method-Override header for proxies that dropped PATCH, and
+  that path still goes to the old update handler, written before endpoints were checked. Deliveries of API-managed
+  webhooks trust the stored URL.
+objective: Read the Ops Console's queue statistics page in a later delivery of a webhook.
+learning_objectives:
+  - Know the HTTP method override headers and why frameworks honour them.
+  - Find a second code path to the same update and compare what each one checks.
+  - See validation at save time fail when another path saves without it.
+prerequisites: [SO-01]
+application:
+  feature: REST API → webhooks
+  route: POST /api/v2/webhooks/{id} with X-HTTP-Method-Override PATCH, then POST /api/v2/webhooks/{id}/pings
+  entry: /developers
+  operations: [api.webhooks.update, api.webhooks.deliver]
+  vulnerable_parameter: url (stored through the override)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /api/v2/webhooks/{id}", docs: /api/v2/openapi.json}
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-436]}
+values:
+  - {name: stats, kind: token, length: 20, seed: ["admin:admin.queues.stats_token"]}
+completion:
+  type: value-disclosure
+  value: stats
+  ops: [api.webhooks.deliver]
+  condition: The Ops Console's queue statistics token appears in the answer of a delivery of an API-managed webhook, and in nothing you sent.
+  evidence: The academy names the address the delivery connected to (the Ops Console) and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [webhooks]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - A new queue statistics token is generated and loaded into the Ops Console.
+    - Webhooks, their origins and their delivery logs are restored from the seed.
+    - The API keys you created stay valid.
+web_modes: [rest.webhooks.method_override]
+implementation:
+  vulnerable: services/hooks/worker/ops/api.py#rest-06-vulnerable
+  secure: services/hooks/worker/ops/api.py#rest-06-secure
+source_to_sink:
+  - "POST /api/v2/webhooks/{id} with X-HTTP-Method-Override: PATCH and {url} (web: features/hooks_api.py, webhook_post)."
+  - "The override is routed to the legacy update, which saves url without calling the endpoint check (api.webhooks.update)."
+  - "POST /api/v2/webhooks/{id}/pings, or any subscribed event, makes the dispatcher call hooks api.webhooks.deliver."
+  - "hooks: api_deliver_vulnerable posts with requests to the stored URL; the delivery log and GET /api/v2/webhooks/{id}/deliveries show the first 1 KB."
+root_cause: >
+  Two routes update the same record and only one validates. Deliveries rely on validation at save time, so the
+  unvalidated route decides where the server sends requests.
+secure_implementation:
+  summary: >
+    The override is mapped to the normal update handler, so every path runs the endpoint check, and deliveries go
+    through safe_fetch at every use (R9), whatever stored the URL.
+  rules: [R2, R3, R4, R9]
+remediation:
+  - Route method overrides to the same handler as the real method, or refuse them.
+  - Put validation in the model or service layer that every update path uses, not in one route.
+  - Check stored URLs again when they are used.
+hints:
+  - PATCH refuses internal endpoints. Does the API accept other ways to say PATCH?
+  - The 405 answer to a plain POST on a webhook says what proxies used to need.
+  - "POST /api/v2/webhooks/5 with X-HTTP-Method-Override: PATCH and {\"url\": \"http://admin.nexalink.internal/queues\"}, then send a ping and read the delivery."
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-06]
+walkthrough: walkthrough.md

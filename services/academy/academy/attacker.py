@@ -37,6 +37,11 @@ def _headers_text(headers) -> str:
     return str(headers or "")
 
 
+def _wants_json() -> bool:
+    """The attacker pages also answer in JSON (?format=json or Accept: application/json) for the learner's scripts."""
+    return request.args.get("format") == "json" or request.accept_mimetypes.best == "application/json"
+
+
 # ---------------------------------------------------------------------------
 # Callbacks
 # ---------------------------------------------------------------------------
@@ -49,7 +54,7 @@ def callbacks_page():
               "dns": sum(1 for c in items if c.get("kind") == "dns")}
     if kind in counts:
         items = [c for c in items if c.get("kind") == kind]
-    if request.args.get("format") == "json" or request.accept_mimetypes.best == "application/json":
+    if _wants_json():
         return jsonify({"callbacks": items[:500], "counts": counts, "error": error})   # for the learner's scripts
     for item in items:
         headers = item.get("headers") if isinstance(item.get("headers"), list) else []
@@ -88,6 +93,8 @@ def _exploit_page(form: dict | None = None, status: int = 200):
             form = {"path": "/exploit", "status": 200, "headers": "Content-Type: text/html; charset=utf-8",
                     "body": "", "editing": False}
     access = [a for a in (data.get("access") or []) if isinstance(a, dict)][:100]
+    if _wants_json() and status == 200:
+        return jsonify({"files": files, "access": access, "error": error})
     return render_template("exploit.html", files=files, max_files=data.get("max") or MAX_FILES, access=access,
                            form=form, error=error), status
 
@@ -136,6 +143,8 @@ def _dns_page(form: dict | None = None, status: int = 200):
     records = [r for r in (data.get("records") or []) if isinstance(r, dict)]
     log = [entry for entry in (data.get("log") or []) if isinstance(entry, dict)][:200]
     form = form or {"name": "", "type": "A", "value": "", "ttl": "0"}
+    if _wants_json() and status == 200:
+        return jsonify({"records": records, "log": log, "error": error})
     return render_template("dns.html", records=records, log=log, form=form, error=error,
                            record_types=RECORD_TYPES, zone_suffix=ZONE_SUFFIX), status
 

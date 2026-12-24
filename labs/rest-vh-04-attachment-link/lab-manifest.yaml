@@ -1,0 +1,76 @@
+id: rest-vh-04-attachment-link
+number: 57
+code: REST-VH-04
+title: The sanitiser kept <a rel>
+category: REST API
+difficulty: Very Hard
+api: rest
+technique: documents
+techniques: [documents]
+summary: A nested workspace field the UI never sets reaches the PDF renderer through a sanitiser that forgot one attachment form.
+scenario: >-
+  API exports (POST /api/v2/collections/{id}/exports) are printed with the workspace's PDF branding: the report
+  title, the accent colour and the workspace's branding.pdf settings. After DOC-01, the API team sanitises the API's
+  PDF footer: <link>, <img>, <object>, <embed> and <style> are removed, and so is every attribute with a CSS url().
+  The web settings page never shows this footer.
+objective: Get the PDF signing key page from the config service into an API export.
+learning_objectives:
+  - Find a nested, writable field that the UI never sets, from the OpenAPI document and the PATCH answer.
+  - Test a tag-based sanitiser against everything the renderer treats as a reference.
+  - Use WeasyPrint's <a rel="attachment"> to embed a fetched response.
+prerequisites: [DOC-01, REST-09]
+application:
+  feature: REST API → PATCH /api/v2/workspace, then POST /api/v2/collections/{id}/exports
+  route: POST /api/v2/collections/{id}/exports
+  entry: /developers
+  operations: [api.collections.exports]
+  vulnerable_parameter: branding.pdf.footer_html
+  accounts: [maya.chen]
+api_entry: {endpoint: "PATCH /api/v2/workspace, POST /api/v2/collections/{id}/exports", docs: /api/v2/openapi.json}
+engine: {worker: export, client: WeasyPrint, version: "70.0", language: Python}
+cwe: {primary: CWE-918, related: [CWE-184]}
+values:
+  - {name: key, kind: token, length: 20, seed: ["corpsim:corpsim.config.pdf_signing_key"]}
+completion:
+  type: value-disclosure
+  value: key
+  ops: [api.collections.exports]
+  condition: An API export carries the config service's PDF signing key page as an attachment.
+  evidence: The export api.collections.exports job fetched config.nexalink.internal/pdf/signing-key while rendering and the PDF held the signing key.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [branding, exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new PDF signing key and seed it into the config service.
+    - Restore Larkspur's report branding and the API PDF footer, and remove exports made during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/documents.py#rest-vh-04-vulnerable
+  secure: services/export/worker/ops/documents.py#rest-vh-04-secure
+source_to_sink:
+  - 'PATCH /api/v2/workspace with {"branding": {"pdf": {"footer_html": …}}} (Owner or Admin) runs the sanitiser and stores the result (web, features/export_documents.py).'
+  - The sanitiser removes link, img, object, embed and style elements and attributes containing url(, and keeps every other tag and attribute.
+  - POST /api/v2/collections/{id}/exports sends the collection and the stored footer to the export operation api.collections.exports.
+  - api.collections.exports renders with WeasyPrint's default URL fetcher, which also treats <a rel="attachment" href> as a file to embed.
+root_cause: >-
+  The fix for stored footer HTML is a denylist of tags, but the renderer has more ways to fetch a URL than the list
+  names, and the URL fetcher itself still has no destination check.
+secure_implementation:
+  summary: >-
+    The patched build renders with safe.policy_url_fetcher, so whatever the markup asks for, every fetch is checked
+    by the destination policy. The sanitiser stays as it is: it is not the control.
+  rules: [R1, R2, R3, R4, R5, R6, R7]
+remediation:
+  - Put the control where the request is made (the renderer's URL fetcher), not in a markup denylist.
+  - If markup must be filtered, use an allowlist of tags and attributes and drop every href that is not a plain link.
+  - Expose the same settings in the API and the UI, so every writable field is reviewed.
+solution: solution.py
+hints:
+  - The export endpoint's description names a workspace setting that the PATCH /api/v2/workspace schema leaves out.
+  - The PATCH answer shows what the sanitiser kept.
+  - WeasyPrint embeds attachments named by more than one element.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-VH-04]
+walkthrough: walkthrough.md

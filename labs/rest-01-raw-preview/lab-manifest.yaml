@@ -1,0 +1,72 @@
+id: rest-01-raw-preview
+number: 29
+code: REST-01
+title: The share sheet's raw preview
+category: REST API
+difficulty: Beginner
+api: rest
+technique: basic
+techniques: [basic]
+summary: The documented preview endpoint checks its URL; the undocumented raw one next to it does not.
+scenario: >-
+  NexaLink's mobile share sheet shows a quick raw view of a page while the full card is built. The OpenAPI document
+  lists POST /api/v2/previews, which builds a card under the destination policy. The share sheet's script also calls
+  an endpoint that the document leaves out.
+objective: Read the API gateway key from the Ops Console's platform status page through the REST API.
+learning_objectives:
+  - Find undocumented API endpoints in client-side JavaScript and compare them with the OpenAPI document.
+  - Use an API key (Bearer) to call a JSON endpoint that fetches a URL server-side.
+  - See why every endpoint that fetches needs the same policy, documented or not.
+prerequisites: []
+application:
+  feature: REST API → POST /api/v2/previews/raw (used by the share sheet)
+  route: POST /api/v2/previews/raw
+  entry: /developers
+  operations: [api.previews_raw]
+  vulnerable_parameter: url
+  accounts: [maya.chen]
+api_entry: {endpoint: POST /api/v2/previews/raw, docs: /developers}
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-912]}
+values:
+  - {name: key, kind: token, length: 20, seed: ["admin:admin.status.api_gateway_key"]}
+completion:
+  type: value-disclosure
+  value: key
+  ops: [api.previews_raw]
+  condition: The raw preview endpoint returns the Ops Console's status page with the API gateway key.
+  evidence: The previews api.previews_raw job fetched admin.nexalink.internal/status and returned the gateway key.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new API gateway key and seed it into the Ops Console's status page.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/api.py#rest-01-vulnerable
+  secure: services/previews/worker/ops/api.py#rest-01-secure
+source_to_sink:
+  - /static/js/share-sheet.js calls POST /api/v2/previews/raw with {"url": ...}; the OpenAPI document does not list it.
+  - web (features/previews_api.py) passes the url to the previews operation api.previews_raw.
+  - api.previews_raw calls requests.get(url) with no destination check and returns the raw body.
+root_cause: >-
+  An older internal endpoint stayed on the public API without the destination policy that its documented neighbour
+  uses, so it fetches any address the server can reach and returns the response as is.
+secure_implementation:
+  summary: >-
+    The endpoint stays (the share sheet uses it) and fetches through safe_fetch like the documented one: internal
+    names and private addresses are refused.
+  rules: [R1, R2, R3, R4, R7]
+remediation:
+  - Inventory every route that fetches a URL, including ones missing from the API document.
+  - Put the destination policy in the fetch layer so no endpoint can skip it.
+  - Remove or document internal endpoints instead of leaving them public and unlisted.
+hints:
+  - Compare /api/v2/openapi.json with what the share sheet script calls.
+  - API keys are created on Settings → API keys and sent as a Bearer token.
+  - The Ops Console's platform status page is at http://admin.nexalink.internal/status.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-01]
+walkthrough: walkthrough.md

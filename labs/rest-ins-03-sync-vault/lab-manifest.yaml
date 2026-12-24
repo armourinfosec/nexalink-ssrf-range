@@ -1,0 +1,106 @@
+id: rest-ins-03-sync-vault
+number: 60
+code: REST-INS-03
+title: Files, then the vault
+category: REST API
+difficulty: Insane
+technique: url-schemes
+techniques:
+- url-schemes
+- filter-bypass
+api: rest
+summary: 'The deprecated v1 sync-sources endpoint refuses file: with a case-sensitive comparison; FILE:// reads
+  the sync service''s cache password, and gopher:// uses it.'
+scenario: NexaLink's SDK changelog documents typed sync sources on the deprecated API v1. v1 is not in the OpenAPI
+  document but still live. Scheduled exports read per-workspace export keys from the internal cache with a dedicated
+  account whose password the sync service keeps in a runtime file.
+objective: Read Larkspur's export key from the cache vault.
+application:
+  feature: REST API v1 → POST /api/v1/sync-sources (typed source)
+  route: POST /api/v1/sync-sources
+  entry: /developers/sdk/changelog
+  operations:
+  - api.v1.sync_sources
+  vulnerable_parameter: source.location
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /api/v1/sync-sources
+  docs: /developers/sdk/changelog
+engine:
+  worker: imports
+  client: pycurl (libcurl)
+  version: libcurl 8.14.1, pycurl 7.49.1
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-178
+learning_objectives:
+- Find a deprecated endpoint from SDK documentation rather than the API reference.
+- Defeat a case-sensitive scheme blocklist (URL schemes are case-insensitive).
+- Chain a file read into authenticated Redis commands over gopher://.
+prerequisites:
+- SCH-01
+- SCH-02
+values:
+- name: sync_password
+  kind: token
+  length: 20
+  seed:
+  - cache-acl:sync
+  - imports:imports.file.sync_redis_password
+- name: export_key
+  kind: token
+  length: 20
+  seed:
+  - cache:nexalink.vault.larkspur.export_key
+completion:
+  type: value-disclosure
+  value: export_key
+  ops:
+  - api.v1.sync_sources
+  condition: Larkspur's export key from the cache vault appears in what a v1 sync-source preview returned, and in
+    none of your inputs.
+  evidence: The imports service's v1 sync-source preview returned nexalink.vault.larkspur.export_key from the cache.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - sync
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new export key is written to the cache and the sync account gets a new password.
+  - The sync service's runtime file is rewritten; the workspace's sync sources are restored.
+web_modes: []
+implementation:
+  vulnerable: services/imports/worker/ops/sync.py#rest-ins-03-sync-vault-vulnerable
+  secure: services/imports/worker/ops/sync.py#rest-ins-03-sync-vault-secure
+source_to_sink:
+- 'POST /api/v1/sync-sources with {"source": {"type": "url", "location": …}} (web: features/imports_api.py)'
+- rpc.op('imports', 'api.v1.sync_sources', {url})
+- 'imports: url.startswith("file:") is the only check, case-sensitive'
+- FILE:///proc/self/environ, then FILE:///run/nexalink/sync-redis.env (libcurl schemes are case-insensitive)
+- gopher://cache.nexalink.internal:6379/_AUTH sync <password> GET nexalink.vault.larkspur.export_key
+root_cause: The v1 handler blocks one scheme by comparing strings case-sensitively, while libcurl treats schemes
+  case-insensitively and speaks file, gopher and many more by default. A file read reveals a credential that the
+  same bug then uses against the cache.
+secure_implementation:
+  summary: The v1 preview uses safe_fetch, which parses the scheme (lower case) and allows only http and https (R1,
+    R5), so neither FILE:// nor gopher:// reaches the wire.
+  rules:
+  - R1
+  - R5
+remediation:
+- Compare schemes after parsing and normalising, and allow (not block) http and https only.
+- Retire deprecated endpoints or keep them on the same code path as the current API.
+- Keep service credentials out of files the fetching process can read.
+hints:
+- The SDK changelog describes a source type that the API reference does not.
+- 'file: is refused. Is the comparison case-sensitive?'
+- The process environment names the sync service's configuration files.
+- The cache's sync account can GET export keys; gopher:// can send AUTH before GET.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-INS-03]
+walkthrough: walkthrough.md

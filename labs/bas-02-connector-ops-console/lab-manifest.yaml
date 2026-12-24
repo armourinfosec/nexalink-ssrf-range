@@ -1,0 +1,81 @@
+id: bas-02-connector-ops-console
+number: 2
+code: BAS-02
+title: Schema import reaches the Ops Console
+category: Basic SSRF
+difficulty: Beginner
+techniques: [basic]
+summary: Import schema from URL fetches any address, and the internal Ops Console changes a workspace's plan on a plain GET.
+scenario: >
+  Larkspur Logistics feeds records into NexaLink through JSON API connectors. Each connector has a Schema tab with
+  Import schema from URL: NexaLink downloads a JSON Schema (or a sample record) and lists its fields, and when the
+  document is not JSON it shows the first 2 KB of what came back as "Invalid schema". The company's internal Ops
+  Console, admin.nexalink.internal, is only reachable from the corporate network. Staff change a workspace's plan
+  there by following a link such as /workspaces/<slug>/upgrade?plan=team, and the console trusts every request from
+  the internal network.
+objective: Upgrade the Larkspur Sandbox workspace (slug larkspur-sandbox) to the Enterprise plan through the internal Ops Console.
+learning_objectives:
+  - See how a "load this URL" feature lets you send requests from inside the company network.
+  - Understand why an internal service that trusts its network and changes state on GET is exposed by any SSRF.
+  - Use a blind or partial response (an "invalid schema" excerpt) to explore an internal application.
+prerequisites: []
+application:
+  feature: Connectors → Schema → Import schema from URL
+  route: POST /integrations/connectors/<id>/schema
+  entry: /integrations/connectors/1?tab=schema
+  operations: [connectors.schema_import]
+  vulnerable_parameter: schema_url
+  accounts: [maya.chen]
+engine: {worker: connectors, client: fetch (undici), version: "Node.js 24.24.0, undici 7.30.4", language: JavaScript}
+cwe: {primary: CWE-918, related: []}
+values: []
+completion:
+  type: target-event
+  ops: [connectors.schema_import]
+  target: admin
+  event: workspace.plan_changed
+  object: larkspur-sandbox
+  match: {plan: [enterprise]}
+  condition: The Ops Console records a plan change of larkspur-sandbox to Enterprise caused by a schema import the connectors service ran.
+  evidence: The academy shows the Ops Console's request line (GET /workspaces/larkspur-sandbox/upgrade?plan=enterprise) and that it came from the connectors schema import job.
+cloud: {}
+reset:
+  objects: ["admin:workspace.larkspur-sandbox"]
+  web_datasets: [connectors]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The Larkspur Sandbox workspace in the Ops Console goes back to its seeded plan (Starter).
+    - Larkspur's connectors and their imported schemas are restored from the seed.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/a-connectors.js#bas-02-connector-ops-console-vulnerable
+  secure: services/connectors/src/ops/a-connectors.js#bas-02-connector-ops-console-secure
+source_to_sink:
+  - "The form field schema_url of POST /integrations/connectors/<id>/schema (web: features/connectors_a_connectors.py, import_schema)."
+  - "web calls the connectors operation connectors.schema_import with {schema_url} over the service RPC."
+  - "connectors: schemaImportVulnerable passes the URL to fetchFollow (Node fetch, redirect: 'follow') with no destination check."
+  - "The answer becomes the field list, or an Invalid schema panel with the first 2 KB of the body."
+  - "The Ops Console's GET /workspaces/<slug>/upgrade?plan=<plan> changes the plan for any caller on the internal network."
+root_cause: >
+  The server fetches a user-supplied URL from inside the company network without checking where it points, and the
+  Ops Console authorises by network location and performs a state change on GET. Either flaw alone is a weakness;
+  together any SSRF becomes a remote control for the console.
+secure_implementation:
+  summary: >
+    The schema is fetched with safeFetch: one strict parse, the name resolved once, every address classified and the
+    connection pinned to it, redirects checked hop by hop and JSON content types only. admin.nexalink.internal
+    resolves to a corporate address, so the request is refused before a packet is sent and the user sees
+    "We couldn't fetch that URL."
+  rules: [R1, R2, R3, R4, R6, R7, R8]
+remediation:
+  - Fetch user-supplied URLs only through a destination policy that refuses private, loopback and link-local addresses after resolving the name, and pin the connection to the checked address.
+  - Require authentication on internal consoles; never treat "it came from the internal network" as authorisation.
+  - Make state-changing actions POST-only with CSRF protection, so a stray GET cannot change anything.
+  - Show users a validation message, not the raw body of an unexpected answer.
+hints:
+  - Import schema from URL does not care where the document lives. What does it show when the answer is not JSON?
+  - The Ops Console lives at admin.nexalink.internal. Its home page lists the runbooks staff use.
+  - Changing a plan in the Ops Console is a link. Workspace slugs are listed under /workspaces.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[BAS-02]
+walkthrough: walkthrough.md

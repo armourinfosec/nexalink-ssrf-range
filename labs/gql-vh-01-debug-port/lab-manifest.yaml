@@ -1,0 +1,78 @@
+id: gql-vh-01-debug-port
+number: 70
+code: GQL-VH-01
+title: Ten requests a minute
+category: GraphQL API
+difficulty: Very Hard
+api: graphql
+technique: basic
+techniques: [basic]
+summary: A rate- and cost-limited preview field can still scan a thousand loopback ports, because fragments cost nothing.
+scenario: >-
+  Query.preview(url:) answers whether a page loads and what its title is. After it was used to scan networks, the
+  API team limited it to 10 requests per account every 10 minutes and 50 fields per request. Somewhere between
+  ports 20000 and 20999 of the previews machine's loopback interface, an engineer left a debug page running; the
+  port changes every time the service is reset.
+objective: Find the previews debug page on its loopback port (20000 to 20999) and read the debug token from its title.
+learning_objectives:
+  - Use GraphQL aliases to repeat one field many times in a single request.
+  - Find how a query cost counter walks the document, and what it forgets to count.
+  - Scan loopback ports through a server-side preview within a strict request budget.
+prerequisites: [GQL-01, FLT-01]
+application:
+  feature: GraphQL API → Query.preview(url:) { ok title }
+  route: POST /graphql
+  entry: /developers/graphql
+  operations: [gql.preview]
+  vulnerable_parameter: url (many aliased preview fields inside a fragment)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /graphql (Query.preview)", docs: /developers/graphql}
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-770, CWE-799]}
+values:
+  - {name: port, kind: port, range: [20000, 20999], seed: ["previews:previews.debug.port"]}
+  - {name: token, kind: token, length: 20, seed: ["previews:previews.debug.token"]}
+completion:
+  type: value-disclosure
+  value: token
+  ops: [gql.preview]
+  condition: A preview of the debug page returns its title with the debug token.
+  evidence: The previews gql.preview job connected to its own loopback debug port and returned the token in the title.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [previews_limits]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new debug port and token; the previews service moves its debug page to the new port.
+    - Clear every account's preview request budget.
+web_modes: [graphql.preview.cost]
+implementation:
+  vulnerable: services/previews/worker/ops/graphql.py#gql-vh-01-vulnerable
+  secure: services/previews/worker/ops/graphql.py#gql-vh-01-secure
+source_to_sink:
+  - "POST /graphql: a request that uses preview passes a hook (features/previews_graphql.py) that allows 10 per 10 minutes."
+  - The same hook counts the selected fields, but does not follow fragment spreads, so a fragment's fields cost nothing.
+  - Each preview field calls the previews operation gql.preview, which calls requests.get(url) on any address, loopback included.
+  - The answer says ok and the page title for each alias, which is enough to find the open port and read the token.
+root_cause: >-
+  The preview fetch has no destination check, so loopback ports are reachable; the limits meant to stop scanning
+  count requests and visible fields, and the cost counter ignores fragment spreads, so one request carries the
+  whole port range.
+secure_implementation:
+  summary: >-
+    preview fetches through safe_fetch, which refuses loopback whatever the port, and the cost counter expands
+    fragment spreads before comparing with the limit.
+  rules: [R2, R3, R4]
+remediation:
+  - Refuse loopback and internal destinations in the fetch layer; limits only slow an attacker down.
+  - Compute query cost on the executed selection set, with fragments expanded and aliases counted.
+  - Never leave debug listeners on production hosts, even bound to loopback.
+solution: solution.py
+hints:
+  - One request can ask for the same field many times under different aliases.
+  - Ask a request that is too expensive, then the same fields inside a fragment.
+  - A closed port answers ok false at once; the open one has a title.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-VH-01]
+walkthrough: walkthrough.md

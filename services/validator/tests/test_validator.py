@@ -139,8 +139,11 @@ class Base(unittest.TestCase):
 
         self.redis = FakeRedis()
         self.store = Store(self.settings.database)
-        self.svc = LabService(self.settings, self.store, fixture_labs(), clock=self.clock, http_factory=factory,
-                              redis=self.redis)
+        self.svc = LabService(self.settings, self.store, fixture_labs() + self.extra_labs(), clock=self.clock,
+                              http_factory=factory, redis=self.redis)
+
+    def extra_labs(self):
+        return []
 
     def tearDown(self):
         self.store.close()
@@ -325,6 +328,65 @@ class BlindUse(Base):
         oracle = {"target": "corpsim", "event": "ci.settings_read", "source_ip": f"{CORP}.105", "at": self.clock.now}
         self.svc.event(oracle)
         self.assertFalse(self.state("bld-01")["oracle_seen"])
+
+
+class DisclosureWithOracle(Base):
+    """A value-disclosure lab whose value must first be read by one of the lab's own jobs (REST-INS-02: the approval
+    key is read through the lab's rebinding check, not through another lab's unchecked monitor)."""
+
+    def extra_labs(self):
+        return [manifest("rins-02", 9, "REST-INS-02", "connectors", ["api.monitors.check_verbose", "api.ci.release_approve"],
+                         [{"name": "approval_key", "kind": "blind", "seed": ["corpsim:corpsim.ci.pending_approval_key"]},
+                          {"name": "unlock_code", "kind": "token", "seed": ["corpsim:corpsim.ci.unlock_code"]}],
+                         {"type": "value-disclosure", "value": "unlock_code", "ops": ["api.ci.release_approve"],
+                          "oracle": {"target": "corpsim", "event": "ci.pending_read",
+                                     "ops": ["api.monitors.check_verbose"]}})]
+
+    def pending_read(self):
+        return {"target": "corpsim", "event": "ci.pending_read", "object": "pending_approval_key",
+                "source_ip": f"{CORP}.105", "at": self.clock.now}
+
+    def approve(self, job_id):
+        self.job("connectors", "api.ci.release_approve", "rins-02", inputs={"key": "k"}, job_id=job_id)
+        self.output("connectors", job_id, '{"unlocked": true, "unlock_code": "%s"}' % self.value("rins-02", "unlock_code"))
+        self.end("connectors", job_id)
+        self.clock.now += 30
+
+    def test_value_without_the_labs_own_read_does_not_solve(self):
+        self.approve("a1")
+        state = self.state("rins-02")
+        self.assertFalse(state["solved"])
+        self.assertTrue(any("first" in a["summary"] for a in self.store.activity("rins-02")))
+
+    def test_another_labs_monitor_reading_it_does_not_count(self):
+        self.job("connectors", "monitors.keyword", "bld-01", job_id="o1")
+        self.assertNotEqual(self.svc.event(self.pending_read()), "oracle")
+        self.end("connectors", "o1")
+        self.clock.now += 30
+        self.approve("a1")
+        self.assertFalse(self.state("rins-02")["solved"])
+
+    def test_the_labs_own_check_reading_it_then_the_value_solves(self):
+        self.job("connectors", "api.ci.release_approve", "rins-02", job_id="x1")   # not an oracle op
+        self.svc.event(self.pending_read())
+        self.end("connectors", "x1")
+        self.clock.now += 30
+        self.assertFalse(self.state("rins-02")["oracle_seen"])
+        self.job("connectors", "api.monitors.check_verbose", "rins-02", job_id="o1")
+        self.assertEqual(self.svc.event(self.pending_read()), "oracle")
+        self.end("connectors", "o1")
+        self.clock.now += 30
+        self.approve("a1")
+        self.assertTrue(self.state("rins-02")["solved"])
+
+    def test_a_reset_forgets_the_read(self):
+        self.job("connectors", "api.monitors.check_verbose", "rins-02", job_id="o1")
+        self.svc.event(self.pending_read())
+        self.end("connectors", "o1")
+        self.svc.reset(self.svc.lab("rins-02"))
+        self.clock.now += 30
+        self.approve("a1")
+        self.assertFalse(self.state("rins-02")["solved"])
 
 
 class Credentials(Base):
@@ -517,6 +579,20 @@ class Api(Base):
 
 
 class Pure(unittest.TestCase):
+    def test_evidence_names_every_fetch_the_way_it_was_recorded(self):
+        d = rules.describe_fetches
+        self.assertEqual(d("hooks", [{"url": "http://127.0.0.1:8001/", "connected": "127.0.0.1", "port": 8001}]),
+                         "hooks fetched http://127.0.0.1:8001/")
+        self.assertEqual(d("hooks", [{"url": "http://ops.nexalink.internal/", "connected": "172.31.93.30", "port": 80}]),
+                         "hooks fetched http://ops.nexalink.internal/ (172.31.93.30:80)")
+        # requests and WeasyPrint's own fetcher record no URL: name the host, never a blank
+        self.assertEqual(d("export", [{"host": "ops.nexalink.internal", "port": 80, "connected": "172.31.93.30"}]),
+                         "export fetched ops.nexalink.internal:80 (172.31.93.30:80)")
+        self.assertEqual(d("export", [{"connected": "172.31.93.30", "port": 80}]), "export fetched 172.31.93.30:80")
+        self.assertEqual(d("export", [{"host": "10.0.0.1", "port": 80, "connected": "10.0.0.1"}]),
+                         "export fetched 10.0.0.1:80")
+        self.assertEqual(d("feeds", [{}]), "feeds made the request")
+
     def test_manifest_errors(self):
         good = {"id": "a", "number": 1, "code": "A", "title": "t", "engine": {"worker": "hooks"},
                 "application": {"operations": ["x"]}, "completion": {"type": "callback"}}

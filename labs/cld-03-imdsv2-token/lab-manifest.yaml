@@ -1,0 +1,71 @@
+id: cld-03-imdsv2-token
+number: 6
+code: CLD-03
+title: Token-protected metadata
+category: Cloud metadata
+difficulty: Advanced
+techniques: [cloud-metadata]
+summary: A custom HTTP action lets you choose the method and the headers, which is all token-protected instance metadata asks for.
+scenario: >
+  Automations run custom HTTP actions ("when a link is added, call this endpoint") with the method, URL, headers and
+  body the workspace configures, and Run test shows the answer. The hooks service runs on a cloud instance whose
+  metadata service requires session tokens (IMDSv2): a token is issued only for a PUT with an
+  X-aws-ec2-metadata-token-ttl-seconds header, and every other request must carry it. That stops forgeries that can
+  only send GET. This feature can send anything.
+objective: Obtain a metadata session token, then the hooks role's credentials, then read the newest audit export object in storage.
+learning_objectives:
+  - Learn how IMDSv2 session tokens work and what they defend against.
+  - See why a feature that lets users choose the method and headers defeats that defence.
+  - Use temporary role credentials (AccessKeyId, SecretAccessKey, Token) with a signed storage request.
+prerequisites: [CLD-01]
+application:
+  feature: Automations → custom HTTP action → Run test
+  route: POST /automations/actions/<id>/test
+  entry: /automations
+  operations: [automations.action_test]
+  vulnerable_parameter: method, url and headers
+  accounts: [maya.chen]
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: []}
+values: []
+completion:
+  type: credential-use
+  ops: [automations.action_test]
+  condition: Storage serves the newest object of nexalink-hooks-audit to credentials the hooks service fetched from instance metadata during a Run test.
+  evidence: The academy names the bucket and key storage served to the nexalink-hooks-svc credentials.
+cloud: {bucket: nexalink-hooks-audit, key: exports/2026-12-23/audit-export.jsonl}
+reset:
+  objects: []
+  web_datasets: [automations]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Credentials issued to this lab before the reset stop working.
+    - Larkspur's automations are restored from the seed.
+web_modes: []
+implementation:
+  vulnerable: services/hooks/worker/ops/automations.py#cld-03-vulnerable
+  secure: services/hooks/worker/ops/automations.py#cld-03-secure
+source_to_sink:
+  - "The form fields method, url, headers and body of POST /automations/actions/<id>/test (features/hooks_pages.py, automation_test)."
+  - "web calls the hooks operation automations.action_test over the service RPC."
+  - "hooks: action_test_vulnerable checks only that the URL starts with http:// or https://, then sends requests.request(method, url, headers=…, data=body)."
+  - "The answer (status, headers, first 4 KB) is shown in the Test run panel."
+root_cause: >
+  The user chooses the destination, the method and the headers. IMDSv2's defence assumes a forged request cannot send
+  PUT with a custom header; a configurable HTTP action can.
+secure_implementation:
+  summary: >
+    Run test sends the action with safe_fetch. 169.254.169.254, like every link-local, loopback and private address,
+    is refused before connecting, whatever the method or headers.
+  rules: [R1, R2, R3, R4, R8]
+remediation:
+  - Check the destination of every configurable request with one policy, after resolution, whatever the method and headers.
+  - Block the metadata address for application traffic at the network level as well (and set the IMDS hop limit to 1).
+  - Give the instance role only the permissions the service needs; the audit bucket should not be readable by the webhook sender.
+hints:
+  - Run test sends whatever method and headers the action has. Which service on a cloud instance needs a PUT first?
+  - "IMDSv2: PUT /latest/api/token with X-aws-ec2-metadata-token-ttl-seconds returns a token; send it as X-aws-ec2-metadata-token."
+  - The role's credentials are under /latest/meta-data/iam/security-credentials/<role>. Sign a ListObjectsV2 request for nexalink-hooks-audit with them.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[CLD-03]
+walkthrough: walkthrough.md

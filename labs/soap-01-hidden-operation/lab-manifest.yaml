@@ -1,0 +1,92 @@
+id: soap-01-hidden-operation
+number: 38
+code: SOAP-01
+title: An operation the UI never calls
+category: SOAP API
+difficulty: Beginner
+technique: basic
+techniques:
+- basic
+api: soap
+summary: ResourceService's WSDL lists FetchResource, which no page uses and nobody ever gave a URL check.
+scenario: The Developers page lists NexaLink's SOAP services for partner systems. ResourceService describes the
+  remote resources a workspace imports and syncs from. Its WSDL has an operation that reads a resource's current
+  content, fetched by the imports service with urllib.request.
+objective: Read the storage replication key from storage's internal status endpoint.
+application:
+  feature: SOAP → ResourceService FetchResource
+  route: POST /soap/ResourceService
+  entry: /developers
+  operations:
+  - soap.resource.fetch
+  vulnerable_parameter: <Url>
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /soap/ResourceService
+  docs: /soap/ResourceService?wsdl
+engine:
+  worker: imports
+  client: urllib.request
+  version: Python 3.12.16
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-912
+learning_objectives:
+- Read a WSDL to find every operation a service exposes, not just the ones the UI uses.
+- Write a SOAP 1.1 request with a WS-Security UsernameToken (username and API key).
+- See why every exposed operation needs the same checks as the ones in use.
+prerequisites: []
+values:
+- name: replication_key
+  kind: token
+  length: 20
+  seed:
+  - storage:storage.status.replication_key
+completion:
+  type: value-disclosure
+  value: replication_key
+  ops:
+  - soap.resource.fetch
+  condition: The replication key from storage's internal status appears in a FetchResource answer, and in none of
+    your inputs.
+  evidence: The imports service's FetchResource job returned storage's replication key.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new replication key is drawn on the storage service.
+web_modes: []
+implementation:
+  vulnerable: services/imports/worker/ops/soap_services.py#soap-01-hidden-operation-vulnerable
+  secure: services/imports/worker/ops/soap_services.py#soap-01-hidden-operation-secure
+source_to_sink:
+- 'POST /soap/ResourceService, <FetchResource><Url>…</Url></FetchResource> (web: features/imports_soap.py)'
+- rpc.op('imports', 'soap.resource.fetch', {url})
+- 'imports: urllib_fetch(url) with no check at all'
+- http://storage.nexalink.internal:9001/_internal/status answers with the replication key
+- the Content element of the response carries the body
+root_cause: The operation was generated with the service and never wired to a page, so it never got the checks the
+  page features have; the WSDL still publishes it to anyone with an API key.
+secure_implementation:
+  summary: FetchResource uses safe_fetch, which allows only ports 80, 443 and 8080 on public addresses and refuses
+    storage's internal address.
+  rules:
+  - R2
+  - R3
+  - R4
+remediation:
+- Remove operations nobody uses, or give them the same destination policy as everything else.
+- Generate WSDLs from what is actually supported, and review them like any other public interface.
+- Protect internal status endpoints with authentication.
+hints:
+- Open the WSDL from the Developers page and compare its operations with what the Data pages do.
+- Authenticate with a WS-Security UsernameToken, your username and an API key from Settings → API keys.
+- Storage has an internal port next to its S3 port, 9001.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-01]
+walkthrough: walkthrough.md

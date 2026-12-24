@@ -45,8 +45,12 @@ def test_northwind_articles_have_open_graph_tags(web, host):
 
 
 def test_feeds_are_valid_rss(web):
+    # Harbor Weekly's feed: this week's 5 stories, then the earlier issues NexaLink's workspaces already hold.
+    from service.syndication import load_seed
+    harbor_total = 5 + sum(1 for item in load_seed()["feed_items"] if item["feed_id"] == 3)
     for host, path, count in (("www.northwind-news.example", "/feed.xml", len(ARTICLES)),
-                              ("harbor-weekly.example", "/rss.xml", 5), ("www.harbor-weekly.example", "/rss.xml", 5)):
+                              ("harbor-weekly.example", "/rss.xml", harbor_total),
+                              ("www.harbor-weekly.example", "/rss.xml", harbor_total)):
         status, headers, body = get(web, host, path)
         assert status == 200 and "rss" in headers["Content-Type"]
         channel = ET.fromstring(body).find("channel")

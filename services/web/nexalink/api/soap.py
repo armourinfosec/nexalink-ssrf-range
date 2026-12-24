@@ -91,6 +91,7 @@ class SoapCall:
     security: dict
     user: dict | None = None
     workspace: dict | None = None
+    parts: dict = field(default_factory=dict)       # MTOM: {content-id: {"content_type", "data"}} besides the root
 
     # namespace-agnostic helpers for handlers
     def find(self, name: str, root=None):
@@ -370,16 +371,24 @@ def handle(service_name: str):
         return Response(f"{svc.name}: send a SOAP request with POST, or fetch the description at ?wsdl.\n",
                         content_type="text/plain; charset=utf-8")
     mimetype = (request.mimetype or "").lower()
-    if mimetype == "application/soap+xml":
+    parts: dict = {}
+    if mimetype == "multipart/related":
+        try:
+            version, action, raw, parts = _mtom()
+        except ValueError as exc:
+            return fault_response("1.1", "Client", str(exc))
+    elif mimetype == "application/soap+xml":
         version = "1.2"
         action = (request.mimetype_params.get("action") or "").strip().strip('"')
     elif mimetype == "text/xml":
         version = "1.1"
         action = request.headers.get("SOAPAction", "").strip().strip('"')
     else:
-        return fault_response("1.1", "Client", "Unsupported content type. Use text/xml (SOAP 1.1) or "
-                                               "application/soap+xml (SOAP 1.2).", http_status=415)
-    raw = request.get_data(cache=True)
+        return fault_response("1.1", "Client", "Unsupported content type. Use text/xml (SOAP 1.1), "
+                                               "application/soap+xml (SOAP 1.2) or multipart/related (MTOM).",
+                              http_status=415)
+    if mimetype != "multipart/related":
+        raw = request.get_data(cache=True)
     try:
         envelope = etree.fromstring(raw, parser())
     except etree.XMLSyntaxError:
@@ -420,7 +429,8 @@ def handle(service_name: str):
                               "A WS-Security UsernameToken is required for this operation.",
                               header_children=reply_headers)
     call = SoapCall(svc, op, version, action or op.action, envelope, header,
-                    first if first is not None else body, raw, wsa, security, g.get("user"), g.get("workspace"))
+                    first if first is not None else body, raw, wsa, security, g.get("user"), g.get("workspace"),
+                    parts)
     try:
         result = op.handler(call)
     except Fault as f:
@@ -434,6 +444,43 @@ def handle(service_name: str):
             _to_xml(el, svc.namespace, k, v)
         result = el
     return _respond(version, result, status, reply_headers + extra)
+
+
+MTOM_MAX_PARTS = 16
+
+
+def _mtom() -> tuple[str, str, bytes, dict]:
+    """An MTOM/XOP message (multipart/related, root part application/xop+xml): (version, action, root, other parts).
+    The root is the part named by `start` (else the first); its `type` or the message's `start-info` gives the
+    binding. Other parts are kept by Content-ID for the operation, which decides what a cid: reference means."""
+    from email import message_from_bytes, policy as email_policy
+
+    head = f"Content-Type: {request.headers.get('Content-Type', '')}\r\nMIME-Version: 1.0\r\n\r\n".encode()
+    msg = message_from_bytes(head + request.get_data(cache=True), policy=email_policy.HTTP)
+    if not msg.is_multipart():
+        raise ValueError("The MTOM message has no parts.")
+    items = list(msg.iter_parts())
+    if not items or len(items) > MTOM_MAX_PARTS + 1:
+        raise ValueError(f"An MTOM message has 1 to {MTOM_MAX_PARTS + 1} parts.")
+    start = (msg.get_param("start") or "").strip().strip("<>")
+    root = next((p for p in items if (p.get("Content-ID") or "").strip().strip("<>") == start), None) if start \
+        else None
+    root = root or items[0]
+    rtype = root.get_content_type()
+    info = f"{msg.get_param('start-info') or ''} {root.get_param('type') or ''} {rtype}".lower()
+    version = "1.2" if "soap+xml" in info else "1.1"
+    action = (msg.get_param("action") or root.get_param("action") or request.headers.get("SOAPAction", ""))
+    action = str(action).strip().strip('"')
+    if rtype not in ("application/xop+xml", "text/xml", "application/soap+xml"):
+        raise ValueError("The root part of an MTOM message is application/xop+xml.")
+    others: dict = {}
+    for part in items:
+        if part is root:
+            continue
+        cid = (part.get("Content-ID") or "").strip().strip("<>")
+        if cid:
+            others[cid] = {"content_type": part.get_content_type(), "data": part.get_payload(decode=True) or b""}
+    return version, action, root.get_payload(decode=True) or b"", others
 
 
 def _wsa_reply(wsa: dict, op) -> list:

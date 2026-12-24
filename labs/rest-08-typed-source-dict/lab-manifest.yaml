@@ -1,0 +1,97 @@
+id: rest-08-typed-source-dict
+number: 36
+code: REST-08
+title: A source that is an object
+category: REST API
+difficulty: Advanced
+technique: url-schemes
+techniques:
+- url-schemes
+api: rest
+summary: POST /api/v2/sync-sources checks the scheme when source is a string, and skips the check when source is an
+  object with a url.
+scenario: Sync sources can be added through the REST API. source is a URL string, or, since sources with custom
+  headers arrived, an object with a url. The scheme check was written for the string form; the imports service
+  previews the source with libcurl.
+objective: Raise Larkspur's import quota in the cache.
+application:
+  feature: REST API → POST /api/v2/sync-sources
+  route: POST /api/v2/sync-sources
+  entry: /developers
+  operations:
+  - api.sync_sources.create
+  vulnerable_parameter: source.url
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /api/v2/sync-sources
+  docs: /developers
+engine:
+  worker: imports
+  client: pycurl (libcurl)
+  version: libcurl 8.14.1, pycurl 7.49.1
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-843
+learning_objectives:
+- Change a JSON value's type to reach a branch the validator never covered.
+- Use dict:// to send one Redis command (arguments split on colons).
+- Validate the URL where the connection is made, whatever shape it arrived in.
+prerequisites:
+- SCH-02
+values: []
+completion:
+  type: target-event
+  target: cache
+  event: redis.key_set
+  object: nexalink.quota.larkspur.imports
+  match_min:
+    value: 1001
+  ops:
+  - api.sync_sources.create
+  condition: The cache records SET nexalink.quota.larkspur.imports to more than the plan's 1,000 rows, sent by the
+    imports service while it previewed a sync source created through the API.
+  evidence: The imports service's sync-source preview raised nexalink.quota.larkspur.imports in the cache.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - sync
+  cache_keys:
+  - nexalink.quota.larkspur.imports
+  revoke_accounts: []
+  procedure:
+  - The import quota key is deleted from the cache (back to the plan's 1,000 rows).
+  - The workspace's sync sources are restored to their seed.
+web_modes:
+- rest.sync.typed
+implementation:
+  vulnerable: services/web/nexalink/features/imports_api.py#rest-08-typed-source-dict-vulnerable
+  secure: services/imports/worker/ops/sync.py#rest-08-typed-source-dict-secure
+source_to_sink:
+- 'POST /api/v2/sync-sources with {"name": …, "source": {"url": "dict://…"}}'
+- 'web: the scheme check runs only when isinstance(source, str)'
+- rpc.op('imports', 'api.sync_sources.create', {url})
+- 'imports: curl_fetch(url) with libcurl''s default protocol list'
+- 'dict://cache.nexalink.internal:6379/SET:nexalink.quota.larkspur.imports:5000 sends SET … 5000 to Redis'
+root_cause: The validator branches on the JSON type and only one branch checks the scheme, so the object form reaches
+  libcurl unchecked, and libcurl speaks dict:// by default.
+secure_implementation:
+  summary: The URL is taken from either form and checked in the imports service by safe_fetch, which allows http and
+    https only (R5) and refuses internal addresses (R2, R3), whatever JSON type it came in.
+  rules:
+  - R5
+  - R2
+  - R3
+remediation:
+- Normalise polymorphic inputs to one value before validating, and validate at the fetch.
+- Allow only http and https in the client itself, not just in a validator in front of it.
+- Give the cache's default user a password and least privilege.
+hints:
+- The OpenAPI document shows two shapes for source.
+- A string dict:// URL is refused. Is the object's url checked too?
+- 'dict://host:port/SET:key:value sends SET key value. The quota key is nexalink.quota.<workspace>.imports.'
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-08]
+walkthrough: walkthrough.md

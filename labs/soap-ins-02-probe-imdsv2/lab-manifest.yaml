@@ -1,0 +1,76 @@
+id: soap-ins-02-probe-imdsv2
+number: 67
+code: SOAP-INS-02
+title: A probe with headers
+category: SOAP API
+difficulty: Insane
+api: soap
+technique: dns-rebinding
+techniques: [dns-rebinding, cloud-metadata]
+summary: A legacy SOAP probe checks the host and then lets requests resolve it again, with any method and headers you give it.
+scenario: >
+  Admin → Integrations health lists HookService, a legacy SOAP service partners used to test their endpoints from
+  NexaLink's side. Its Probe operation sends one request with the method and headers you give it, after checking
+  that the host does not resolve to an internal address. The hooks instance's metadata service requires session
+  tokens, and its role can read the partner contracts bucket.
+objective: Read the partner contracts object from storage.
+learning_objectives:
+  - Find a legacy service through an admin page and its WSDL.
+  - Use a deterministic DNS rebinding name against a check-then-resolve pattern.
+  - Combine rebinding with IMDSv2 (PUT and headers) and a signed storage request.
+prerequisites: [CLD-03, RBD-01]
+application:
+  feature: Admin → Integrations health → HookService (SOAP 1.2) → Probe
+  route: POST /soap/HookService (Probe)
+  entry: /admin/integrations/health
+  operations: [soap.hook.probe]
+  vulnerable_parameter: Url, Method and Header
+  accounts: [maya.chen]
+api_entry: {endpoint: /soap/HookService, docs: "/soap/HookService?wsdl"}
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-367]}
+values: []
+completion:
+  type: credential-use
+  ops: [soap.hook.probe]
+  condition: Storage serves the newest object of nexalink-partner-contracts to credentials the hooks service fetched from instance metadata during a Probe.
+  evidence: The academy names the bucket and key storage served to the nexalink-hooks-svc credentials.
+cloud: {bucket: nexalink-partner-contracts, key: contracts/2026/northwind-renewal.txt}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Credentials issued to this lab before the reset stop working.
+    - The API keys you created stay valid.
+    - Rebinding names are deterministic; use a fresh label for each attempt.
+web_modes: []
+implementation:
+  vulnerable: services/hooks/worker/ops/soap.py#soap-ins-02-vulnerable
+  secure: services/hooks/worker/ops/soap.py#soap-ins-02-secure
+source_to_sink:
+  - "Probe(Url, Method, Header*) on the SOAP 1.2 binding of /soap/HookService (web: features/hooks_soap.py, probe)."
+  - "web calls hooks soap.hook.probe with url, method and headers."
+  - "hooks: probe_vulnerable resolves the host with getaddrinfo and refuses internal addresses, then requests resolves the name again and connects."
+  - "A rebinding name answers the exploit server first and 169.254.169.254 second; the probe adds no X-Forwarded-For, so IMDSv2 issues a token."
+  - "ProbeResponse/Body returns the token, the role and the credentials; they sign GET /storage/nexalink-partner-contracts/<key>."
+root_cause: >
+  The address is checked once and the name is resolved again for the connection. Letting callers choose the method
+  and headers also defeats IMDSv2's PUT-and-header defence.
+secure_implementation:
+  summary: >
+    Probe uses safe_fetch: the name is resolved once, checked, and the connection is pinned to the checked address
+    (R4), so the second lookup that rebinding relies on never happens.
+  rules: [R2, R3, R4, R8]
+remediation:
+  - Pin connections to the address you validated; never let the client resolve the name again.
+  - Retire legacy diagnostic services, or restrict them to fixed, registered endpoints.
+  - Do not let callers choose arbitrary methods and headers for server-side requests.
+hints:
+  - Admin pages list services the developer documentation does not.
+  - The probe checks the host's address before sending. How many times is the name resolved?
+  - "The academy documents rebinding names: <label>.<first-address>.<second-address>.rebind.oast.test, with dashes in the addresses."
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-INS-02]
+walkthrough: walkthrough.md

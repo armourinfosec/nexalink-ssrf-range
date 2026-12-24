@@ -1,0 +1,77 @@
+id: gql-03-scalar-literal
+number: 48
+code: GQL-03
+title: Literal or variable?
+category: GraphQL API
+difficulty: Intermediate
+api: graphql
+technique: filter-bypass
+techniques: [filter-bypass]
+summary: The URL scalar checks values that arrive as variables, but an inline literal takes another code path with no check.
+scenario: >-
+  NexaLink's GraphQL API has testConnector(url: URL!), the connector editor's Test connection for API clients: it
+  fetches the URL and shows the status and the first 2 KB of the answer. URL is a custom scalar that refuses
+  loopback, private and internal hosts. Integrations usually send the URL as a variable. The connectors service
+  keeps a status console on its own loopback interface, port 8005, with the secret it signs connector requests with.
+objective: Read the connectors service's connector signing secret from its loopback console.
+learning_objectives:
+  - See that a GraphQL custom scalar has two input paths, parse_value for variables and parse_literal for inline literals.
+  - Find the path a validation forgot by sending the same value both ways.
+  - Understand why a destination check belongs where the connection is made, not in an input type.
+prerequisites: [BAS-01]
+application:
+  feature: GraphQL API → testConnector
+  route: POST /graphql (testConnector)
+  entry: /developers/graphql
+  operations: [gql.test_connector]
+  vulnerable_parameter: url (as an inline literal)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /graphql testConnector(url: URL!)", docs: /developers/graphql}
+engine: {worker: connectors, client: fetch (undici), version: "Node.js 24.24.0, undici 7.30.4", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-20]}
+values:
+  - {name: secret, kind: token, length: 20, seed: ["connectors:connectors.console.signing_secret"]}
+completion:
+  type: value-disclosure
+  value: secret
+  ops: [gql.test_connector]
+  condition: The connector signing secret appears in the answer of a testConnector job the connectors service ran, and in nothing you sent.
+  evidence: The academy names the address connectors fetched (the loopback console) and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - A new connector signing secret is generated and loaded into the connectors console.
+web_modes: [graphql.url_scalar]
+implementation:
+  vulnerable: services/web/nexalink/features/connectors_b_graphql.py#gql-03-scalar-literal-vulnerable
+  secure: services/connectors/src/ops/b-gql-03.js#gql-03-scalar-literal-secure
+source_to_sink:
+  - "The url argument of testConnector(url: URL!) on POST /graphql (web: features/connectors_b_graphql.py)."
+  - "As a variable, graphql-core coerces it with the scalar's parse_value (_url_public): loopback, private and internal hosts are refused."
+  - "As an inline literal, graphql-core calls parse_literal (_url_literal_unchecked), which returns the string unchecked."
+  - "web calls the connectors operation gql.test_connector with {url}; testConnectorVulnerable fetches it with fetch (undici), no check."
+  - "The status, content type and first 2 KB of the answer come back in ConnectionTestReport.sample."
+root_cause: >-
+  The validation lives in one of the scalar's two input functions. graphql-core coerces variables with parse_value
+  and inline literals with parse_literal, so the same URL is checked or not depending on how it is written, and
+  the fetch itself trusts the scalar.
+secure_implementation:
+  summary: >-
+    parse_value and parse_literal share one function, which checks only that the URL is absolute http or https. The
+    destination is decided where the connection is made: the connectors service fetches with safe-fetch.js, which
+    resolves the name, refuses loopback, private and link-local addresses and pins the checked address.
+  rules: [R1, R2, R3, R4, R8]
+remediation:
+  - Give a custom scalar one coercion function and call it from parse_value and parse_literal alike.
+  - Do not rely on input types for destination checks; check (and pin) the address in the code that connects.
+  - Test every input path of an API (variables, literals, defaults, batched operations) with the same hostile values.
+hints:
+  - Send testConnector a loopback URL as a variable, then write the same URL inline in the query. Do both fail?
+  - A custom scalar has a function for variables and another for literals in the query text.
+  - The connectors console listens on 127.0.0.1:8005; its /config page is JSON.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-03]
+walkthrough: walkthrough.md

@@ -1,0 +1,77 @@
+id: gql-vh-02-frame-credentials
+number: 71
+code: GQL-VH-02
+title: Only the top frame is checked
+category: GraphQL API
+difficulty: Very Hard
+api: graphql
+technique: cloud-metadata
+techniques: [cloud-metadata]
+summary: captureScreenshot checks top-level navigations only, so a page's frames reach the metadata service.
+scenario: >-
+  The GraphQL mutation captureScreenshot(url:) captures a page with the export service's browser and returns the
+  PNG and the page's text, for search. After DOC-02, the browser checks every top-level navigation in a request
+  route, redirects included, and each account may capture one page a minute. The export service's role can read
+  the render assets bucket in storage.
+objective: Get the export role's credentials into a capture and read the newest render assets object with them.
+learning_objectives:
+  - Find which requests a browser-level route check covers, and which it does not.
+  - Read instance role credentials through frames inside a captured page.
+  - Sign storage requests with the temporary credentials (AWS Signature Version 4).
+prerequisites: [DOC-02, CLD-02, GQL-01]
+application:
+  feature: GraphQL API → Mutation.captureScreenshot(url:)
+  route: POST /graphql
+  entry: /developers/graphql
+  operations: [gql.capture_screenshot]
+  vulnerable_parameter: url (a page whose frames load the metadata service)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /graphql (Mutation.captureScreenshot)", docs: /developers/graphql}
+engine: {worker: export, client: Chromium (Playwright), version: "156 (Playwright 1.66.1)", language: Python}
+cwe: {primary: CWE-918, related: [CWE-522]}
+values: []
+completion:
+  type: credential-use
+  ops: [gql.capture_screenshot]
+  condition: Object storage serves the newest render assets object to credentials the metadata service handed to the export instance during a capture.
+  evidence: Storage served nexalink-render-assets/assets/2026-12/templates.json to the export role's credentials from a captureScreenshot job.
+cloud:
+  bucket: nexalink-render-assets
+  key: assets/2026-12/templates.json
+reset:
+  objects: []
+  web_datasets: [exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Credentials minted for this lab are revoked; new ones are minted on the next metadata request.
+    - Clear every account's capture limit and remove the captures made during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/browser.py#gql-vh-02-vulnerable
+  secure: services/export/worker/ops/browser.py#gql-vh-02-secure
+source_to_sink:
+  - Mutation.captureScreenshot(url, width) allows one capture a minute per account (web, features/export_browser.py) and calls the export operation gql.capture_screenshot.
+  - gql.capture_screenshot opens Chromium with no proxy and a Playwright route that checks requests that are navigations of the top-level frame.
+  - Frame navigations and subresources pass the route unchecked, so an exploit page's iframes load http://169.254.169.254/latest/meta-data/iam/security-credentials/ and the role's document.
+  - The capture returns the page's text, frames included; the credentials sign storage requests through the gateway's /storage/.
+root_cause: >-
+  The check is placed on one kind of request (top-level navigation) of a client that makes many kinds; frames and
+  subresources reach internal addresses because the browser itself has no destination policy.
+secure_implementation:
+  summary: >-
+    The patched build runs the same capture behind the per-job policy proxy: every request the browser makes, frames
+    and subresources included, is checked by the destination policy, and the link-local metadata address is
+    refused. The capture limit stays as it is.
+  rules: [R1, R2, R3, R4, R5, R6, R7]
+remediation:
+  - Apply the destination policy below the browser (a proxy or the network), where every request passes.
+  - Require IMDSv2 tokens with a hop limit of 1 on renderer instances.
+  - Give the renderer's role nothing it does not need.
+solution: solution.py
+hints:
+  - Which of the browser's requests does the check look at? Try a page that is checked and loads something that is not.
+  - One capture a minute is enough if one page frames everything you need.
+  - The capture's text field holds the text of every frame.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-VH-02]
+walkthrough: walkthrough.md

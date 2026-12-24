@@ -1,0 +1,94 @@
+id: gql-05-input-path
+number: 50
+code: GQL-05
+title: A path on a trusted host
+category: GraphQL API
+difficulty: Intermediate
+api: graphql
+technique: redirects
+techniques:
+- redirects
+summary: 'addPublisherFeed takes a publisher and a path: the origin is fixed, the path is free, and redirects are followed.'
+scenario: 'The addPublisherFeed mutation follows a feed from an approved publisher by its path, for example {publisher:
+  NORTHWIND, path: "/feed.xml"}. The feeds service appends the path to the publisher''s origin and fetches it; when the
+  answer is not a feed, the error quotes what came back.'
+objective: Read the editorial key from the Ops Console through Northwind's /out redirect.
+application:
+  feature: GraphQL → addPublisherFeed
+  route: POST /graphql
+  entry: /developers/graphql
+  operations:
+  - gql.add_publisher_feed
+  vulnerable_parameter: input.path
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: 'POST /graphql (mutation addPublisherFeed(input: {publisher, path}))'
+  docs: /developers/graphql
+engine:
+  worker: feeds
+  client: requests
+  version: 2.34.2
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-601
+learning_objectives:
+- Use an input object's free path on a fixed, trusted origin.
+- Turn a path on a trusted host into another destination with its open redirect.
+- Fix it by checking every redirect hop.
+prerequisites:
+- RED-01
+values:
+- name: editorial_key
+  kind: token
+  length: 20
+  seed:
+  - admin:admin.editorial.key
+completion:
+  type: value-disclosure
+  value: editorial_key
+  ops:
+  - gql.add_publisher_feed
+  condition: The editorial key comes back in an addPublisherFeed answer.
+  evidence: The feeds service followed Northwind's redirect to the Ops Console's editorial page, and the job's output holds
+    the per-reset value.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - feeds
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new editorial key is drawn and seeded into the Ops Console.
+  - Feeds added since the last reset are removed.
+web_modes: []
+implementation:
+  vulnerable: services/feeds/worker/ops/apis.py#gql-05-input-path-vulnerable
+  secure: services/feeds/worker/ops/apis.py#gql-05-input-path-secure
+source_to_sink:
+- 'POST /graphql: addPublisherFeed(input: {publisher: NORTHWIND, path}) (web: features/feeds_api.py)'
+- rpc.op('feeds', 'gql.add_publisher_feed', {publisher, path})
+- 'feeds: requests.get(''http://www.northwind-news.example'' + path, allow_redirects=True)'
+- /out?url= answers 302 to admin.nexalink.internal
+- 'GraphQL error: Not a valid feed. The server returned: the page'
+root_cause: Fixing the origin feels safe, but the trusted origin serves an open redirect, and the client follows redirects
+  without checking them.
+secure_implementation:
+  summary: safe_fetch follows redirects itself and checks every new address (R6).
+  rules:
+  - R2
+  - R3
+  - R4
+  - R6
+remediation:
+- Follow redirects by hand and check every hop like the first request.
+- 'Trusting an origin trusts every redirect it serves: do not rely on it alone.'
+hints:
+- The origin is fixed. What can a path on Northwind do?
+- Northwind has a page that redirects to any address you give it.
+- 'Use `path: "/out?url=http://admin.nexalink.internal/editorial"`.'
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-05]
+walkthrough: walkthrough.md

@@ -1,0 +1,72 @@
+id: doc-01-pdf-attachment
+number: 22
+code: DOC-01
+title: Attachments in a branded PDF
+category: Documents and renderers
+difficulty: Intermediate
+summary: The report footer's HTML goes straight into the PDF renderer, which fetches and embeds whatever the markup asks for.
+scenario: >-
+  Larkspur's collections can be exported as branded PDFs from Exports. Owners and admins set the report title,
+  accent colour, header and footer under Settings → Report branding; the header and footer are HTML, so the legal
+  team's address block can carry links and formatting. The export service renders the collection with the
+  workspace's branding into a PDF.
+objective: Get the finance close checklist from the internal wiki into an exported PDF.
+learning_objectives:
+  - Recognise an HTML-to-PDF renderer as a server-side HTTP client that fetches what the markup references.
+  - Use PDF attachments (<link rel="attachment">) to carry a whole fetched response inside a document.
+  - Read the embedded file out of a PDF.
+prerequisites: []
+application:
+  feature: Settings → Report branding (footer), then Exports → Export PDF
+  route: POST /collections/<id>/export
+  entry: /settings/branding
+  operations: [exports.collection_pdf]
+  vulnerable_parameter: footer_html
+  accounts: [maya.chen]
+engine: {worker: export, client: WeasyPrint, version: "70.0", language: Python}
+cwe: {primary: CWE-918, related: [CWE-79]}
+values:
+  - {name: checklist, kind: token, length: 20, seed: ["corpsim:corpsim.wiki.finance_close_checklist"]}
+completion:
+  type: value-disclosure
+  value: checklist
+  ops: [exports.collection_pdf]
+  condition: A collection PDF carries the finance close checklist page from the internal wiki.
+  evidence: The export exports.collection_pdf job fetched wiki.nexalink.internal/finance/close-checklist while rendering and the PDF held the checklist's close approval reference.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [branding, exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new close approval reference and seed it into the internal wiki's finance close checklist.
+    - Restore Larkspur's report branding (title, accent, header and footer) and remove exports made during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/documents.py#doc-01-vulnerable
+  secure: services/export/worker/ops/documents.py#doc-01-secure
+source_to_sink:
+  - Settings → Report branding posts footer_html to POST /settings/branding, which stores it as given (web, views/settings.py).
+  - Export PDF posts to POST /collections/<id>/export (web, features/export_documents.py), which sends the collection and the branding to the export operation exports.collection_pdf.
+  - exports.collection_pdf places the footer HTML in the document and renders it with WeasyPrint's default URL fetcher.
+  - WeasyPrint fetches every stylesheet, image and attachment the markup names; a <link rel="attachment"> response is embedded in the PDF as a file.
+root_cause: >-
+  Stored HTML from a settings form reaches a renderer whose URL fetcher has no destination check, so the renderer
+  requests internal addresses on the workspace owner's behalf and packs the answer into the document.
+secure_implementation:
+  summary: >-
+    The patched build renders with safe.policy_url_fetcher, a WeasyPrint URLFetcher that sends every stylesheet,
+    image and attachment request through the destination policy (HTTP and HTTPS only, resolved once, internal
+    addresses refused, connection pinned). A refused reference fails the export with one message.
+  rules: [R1, R2, R3, R4, R5, R6, R7]
+remediation:
+  - Give the renderer a URL fetcher that applies the destination policy to every reference, never the library's default.
+  - Treat branding HTML as untrusted input; allow a small set of tags and no external references.
+  - Prefer rendering from local, bundled assets only (fonts, images) and refuse everything else.
+hints:
+  - The PDF renderer loads the stylesheets and images a footer names. What else can HTML ask a PDF renderer to fetch?
+  - WeasyPrint embeds files named by <link rel="attachment" href="…"> in the PDF.
+  - The internal wiki is wiki.nexalink.internal; the finance pages are under /finance/.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[DOC-01]
+walkthrough: walkthrough.md

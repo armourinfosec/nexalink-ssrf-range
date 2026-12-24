@@ -1,0 +1,2 @@
+{% from "features/hooks/_answer.html" import answer with context %}
+{% if chat %}{{ answer(chat, 'Test message') }}{% endif %}

@@ -1,0 +1,97 @@
+id: soap-vh-02-single-slash
+number: 63
+code: SOAP-VH-02
+title: One slash short
+category: SOAP API
+difficulty: Very Hard
+api: soap
+technique: filter-bypass
+techniques:
+- filter-bypass
+summary: Raw-XML rules, filter_var and a parse_url host check all agree, until parse_url finds no host where libcurl
+  finds one.
+scenario: 'MediaService.FetchRemote downloads fonts, overlays and documents for the media library. The partner gateway
+  refuses bodies with encoded characters, CDATA, brackets, @, % and well-known internal names. The media service
+  then checks the host parse_url finds: IP literals with filter_var, names against a denylist and by resolving them,
+  with the connection pinned.'
+objective: Read the watermark secret from the media service's loopback console.
+application:
+  feature: SOAP MediaService FetchRemote
+  route: POST /soap/MediaService (FetchRemote)
+  entry: /developers
+  operations:
+  - soap.media.fetch_remote
+  vulnerable_parameter: SourceUrl
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /soap/MediaService (FetchRemote)
+  docs: /soap/MediaService?wsdl
+engine:
+  worker: media
+  client: PHP curl (ext-curl on libcurl 8.14.1)
+  version: PHP 8.4.29, libcurl 8.14.1
+  language: PHP
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-436
+learning_objectives:
+- Find a URL that two parsers read differently (parse_url and libcurl).
+- See how checks that hang off one parser's output fail open when that parser finds nothing.
+- Build the request from the parts the check approved.
+prerequisites:
+- FLT-06
+- SOAP-04
+values:
+- name: watermark_secret
+  kind: token
+  length: 20
+  seed:
+  - media:media.console.watermark_secret
+completion:
+  type: value-disclosure
+  value: watermark_secret
+  ops:
+  - soap.media.fetch_remote
+  condition: The watermark secret comes back in a FetchRemote answer.
+  evidence: The media service fetched its loopback console's watermark page.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new watermark secret is drawn and seeded into the media console.
+web_modes: []
+implementation:
+  vulnerable: services/media/src/Ops/Soap.php#soap-vh-02-single-slash-vulnerable
+  secure: services/media/src/Ops/Soap.php#soap-vh-02-single-slash-secure
+source_to_sink:
+- 'POST /soap/MediaService, FetchRemote/SourceUrl (web: features/media_soap.py, raw-body rule set)'
+- rpc.op('media', 'soap.media.fetch_remote', {url})
+- 'media: parse_url; every host check runs only when parse_url returns a host'
+- Clients::curl('http:/127.0.0.1:8081/watermark') → libcurl connects to 127.0.0.1:8081
+- The Content element carries the page, base64-encoded
+root_cause: The checks and the client use different parsers, and the checks treat "no host" as nothing to check.
+  The URL that is fetched is the original string, not one rebuilt from approved parts.
+secure_implementation:
+  summary: SafeFetch parses once with a strict parser ("http:/host" is not an absolute URL there), rebuilds the
+    request URL from the parsed parts and pins the checked address.
+  rules:
+  - R1
+  - R2
+  - R3
+  - R4
+remediation:
+- Parse once, with the parser whose result you send, and rebuild the URL from its parts.
+- 'Fail closed: a URL without a host is an error, not a pass.'
+- Keep loopback consoles off production workers.
+hints:
+- Every layer is strict about the host. Which layer decides whether there is a host?
+- parse_url and libcurl do not agree on every URL. Count the slashes.
+- The media service has a console on 127.0.0.1:8081.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-VH-02]
+walkthrough: walkthrough.md

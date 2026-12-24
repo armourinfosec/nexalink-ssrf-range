@@ -1,0 +1,97 @@
+id: gql-06-json-settings
+number: 51
+code: GQL-06
+title: Settings in a JSON scalar
+category: GraphQL API
+difficulty: Advanced
+api: graphql
+technique: second-order
+techniques:
+- second-order
+summary: importWorkspaceSettings takes a JSON scalar that no input type validates; the stored iconUrl is fetched
+  later by the Workspace.iconPng resolver.
+scenario: 'NexaLink''s GraphQL API has two ways to change workspace settings: updateWorkspaceSettings with a typed
+  input (iconUrl must be on the Brightpixel CDN) and importWorkspaceSettings, which applies a settings export given
+  as a JSON scalar. The workspace icon is drawn on demand: workspace { iconPng } asks the media service to download
+  iconUrl.'
+objective: Read the member export key from the Ops Console.
+application:
+  feature: 'GraphQL: importWorkspaceSettings, then workspace { iconPng }'
+  route: POST /graphql
+  entry: /developers
+  operations:
+  - gql.workspace_icon
+  vulnerable_parameter: settings.iconUrl
+  accounts:
+  - maya.chen
+  - leo.martins
+api_entry:
+  endpoint: POST /graphql (importWorkspaceSettings, workspace.iconPng)
+  docs: /developers
+engine:
+  worker: media
+  client: PHP curl (ext-curl on libcurl 8.14.1)
+  version: PHP 8.4.29, libcurl 8.14.1
+  language: PHP
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-20
+learning_objectives:
+- Use introspection to find a mutation that takes a JSON scalar where another takes a typed input.
+- Store a URL with one operation and trigger its fetch with another (second order).
+- Check stored URLs when they are used.
+prerequisites:
+- GQL-01
+values:
+- name: export_key
+  kind: token
+  length: 20
+  seed:
+  - admin:admin.members.export_key
+completion:
+  type: value-disclosure
+  value: export_key
+  ops:
+  - gql.workspace_icon
+  condition: The member export key comes back inside workspace { iconPng }.
+  evidence: The media service fetched the Ops Console's export key page for the workspace icon.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - accounts
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new member export key is drawn and seeded into the Ops Console.
+  - Workspace settings (including the icon address) are restored from the seed data.
+web_modes: []
+implementation:
+  vulnerable: services/media/src/Ops/Logos.php#gql-06-json-settings-vulnerable
+  secure: services/media/src/Ops/Logos.php#gql-06-json-settings-secure
+source_to_sink:
+- 'mutation importWorkspaceSettings(settings: JSON!) stores settings.iconUrl in workspaces.icon_url (web: features/media_workspace.py)'
+- query { workspace { iconPng } } → rpc.op('media', 'gql.workspace_icon', {url})
+- 'media: no check at use time; Clients::curl($url)'
+- The answer is returned base64-encoded as data:<type>;base64,…
+root_cause: A JSON scalar is opaque to GraphQL validation, so the iconUrl rule of the typed input never runs, and
+  the resolver trusts the stored value because it is stored.
+secure_implementation:
+  summary: The resolver's media operation fetches through SafeFetch at use time (R9) and accepts only image types.
+  rules:
+  - R9
+  - R2
+  - R3
+  - R4
+  - R7
+remediation:
+- Validate the contents of JSON scalars as strictly as typed inputs (or avoid them for settings).
+- Check stored URLs at every use, where the request is made.
+- Accept only image types for an icon.
+hints:
+- Compare updateWorkspaceSettings and importWorkspaceSettings in the schema.
+- Which field of the Workspace type uses the icon address?
+- The Ops Console (admin.nexalink.internal) shows the member export key at /members/export-key.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-06]
+walkthrough: walkthrough.md

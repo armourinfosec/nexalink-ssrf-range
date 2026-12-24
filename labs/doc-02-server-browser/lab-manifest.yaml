@@ -1,0 +1,71 @@
+id: doc-02-server-browser
+number: 23
+code: DOC-02
+title: A browser on the server
+category: Documents and renderers
+difficulty: Intermediate
+summary: Screenshots are taken by a real browser on the server; the page you point it at is checked, the frames it loads are not.
+scenario: >-
+  Exports → Capture screenshot makes a full-page PNG of a public web page, for reports and archives. The export
+  service opens the page in a headless Chromium at desktop or phone width. Internal addresses are refused when you
+  enter them, so only pages on the internet can be captured.
+objective: Make a screenshot show the on-call runbook from the internal wiki.
+learning_objectives:
+  - Recognise a headless browser as a programmable server-side request client (JavaScript, frames, redirects).
+  - Host a page of your own that makes the server's browser load an internal address.
+  - See why checking the first URL is not enough when the client follows instructions from the page.
+prerequisites: []
+application:
+  feature: Exports → Capture screenshot
+  route: POST /exports/screenshot
+  entry: /exports/screenshot
+  operations: [exports.screenshot]
+  vulnerable_parameter: page_url
+  accounts: [maya.chen]
+engine: {worker: export, client: Chromium (Playwright), version: "156 (Playwright 1.66.1)", language: Python}
+cwe: {primary: CWE-918, related: []}
+values:
+  - {name: runbook, kind: token, length: 20, seed: ["corpsim:corpsim.wiki.oncall_runbook"]}
+completion:
+  type: value-disclosure
+  value: runbook
+  ops: [exports.screenshot]
+  condition: A screenshot capture loads the internal on-call runbook and shows its pager escalation code.
+  evidence: The export exports.screenshot job's browser loaded wiki.nexalink.internal/runbooks/on-call and the capture held the escalation code.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new pager escalation code and seed it into the internal wiki's on-call runbook.
+    - Remove the exports and screenshots made during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/browser.py#doc-02-vulnerable
+  secure: services/export/worker/ops/browser.py#doc-02-secure
+source_to_sink:
+  - Capture screenshot posts page_url and width to POST /exports/screenshot (web, features/export_browser.py).
+  - web calls the export operation exports.screenshot with the URL.
+  - exports.screenshot checks that the URL itself resolves to an internet address, then opens it in Chromium with no proxy.
+  - The browser loads every frame, script, image and redirect the page asks for, from the export service's network position, and the PNG shows the result.
+root_cause: >-
+  The destination check covers the address that was typed, but the client is a browser that keeps making requests
+  on the page's instructions. Frames and redirects reach internal hosts because nothing checks them.
+secure_implementation:
+  summary: >-
+    The patched build starts Chromium with a per-job policy proxy (--proxy-server with an empty bypass list, and DNS
+    over HTTPS and prefetching off). Every request the browser makes, frames, subresources and each redirect hop, is
+    checked by the destination policy; a refused request fails the capture with one message.
+  rules: [R1, R2, R3, R4, R5, R6, R7, R8]
+remediation:
+  - Route every request of a server-side browser through a proxy that applies the destination policy, not just the first URL.
+  - Run renderers in a network segment that cannot reach internal services at all.
+  - Turn off features the renderer does not need (scripts, frames) when capturing untrusted pages.
+hints:
+  - The page you capture can be one you host yourself, on the dashboard's exploit server.
+  - A browser loads what a page tells it to load, including other pages in frames.
+  - The internal wiki is wiki.nexalink.internal; the on-call runbook is under /runbooks/.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[DOC-02]
+walkthrough: walkthrough.md

@@ -1,0 +1,76 @@
+id: soap-ins-01-xml-base-template
+number: 66
+code: SOAP-INS-01
+title: The base the checker ignored
+category: SOAP API
+difficulty: Insane
+api: soap
+technique: documents
+techniques: [documents, second-order]
+summary: A stored partner template passes a reference check that ignores xml:base, then renders an include resolved against it.
+scenario: >-
+  Partners keep document templates with NexaLink: XML with {{name}} placeholders and xop:Include elements that pull
+  in content from the partner's own site. DocumentService checks every reference when a template is stored: each
+  must point to the template's partner origin, and relative references are resolved against it. Templates are
+  rendered later, with field values, by a separate operation. No page in the app uses either operation.
+objective: Read the board minutes page from the internal wiki in a rendered PDF.
+learning_objectives:
+  - Find operations listed only in a WSDL.
+  - Use XML Base (xml:base) to change what a relative reference resolves to.
+  - Exploit a check made when data is stored and not again when it is used (second-order).
+prerequisites: [SOAP-05]
+application:
+  feature: SOAP API → DocumentService.StoreTemplate, then RenderStored
+  route: POST /soap/DocumentService
+  entry: /soap/DocumentService?wsdl
+  operations: [soap.document.render_stored]
+  vulnerable_parameter: Template (xml:base on an element around a relative xop:Include)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /soap/DocumentService (StoreTemplate, RenderStored)", docs: "/soap/DocumentService?wsdl"}
+engine: {worker: export, client: requests and WeasyPrint, version: "2.34.2 and 70.0", language: Python}
+cwe: {primary: CWE-918, related: [CWE-20]}
+values:
+  - {name: minutes, kind: token, length: 20, seed: ["corpsim:corpsim.wiki.board_minutes"]}
+completion:
+  type: value-disclosure
+  value: minutes
+  ops: [soap.document.render_stored]
+  condition: RenderStored resolves a stored template's include against xml:base, fetches the internal board minutes and renders them.
+  evidence: The export soap.document.render_stored job fetched wiki.nexalink.internal/board/minutes for a stored template and the PDF held the minute book reference.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new minute book reference and seed it into the internal wiki's board minutes.
+    - Remove the stored templates and the documents rendered during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/documents.py#soap-ins-01-vulnerable
+  secure: services/export/worker/ops/documents.py#soap-ins-01-secure
+source_to_sink:
+  - The WSDL of DocumentService lists StoreTemplate and RenderStored next to RenderDocument.
+  - StoreTemplate (web, features/export_documents.py) resolves every href and src against the partner origin and refuses other hosts; it does not apply xml:base, then stores the template.
+  - RenderStored passes the stored template to the export operation soap.document.render_stored.
+  - soap.document.render_stored resolves each xop:Include with the element's XML base (xml:base included) and calls requests.get on the result with no destination check; the body is rendered into the PDF.
+root_cause: >-
+  The store-time check and the render-time resolver disagree about what a relative reference means, and the
+  render-time fetch trusts the stored template instead of checking the destination again.
+secure_implementation:
+  summary: >-
+    The patched build resolves xop:Include only as cid: references to parts of the RenderStored message (§5.0), so a
+    stored template cannot name a URL at all; anything else is refused at render time, when it is used (R9).
+  rules: [R9, R5, R1]
+remediation:
+  - Check stored references again when they are used, with the same resolver that will fetch them.
+  - Resolve references the way the consumer does (XML Base, HTML base, redirects) or refuse documents that use them.
+  - Keep includes to parts of the same message; fetch partner content through the destination policy.
+solution: solution.py
+hints:
+  - The WSDL lists more operations than the Developers page describes.
+  - A stored template is checked once. Is it resolved the same way when it is rendered?
+  - XML has its own way to set the base of relative references.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-INS-01]
+walkthrough: walkthrough.md

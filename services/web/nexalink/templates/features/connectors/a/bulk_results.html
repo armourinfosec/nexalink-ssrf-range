@@ -1,0 +1,10 @@
+{% from "macros.html" import status with context %}
+<section class="card scroll-x" id="bulk-results" aria-live="polite">
+  <div class="card-head"><h2>Results</h2>{% if bulk.results %}<span class="small muted">{{ bulk.results|selectattr('status', 'equalto', 'up')|list|length }} of {{ bulk.results|length }} up</span>{% endif %}</div>
+  {% if bulk.error %}<div class="notice notice-error">{{ bulk.error }}</div>{% endif %}
+  {% if bulk.results %}
+  <table class="table"><thead><tr><th>Address</th><th>Status</th><th>Response</th><th>Reason</th><th>Answered from</th></tr></thead><tbody>
+  {% for r in bulk.results %}<tr data-url="{{ r.url }}" data-status="{{ r.status }}" data-error="{{ r.error_class }}" data-address="{{ r.address }}" data-http="{{ r.http_status or '' }}"><td class="break"><code>{{ r.url }}</code></td><td>{{ status(r.status) }}</td><td>{{ (r.response_ms ~ ' ms') if r.response_ms is not none else '—' }}</td><td>{% if r.error_class == 'http_error' %}HTTP {{ r.http_status }}{% elif r.error_class %}{{ r.error_class|replace('_', ' ')|capitalize }}{% elif r.status == 'up' %}HTTP {{ r.http_status }}{% else %}—{% endif %}</td><td>{{ r.address or '—' }}</td></tr>{% endfor %}
+  </tbody></table>
+  {% endif %}
+</section>

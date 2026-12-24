@@ -1,0 +1,6 @@
+{% from "macros.html" import status, when with context %}
+<section class="card" id="release-approvals">
+  <div class="card-head"><h2>Release approvals</h2>{{ status('pending') }}</div>
+  <p class="muted small">Releases waiting on the build server. An approver sends the release's approval key with <code>POST /api/v2/integrations/ci/approvals</code>; an unlocked release returns its unlock code for the deploy step.</p>
+  <dl class="dl"><dt>Release</dt><dd>{{ release.version }} <span class="small muted">({{ release.id }})</span></dd><dt>Requested by</dt><dd>{{ release.requested_by }}</dd><dt>Requested</dt><dd>{{ when(release.requested_at) }}</dd></dl>
+</section>

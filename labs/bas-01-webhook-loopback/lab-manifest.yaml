@@ -1,0 +1,73 @@
+id: bas-01-webhook-loopback
+number: 1
+code: BAS-01
+title: Test delivery to localhost
+category: Basic SSRF
+difficulty: Beginner
+techniques: [basic]
+summary: The webhook Send test button posts to any URL you type and shows the answer, the dispatcher's own loopback console included.
+scenario: >
+  Larkspur Logistics sends NexaLink events to its CRM with webhooks. Every webhook has a Send test button that posts a
+  sample link.created event to an endpoint and shows the endpoint's response, so admins can debug their receivers.
+  The hooks dispatcher that sends those events also runs an operator console on its own loopback interface, port
+  8001, with no sign-in, because "only localhost can reach it".
+objective: Read the hooks dispatcher's delivery signing secret from its loopback-only console.
+learning_objectives:
+  - See how a server-side "test this URL" feature turns the server into your HTTP client.
+  - Understand why a service bound to 127.0.0.1 is not protected from requests the server itself makes.
+  - Recognise a full-read SSRF, where the response body comes back to you.
+prerequisites: []
+application:
+  feature: Webhooks → Send test
+  route: POST /integrations/webhooks/<id>/test
+  entry: /integrations/webhooks
+  operations: [webhooks.test]
+  vulnerable_parameter: url
+  accounts: [maya.chen]
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: []}
+values:
+  - {name: secret, kind: token, length: 20, seed: ["hooks:hooks.console.delivery_signing_secret"]}
+completion:
+  type: value-disclosure
+  value: secret
+  ops: [webhooks.test]
+  condition: The delivery signing secret appears in the answer of a Send test request the hooks service made, and in nothing you sent.
+  evidence: The academy names the address hooks connected to (for example 127.0.0.1:8001) and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [webhooks]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - A new delivery signing secret is generated and loaded into the hooks console.
+    - Larkspur's webhooks and their delivery logs are restored from the seed.
+web_modes: []
+implementation:
+  vulnerable: services/hooks/worker/ops/webhooks.py#bas-01-vulnerable
+  secure: services/hooks/worker/ops/webhooks.py#bas-01-secure
+source_to_sink:
+  - "The form field url of POST /integrations/webhooks/<id>/test (web: features/hooks_pages.py, webhook_test)."
+  - "web calls the hooks operation webhooks.test with {url} over the service RPC."
+  - "hooks: test_vulnerable posts the sample event with requests (plain_request), with no destination check."
+  - "The answer's status, headers and first 4 KB of body are shown in the Test delivery panel."
+root_cause: >
+  The server makes a request to any address the user names and shows the answer. The loopback console treats
+  "reachable only from localhost" as authentication, and the server's own requests come from localhost.
+secure_implementation:
+  summary: >
+    The test is sent with safe_fetch. Loopback, private and link-local addresses are refused before any connection
+    is made, so the panel only ever shows answers from public endpoints.
+  rules: [R1, R2, R3, R4, R8]
+remediation:
+  - Send user-supplied URLs through one destination policy that refuses loopback, private and link-local addresses after resolving the name.
+  - Pin the connection to the address that was checked.
+  - Give internal consoles real authentication; never treat the loopback interface as a trust boundary.
+  - Show users only what they need from a test (status and a short excerpt) and only from allowed destinations.
+hints:
+  - Send test does not have to go to the webhook's saved endpoint. What happens if you change the URL in the form?
+  - The answer panel shows the response body. Which hosts can the hooks service reach that you cannot?
+  - Services often leave consoles on 127.0.0.1. The hooks console listens on port 8001.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[BAS-01]
+walkthrough: walkthrough.md

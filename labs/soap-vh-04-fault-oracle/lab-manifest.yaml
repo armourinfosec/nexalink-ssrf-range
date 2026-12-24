@@ -1,0 +1,110 @@
+id: soap-vh-04-fault-oracle
+number: 65
+code: SOAP-VH-04
+title: The fault string changes
+category: SOAP API
+difficulty: Very Hard
+technique: blind
+techniques:
+- blind
+api: soap
+summary: ImportService's ValidateSource answers every failure with the same fault code, but the fault string names
+  libcurl's error class, which is enough to scan an internal host.
+scenario: Partner systems validate a source before importing it. ValidateSource and Import accept only a WS-Security
+  UsernameToken with PasswordDigest, a fresh Nonce and Created on every request, and Import is limited to three per
+  hour. Every validation failure is a Client.Validation fault; the fault string explains why.
+objective: Find the treasury service's per-reset port on the unlisted host and import from it.
+application:
+  feature: SOAP → ImportService ValidateSource and Import
+  route: POST /soap/ImportService
+  entry: /developers
+  operations:
+  - soap.import.validate
+  - soap.import.import
+  vulnerable_parameter: <Url> of ValidateSource
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /soap/ImportService
+  docs: /soap/ImportService?wsdl
+engine:
+  worker: imports
+  client: pycurl (libcurl)
+  version: libcurl 8.14.1, pycurl 7.49.1
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-209
+learning_objectives:
+- Turn an error message that varies with the transport failure into a port-scan oracle.
+- Compute WS-Security PasswordDigest values (Base64(SHA-1(nonce + created + key))) with a fresh nonce per request.
+- Make every failure look the same to the caller (R8).
+prerequisites:
+- BAS-03
+- SOAP-01
+values:
+- name: port
+  kind: port
+  range:
+  - 9000
+  - 9199
+  seed:
+  - ledger:ledger.port.treasury
+completion:
+  type: target-event
+  target: ledger
+  event: ledger.hit
+  object: treasury
+  match:
+    port:
+    - '{port}'
+  ops:
+  - soap.import.import
+  condition: The treasury service on the unlisted host records a request on its per-reset port, made by the imports
+    service during an Import.
+  evidence: The imports service's Import job reached the treasury service on its per-reset port.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - imports
+  - import_runs
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - The treasury service moves to a new port between 9000 and 9199.
+  - The hourly Import count and the workspace's import history are restored.
+web_modes: []
+implementation:
+  vulnerable: services/imports/worker/ops/soap_services.py#soap-vh-04-fault-oracle-vulnerable
+  secure: services/imports/worker/ops/soap_services.py#soap-vh-04-fault-oracle-secure
+source_to_sink:
+- 'POST /soap/ImportService, ValidateSource with a PasswordDigest UsernameToken (web: features/imports_soap.py)'
+- rpc.op('imports', 'soap.import.validate', {url})
+- 'imports: curl_fetch(url); the fault string is "Validation failed (<libcurl error class>)"'
+- '"Could not connect to server" for a closed port, "Not a CSV or JSON document" for a web page'
+- 'Import with the open port: curl_fetch reaches http://172.31.93.187:<port>/'
+root_cause: The service hides the response but not the reason for the failure. Connection refused, timeouts, name
+  errors and wrong documents produce different fault strings, so the caller can tell which ports are open on hosts
+  only the service can reach.
+secure_implementation:
+  summary: ValidateSource and Import use safe_fetch, which refuses the internal host before any connection, and every
+    failure answers the same fault string, Validation failed (R8).
+  rules:
+  - R2
+  - R3
+  - R4
+  - R8
+remediation:
+- Answer every failure of a server-side request with one message; log the details server-side.
+- Refuse internal destinations after resolution, before connecting.
+- Rate-limit validation as strictly as the action it validates.
+hints:
+- The operations refuse PasswordText. The digest needs a new nonce and a current Created time every time.
+- Compare the fault string for a port that is closed with one for a port that answers.
+- The unlisted host from the directory lab is at 172.31.93.187; treasury runs somewhere between 9000 and 9199.
+- Import counts against an hourly limit of three; ValidateSource does not.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-VH-04]
+walkthrough: walkthrough.md

@@ -1,0 +1,78 @@
+id: rest-vh-01-ipv6-only-name
+number: 54
+code: REST-VH-01
+title: Four layers and a missing AAAA check
+category: REST API
+difficulty: Very Hard
+api: rest
+technique: filter-bypass
+techniques: [filter-bypass]
+summary: The unfurl endpoint stacks four URL defences; the last one only ever asks for IPv4 addresses.
+scenario: >-
+  Integrations unfurl links through POST /api/v2/unfurl. After several reports the team stacked defences in front of
+  the fetch: a rule set on the raw request body, Unicode and case normalisation, a length limit and a check of where
+  the host name points. Each layer refuses with its own message. The config service's vault page shows the unfurl
+  signing key to anyone on the internal network.
+objective: Read the unfurl signing key from the config service's vault page through POST /api/v2/unfurl.
+learning_objectives:
+  - Map a layered URL filter one layer at a time from its error messages.
+  - See that a resolution check which asks only for IPv4 (gethostbyname) and fails open misses IPv6-only names.
+  - Use an IPv4-mapped IPv6 address in DNS to reach an IPv4 service.
+prerequisites: [FLT-01, REST-01]
+application:
+  feature: REST API → POST /api/v2/unfurl
+  route: POST /api/v2/unfurl
+  entry: /developers
+  operations: [api.unfurl]
+  vulnerable_parameter: url
+  accounts: [maya.chen]
+api_entry: {endpoint: POST /api/v2/unfurl, docs: /developers}
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-184, CWE-636]}
+values:
+  - {name: key, kind: token, length: 20, seed: ["corpsim:corpsim.config.vault_unfurl_key"]}
+completion:
+  type: value-disclosure
+  value: key
+  ops: [api.unfurl]
+  condition: The unfurl card holds the vault key from config.nexalink.internal/vault/unfurl.
+  evidence: The previews api.unfurl job connected to the config service and returned the vault key in its card.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new unfurl signing key and seed it into the config service's vault page.
+    - DNS records you created on the dashboard stay until you delete them.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/api.py#rest-vh-01-vulnerable
+  secure: services/previews/worker/ops/api.py#rest-vh-01-secure
+source_to_sink:
+  - POST /api/v2/unfurl passes the url and the raw request body to the previews operation api.unfurl (features/previews_api.py).
+  - "Layer 1: the raw body and later the normalised URL may not contain [ or :: or a numeric host."
+  - "Layer 2: NFKC normalisation and lower case. Layer 3: URLs of 64 characters or more are refused."
+  - "Layer 4: socket.gethostbyname(host) must not be internal; a gaierror (no A record) passes."
+  - requests.get(url) resolves with getaddrinfo, which also returns AAAA records, and connects to ::ffff:<IPv4>.
+root_cause: >-
+  The last layer checks only what gethostbyname returns (IPv4) and treats "no IPv4 address" as harmless. The HTTP
+  client resolves the same name with getaddrinfo, finds an AAAA record holding an IPv4-mapped address and connects
+  to the internal IPv4 service it maps to.
+secure_implementation:
+  summary: >-
+    safe_fetch resolves A and AAAA together, unwraps IPv4-mapped addresses, refuses any internal answer and any
+    name that does not resolve, and connects only to the checked address.
+  rules: [R1, R2, R3, R4]
+remediation:
+  - Resolve with getaddrinfo (every family) and check every answer; unwrap IPv4-mapped and translated addresses.
+  - Fail closed when a name does not resolve.
+  - Connect to the address you checked instead of resolving again in the HTTP client.
+solution: solution.py
+hints:
+  - Each layer has its own error message. Change one thing at a time.
+  - Which address families does gethostbyname ask for, and what does the check do when there is no answer?
+  - The dashboard's DNS page creates AAAA records under zone.oast.test, and an AAAA record can hold an IPv4 address in IPv6 form.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-VH-01]
+walkthrough: walkthrough.md

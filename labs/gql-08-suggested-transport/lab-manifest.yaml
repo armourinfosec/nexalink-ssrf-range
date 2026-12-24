@@ -1,0 +1,94 @@
+id: gql-08-suggested-transport
+number: 53
+code: GQL-08
+title: Did you mean CURL?
+category: GraphQL API
+difficulty: Advanced
+technique: url-schemes
+techniques:
+- url-schemes
+api: graphql
+summary: The beta importSource mutation has an undocumented transport, CURL, that switches to libcurl with every
+  protocol; field suggestions give it away even with introspection off.
+scenario: Bluefin Analytics tests NexaLink's beta GraphQL API. importSource imports a CSV or JSON file from a URL
+  over the documented HTTP transport, which is checked. Introspection is off on the beta endpoint, but error messages
+  still suggest names that are close to what you typed.
+objective: Read the sync token from the importer's runtime file.
+application:
+  feature: GraphQL beta → importSource
+  route: POST /graphql/beta
+  entry: /developers
+  operations:
+  - gql.import_source
+  vulnerable_parameter: location (with transport CURL)
+  accounts:
+  - priya.nair
+api_entry:
+  endpoint: POST /graphql/beta
+  docs: /developers
+engine:
+  worker: imports
+  client: pycurl (libcurl)
+  version: libcurl 8.14.1, pycurl 7.49.1
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-200
+learning_objectives:
+- Recover hidden input fields and enum values from GraphQL's "Did you mean" suggestions when introspection is off.
+- Recognise an option that switches the client to one with more protocols.
+- Use one client for every transport in production code.
+prerequisites:
+- GQL-01
+- SCH-01
+values:
+- name: agent_token
+  kind: token
+  length: 20
+  seed:
+  - imports:imports.file.sync_agent_token
+completion:
+  type: value-disclosure
+  value: agent_token
+  ops:
+  - gql.import_source
+  condition: The sync agent token appears in what importSource returned, and in none of your inputs.
+  evidence: The imports service's importSource job returned the sync agent token from its runtime file.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - imports
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new sync agent token is drawn and the runtime file is rewritten.
+  - The workspace's import history is restored to its seed.
+web_modes: []
+implementation:
+  vulnerable: services/imports/worker/ops/api_imports.py#gql-08-suggested-transport-vulnerable
+  secure: services/imports/worker/ops/api_imports.py#gql-08-suggested-transport-secure
+source_to_sink:
+- 'POST /graphql/beta, importSource(input: {location, transport: CURL}) (web: features/imports_graphql.py)'
+- rpc.op('imports', 'gql.import_source', {location, transport})
+- 'imports: transport CURL selects curl_fetch(url, protocols="all")'
+- file:///proc/self/environ names SYNC_AGENT_CONFIG; file:///run/nexalink/sync-agent.env holds the token
+- the mutation's error message or preview carries what libcurl read
+root_cause: A debugging option that picks a different client survived into the API. The documented transport is
+  checked; the hidden one hands the URL to libcurl with every protocol, file:// included.
+secure_implementation:
+  summary: importSource uses one client, safe_fetch, whatever transport says (R5 allows http and https only).
+  rules:
+  - R5
+  - R1
+remediation:
+- Remove client-selection options from public APIs; one checked client serves every request.
+- Turn off field suggestions on endpoints where the schema is not public.
+- Keep tokens out of files the fetching process can read.
+hints:
+- The Developers page shows one importSource example. Which arguments does it pass?
+- 'With introspection off, a misspelt enum value still gets "Did you mean …?".'
+- libcurl opens file:// URLs. /proc/self/environ names the files the process uses.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-08]
+walkthrough: walkthrough.md

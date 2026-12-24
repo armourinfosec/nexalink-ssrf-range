@@ -1,0 +1,78 @@
+id: flt-02-numeric-ipv4
+number: 8
+code: FLT-02
+title: Integer, octal and hex addresses
+category: Filter bypass
+difficulty: Intermediate
+techniques: [filter-bypass, cloud-metadata]
+summary: Test connection blocks private dotted quads, but 2852039166 is a "name" to its check and 169.254.169.254 to its client.
+scenario: >
+  Every JSON API connector has a Test connection button that calls the API's base URL and shows the status, the
+  content type and the start of the answer. After a report that someone had pointed it at 169.254.169.254, the
+  connectors team added a check: a host that looks like an IPv4 address (four dotted numbers) is refused when it is
+  private, link-local or loopback, and a host name is refused when it is localhost, ends in .internal or is a
+  single label such as admin.
+  The connectors service runs on a cloud instance whose user data holds its fleet registration token.
+objective: Read the connectors instance's user data (its fleet registration token) through Test connection, past the dotted-quad check.
+learning_objectives:
+  - Know the other spellings of an IPv4 address (one integer, octal and hexadecimal parts, fewer than four parts).
+  - See how a check and an HTTP client that parse the same URL differently create a bypass.
+  - Understand why the fix is one canonical parse (WHATWG URL) and checking the resolved address, not the string.
+prerequisites: [CLD-01]
+application:
+  feature: Connectors → Connection → Test connection
+  route: POST /integrations/connectors/<id>/test
+  entry: /integrations/connectors/1
+  operations: [connectors.test]
+  vulnerable_parameter: base_url
+  accounts: [maya.chen]
+engine: {worker: connectors, client: http.get + legacy url.parse, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-184]}
+values:
+  - {name: token, kind: token, length: 20, seed: ["imds:imds.connectors.bootstrap_token"]}
+completion:
+  type: value-disclosure
+  value: token
+  ops: [connectors.test]
+  condition: The connectors instance's registration token appears in the answer of a Test connection the connectors service ran, and in nothing you sent.
+  evidence: The academy names the address connectors connected to (169.254.169.254:80) and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [connectors]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - A new registration token is written into the connectors instance's user data.
+    - Larkspur's connectors are restored from the seed.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/a-connectors.js#flt-02-numeric-ipv4-vulnerable
+  secure: services/connectors/src/ops/a-connectors.js#flt-02-numeric-ipv4-secure
+source_to_sink:
+  - "The form field base_url of POST /integrations/connectors/<id>/test (web: features/connectors_a_connectors.py, test_connection)."
+  - "web calls the connectors operation connectors.test with {base_url} over the service RPC."
+  - "connectors: legacyHostCheck reads the host with url.parse() and tests it with ^\\d{1,3}(\\.\\d{1,3}){3}$; any other host is treated as a name."
+  - "probe() hands the same string to http.get(), which parses it with WHATWG URL: 2852039166 becomes 169.254.169.254."
+  - "The status, content type and first 2 KB of the answer are shown in the Connection test panel."
+root_cause: >
+  The check and the client disagree about what the host is. The check looks at the string and only recognises the
+  dotted-quad spelling of an address; http.get() canonicalises integer, octal, hexadecimal and short forms to the
+  same address. A blocklist on the textual form of a URL cannot hold when the client normalises it differently.
+secure_implementation:
+  summary: >
+    The test goes through safeFetch: R1 parses the URL once with a strict parser cross-checked against WHATWG URL
+    and refuses non-canonical IPv4 literals; R2 to R4 resolve the host once, classify every address (link-local,
+    private, loopback) and pin the connection, so every spelling of 169.254.169.254 is refused.
+  rules: [R1, R2, R3, R4, R8]
+remediation:
+  - Parse a URL once, with the same parser the client uses (WHATWG URL in Node), and build the request from that result.
+  - Check the resolved address, not the host string, and pin the connection to it.
+  - Refuse non-canonical IP literals outright; legitimate endpoints use names or dotted quads.
+  - Require IMDSv2 session tokens so a plain GET cannot read metadata.
+hints:
+  - The check refuses 169.254.169.254 when it is written as four dotted numbers. How else can you write that address?
+  - An IPv4 address is a 32-bit number. Browsers and Node turn http://2852039166/ into the dotted form.
+  - The user data lives at /latest/user-data on the metadata service.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[FLT-02]
+walkthrough: walkthrough.md

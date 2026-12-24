@@ -1,0 +1,71 @@
+id: doc-03-svg-logo
+number: 24
+code: DOC-03
+title: A logo that loads more
+category: Documents and renderers
+difficulty: Advanced
+summary: An uploaded SVG logo is opened as a document by the server's browser, so its frames load internal pages.
+scenario: >-
+  Owners and admins can upload the workspace logo as an SVG under Settings → Workspace. The export service renders
+  it to PNG at 64, 128 and 512 pixels for the sidebar and for exports, and the workspace page shows the three
+  sizes. There is no URL field anywhere on the form.
+objective: Get the config service's branding API keys rendered into the logo.
+learning_objectives:
+  - Recognise an uploaded document as a source of server-side requests, with no URL parameter at all.
+  - Use SVG foreignObject to place HTML (an iframe) inside an image document.
+  - Compare opening an untrusted file as a document with drawing it as an image.
+prerequisites: [DOC-02]
+application:
+  feature: Settings → Workspace → Upload logo (SVG)
+  route: POST /settings/workspace/logo
+  entry: /settings/workspace
+  operations: [branding.svg_logo]
+  vulnerable_parameter: the uploaded SVG (logo)
+  accounts: [maya.chen]
+engine: {worker: export, client: Chromium (Playwright), version: "156 (Playwright 1.66.1)", language: Python}
+cwe: {primary: CWE-918, related: [CWE-434]}
+values:
+  - {name: key, kind: token, length: 20, seed: ["corpsim:corpsim.config.branding_api_keys"]}
+completion:
+  type: value-disclosure
+  value: key
+  ops: [branding.svg_logo]
+  condition: The logo render loads the config service's branding API keys page and shows the production key.
+  evidence: The export branding.svg_logo job's browser loaded config.nexalink.internal/branding/api-keys and the render held the production key.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [branding, exports]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new production branding API key and seed it into the config service.
+    - Restore Larkspur's logo and logo renders, and remove exports made during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/export/worker/ops/browser.py#doc-03-vulnerable
+  secure: services/export/worker/ops/browser.py#doc-03-secure
+source_to_sink:
+  - Upload logo (SVG) posts the file to POST /settings/workspace/logo (web, features/export_browser.py), which checks that it is well-formed XML with an svg root.
+  - web calls the export operation branding.svg_logo with the SVG text.
+  - branding.svg_logo writes it to /tmp/logo-*.svg and opens file:///tmp/logo-*.svg in Chromium at each size, with no proxy.
+  - As a document, the SVG runs its scripts and its foreignObject HTML; an iframe there loads any address, and the PNG shows the frame.
+root_cause: >-
+  An untrusted upload is opened as a full document in a networked browser. A document may embed HTML and frames,
+  and nothing checks the addresses they load.
+secure_implementation:
+  summary: >-
+    The patched build draws the SVG as an image (<img src="data:image/svg+xml;base64,…">) in an offline browser
+    context behind the policy proxy: image documents run no scripts and load no subresources. Every address the SVG
+    names is also checked and refused before rendering, so the owner learns why a logo was rejected.
+  rules: [R1, R2, R3, R5, R7]
+remediation:
+  - Draw untrusted SVG as an image (img or a rasteriser without network access), never as a document.
+  - Run renderers offline, or behind a proxy that applies the destination policy.
+  - Sanitise uploaded SVG to a safe subset (no foreignObject, scripts or external references).
+hints:
+  - The logo is opened by the same browser that takes screenshots.
+  - An SVG can hold HTML inside a foreignObject element.
+  - The config service is config.nexalink.internal; exports fetch branding from it.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[DOC-03]
+walkthrough: walkthrough.md

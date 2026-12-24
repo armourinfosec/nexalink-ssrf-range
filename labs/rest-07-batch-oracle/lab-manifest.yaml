@@ -1,0 +1,84 @@
+id: rest-07-batch-oracle
+number: 35
+code: REST-07
+title: Fifty checks per request
+category: REST API
+difficulty: Advanced
+api: rest
+technique: blind
+techniques: [blind]
+summary: The monitor check API is limited to 10 calls a minute, but a batch of fifty checks counts as one call.
+scenario: >
+  NexaLink's API has POST /api/v2/monitors/check: give it a url (and optionally a keyword) and it answers up or down,
+  where "up" with a keyword means the answer contained it. The endpoint is limited to 10 checks a minute per account.
+  POST /api/v2/batch sends up to 50 API requests in one call. The CI server, ci.nexalink.internal on port 8080, keeps
+  its release settings at /api/release-settings, release token included, and NexaLink approves a release when it is
+  sent that token through POST /api/v2/integrations/ci/approvals.
+objective: Extract the CI server's release token and approve the pending release with it (POST /api/v2/integrations/ci/approvals).
+learning_objectives:
+  - Turn an up/down answer with a keyword into a blind extraction oracle.
+  - See how a batch endpoint that counts as one request multiplies an oracle past a per-request rate limit.
+  - Know that limits must be counted on the work done (each sub-request), not on HTTP requests.
+prerequisites: [BLD-01]
+application:
+  feature: REST API → POST /api/v2/batch of POST /api/v2/monitors/check
+  route: POST /api/v2/batch, POST /api/v2/monitors/check
+  entry: /developers
+  operations: [api.monitors.keyword]
+  vulnerable_parameter: url, keyword
+  accounts: [maya.chen]
+api_entry: {endpoint: POST /api/v2/batch, docs: /developers}
+engine: {worker: connectors, client: http.get, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-204, CWE-799]}
+values:
+  - {name: key, kind: blind, length: 8, seed: ["corpsim:corpsim.ci.release_token"]}
+completion:
+  type: blind-use
+  value: key
+  ops: [api.monitors.keyword]
+  target: corpsim
+  event: release.approved
+  object: release_token
+  oracle: {target: corpsim, event: ci.release_settings_read}
+  condition: The CI server approves a release with this reset's release token, after monitor checks the connectors service ran had read the release settings.
+  evidence: The CI server recorded a release approval with the release token after connectors' monitor checks had read /api/release-settings.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [monitors]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The CI server gets a new release token (8 characters, a to z and 2 to 7).
+    - Larkspur's monitors are restored from the seed and the API's check and batch limits start again.
+web_modes: [rest.batch]
+implementation:
+  vulnerable: services/connectors/src/ops/a-monitors.js#rest-07-batch-oracle-vulnerable
+  secure: services/connectors/src/ops/a-monitors.js#rest-07-batch-oracle-secure
+source_to_sink:
+  - "The JSON body of POST /api/v2/batch: requests[] of {method, path: /api/v2/monitors/check, body: {url, keyword}} (web: features/connectors_a_api.py, batch)."
+  - "In the vulnerable mode of rest.batch the batch passes the rate limit once and its sub-requests are not metered (region rest-07-batch-oracle-batch-vulnerable)."
+  - "Each sub-request calls the connectors operation api.monitors.keyword with {url, keyword} over the service RPC."
+  - "connectors: apiCheckVulnerable runs http.get with no destination check and answers up only when the body contains the keyword."
+  - "POST /api/v2/integrations/ci/approvals {key} sends the release token to the CI server."
+root_cause: >
+  Two flaws multiply: the check reaches internal hosts and leaks one bit per call through up/down, and the rate limit
+  is counted per HTTP request, so a batch of fifty checks costs one. The only brake on the oracle does not apply to
+  the batch endpoint.
+secure_implementation:
+  summary: >
+    The check goes through safeFetch, which refuses the CI server's corporate address (R2 to R4), and a refused
+    destination answers the same "down" as a missing keyword (R8). The batch endpoint counts every sub-request against
+    the limit of the endpoint it calls.
+  rules: [R1, R2, R3, R4, R8]
+remediation:
+  - Apply the destination policy to monitor checks, so internal hosts are never fetched.
+  - Count rate limits per operation performed, including every request inside a batch.
+  - Return the same answer for refused destinations and ordinary failures.
+  - Keep release credentials out of unauthenticated internal endpoints.
+hints:
+  - "With a keyword, up means the answer contained it. The CI server writes compact JSON: \"release_token\":\"…"
+  - Ten checks a minute is too slow for 8 characters from a 32-character alphabet. Read the batch endpoint's documentation.
+  - Approving takes the token as key; the release defaults to the next pending one.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-07]
+walkthrough: walkthrough.md

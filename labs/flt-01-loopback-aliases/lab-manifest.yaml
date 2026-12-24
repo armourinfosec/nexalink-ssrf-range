@@ -1,0 +1,70 @@
+id: flt-01-loopback-aliases
+number: 7
+code: FLT-01
+title: Loopback has many names
+category: Filter bypass
+difficulty: Beginner
+summary: Refresh preview refuses localhost and 127.0.0.1, but loopback answers to many other names.
+scenario: >-
+  Every link page has a Refresh preview button that sends the link's address back to the previews service. After an
+  incident, the team added a rule so the service would never fetch itself: addresses whose host is localhost or
+  127.0.0.1 are refused. The unfurl service keeps a status console on a local port of the same machine.
+objective: Refresh a link's preview so that it shows the unfurl service token from the previews console on port 8002.
+learning_objectives:
+  - See why a denylist of host strings does not describe the set of loopback addresses.
+  - Use alternative spellings of loopback (127.1, 0, 0.0.0.0, 127.0.0.2, [::1], [::]) that resolve to the same machine.
+  - Find a local-only console through a server-side fetch.
+prerequisites: [BAS-01]
+application:
+  feature: Links → Refresh preview
+  route: POST /links/<id>/refresh
+  entry: /links
+  operations: [links.refresh]
+  vulnerable_parameter: url
+  accounts: [maya.chen]
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-184]}
+values:
+  - {name: token, kind: token, length: 20, seed: ["previews:previews.console.unfurl_token"]}
+completion:
+  type: value-disclosure
+  value: token
+  ops: [links.refresh]
+  condition: A refreshed preview holds the unfurl service token that only the loopback console on port 8002 serves.
+  evidence: The previews links.refresh job connected to its own loopback console and the card held the lab's token.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [links]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new unfurl service token and seed it into the previews console.
+    - Restore Larkspur's links and previews, undoing refreshed cards.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/links.py#flt-01-vulnerable
+  secure: services/previews/worker/ops/links.py#flt-01-secure
+source_to_sink:
+  - The Refresh preview form posts a hidden url field (the link's address) to POST /links/<id>/refresh.
+  - web calls the previews operation links.refresh with that url.
+  - links.refresh compares urlsplit(url).hostname with {"localhost", "127.0.0.1"} and otherwise calls requests.get.
+  - The fetched body becomes the link's preview card.
+root_cause: >-
+  The check compares the host as a string with two spellings of loopback, while the resolver and the socket accept
+  many more (127.1, 0, 0.0.0.0, every address in 127.0.0.0/8, [::1], [::]).
+secure_implementation:
+  summary: >-
+    safe_fetch resolves the host once and classifies every resulting address: any loopback, unspecified or private
+    address is refused whatever it was called, and the connection is pinned to the address that was checked.
+  rules: [R1, R2, R3, R4]
+remediation:
+  - Decide on addresses, not names: resolve, then refuse loopback, unspecified, link-local and private ranges.
+  - Connect to the address that was checked, so a second lookup cannot change the answer.
+  - Bind local consoles to a Unix socket or require authentication, even on loopback.
+hints:
+  - The form sends the link's address in a hidden field; you can change it.
+  - The rule only knows two names for this machine. How many does the network stack know?
+  - The console listens on port 8002, on IPv4 and IPv6 loopback.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[FLT-01]
+walkthrough: walkthrough.md

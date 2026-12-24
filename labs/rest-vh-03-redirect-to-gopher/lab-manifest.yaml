@@ -1,0 +1,103 @@
+id: rest-vh-03-redirect-to-gopher
+number: 56
+code: REST-VH-03
+title: The redirect protocols were left open
+category: REST API
+difficulty: Very Hard
+api: rest
+technique: url-schemes
+techniques:
+- url-schemes
+- redirects
+summary: Scheme, first hop and content type are all checked, but libcurl follows a redirect to any protocol it speaks.
+scenario: 'PUT /api/v2/me/avatar replaces your avatar from {"source": {"url": …}}. The URL must be http or https,
+  its address is resolved, checked and pinned, and the answer must be an image. An old CDN once redirected to ftp,
+  so the redirect protocol list was widened.'
+objective: Turn on the white-label flag for Larkspur in the internal cache.
+application:
+  feature: 'API: replace your avatar'
+  route: PUT /api/v2/me/avatar
+  entry: /developers
+  operations:
+  - api.me.avatar
+  vulnerable_parameter: source.url
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: PUT /api/v2/me/avatar
+  docs: /api/v2/openapi.json
+engine:
+  worker: media
+  client: PHP curl (ext-curl on libcurl 8.14.1)
+  version: PHP 8.4.29, libcurl 8.14.1
+  language: PHP
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-601
+learning_objectives:
+- See that CURLOPT_REDIR_PROTOCOLS_STR alone decides which protocols a redirect may switch to.
+- Serve a 302 to gopher:// from the exploit server and speak Redis through it.
+- Restrict both protocol lists and follow redirects by hand.
+prerequisites:
+- SCH-03
+- RED-02
+values: []
+completion:
+  type: target-event
+  target: cache
+  event: redis.key_set
+  object: nexalink.flags.larkspur.white_label
+  match:
+    value:
+    - '1'
+    - 'true'
+    - 'on'
+    - 'yes'
+  ops:
+  - api.me.avatar
+  condition: The cache records a write that turns on nexalink.flags.larkspur.white_label, from the media service
+    during an avatar request.
+  evidence: The media service's avatar job set the Larkspur white-label flag in the cache.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - branding
+  cache_keys:
+  - nexalink.flags.larkspur.white_label
+  revoke_accounts: []
+  procedure:
+  - The Larkspur white-label flag is deleted from the cache.
+  - Avatars are restored from the seed data.
+web_modes: []
+implementation:
+  vulnerable: services/media/src/Ops/Avatars.php#rest-vh-03-redirect-to-gopher-vulnerable
+  secure: services/media/src/Ops/Avatars.php#rest-vh-03-redirect-to-gopher-secure
+source_to_sink:
+- 'PUT /api/v2/me/avatar {"source": {"url": …}} (web: features/media_profile.py)'
+- rpc.op('media', 'api.me.avatar', {url})
+- 'media: scheme check, SafeFetch::checkUrl on the first URL, CURLOPT_RESOLVE pin'
+- 'curl_exec with CURLOPT_FOLLOWLOCATION and CURLOPT_REDIR_PROTOCOLS_STR "all" follows 302 Location: gopher://cache.nexalink.internal:6379/_SET…'
+- Redis executes the command; the answer is not an image, which comes too late
+root_cause: Every layer checks the first request; the redirect is followed by libcurl itself, and the widened redirect
+  list lets it switch to gopher, where the path becomes raw Redis commands.
+secure_implementation:
+  summary: SafeFetch sets CURLOPT_PROTOCOLS_STR and CURLOPT_REDIR_PROTOCOLS_STR to "http,https" and follows redirects
+    by hand, checking every Location again.
+  rules:
+  - R5
+  - R6
+  - R7
+remediation:
+- Restrict CURLOPT_PROTOCOLS_STR and CURLOPT_REDIR_PROTOCOLS_STR to http,https.
+- Turn off CURLOPT_FOLLOWLOCATION and check every redirect target like the first URL.
+- Require authentication for every cache user.
+hints:
+- Everything you control directly is checked. What about where the server is sent next?
+- libcurl has two protocol lists, one for the first request and one for redirects.
+- The exploit server can answer with any status and Location header.
+- Workspace flags live in the cache as nexalink.flags.<workspace>.<flag>; the cache's default user needs no password.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-VH-03]
+walkthrough: walkthrough.md

@@ -1,0 +1,8 @@
+{% from "macros.html" import when with context %}
+<section class="card">
+  <h2>Logo sizes</h2>
+  <p class="small muted">Rendered from your uploaded SVG {{ when(rendered_at) }}. Exports and the sidebar use these sizes.</p>
+  <div class="logo-sizes" style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+    {% for size, png in renders %}<figure style="margin:0"><img src="data:image/png;base64,{{ png }}" width="{{ size }}" height="{{ size }}" alt="Logo at {{ size }} px" style="max-width:100%;height:auto;border:1px solid var(--border, #e5e7eb)"><figcaption class="small muted">{{ size }} px</figcaption></figure>{% endfor %}
+  </div>
+</section>

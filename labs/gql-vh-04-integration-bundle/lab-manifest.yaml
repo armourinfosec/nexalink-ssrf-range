@@ -1,0 +1,78 @@
+id: gql-vh-04-integration-bundle
+number: 73
+code: GQL-VH-04
+title: An imported bundle
+category: GraphQL API
+difficulty: Very Hard
+api: graphql
+technique: second-order
+techniques: [second-order, filter-bypass]
+summary: Imported webhooks are checked at delivery with urlsplit, but sent with urllib3, and the two read a backslash differently.
+scenario: >
+  Workspaces can import integration bundles exported from another workspace or a partner's setup tool through the
+  GraphQL mutation importIntegrations(bundle: JSON!). Imported webhooks are stored as the bundle has them; to make
+  up for it, the dispatcher checks the host of every imported webhook before each delivery. The check and the HTTP
+  client use different URL parsers.
+objective: Read the Ops Console's relay key in a webhook delivery log.
+learning_objectives:
+  - Discover a mutation and its argument format through introspection.
+  - Find a parser differential between urllib.parse.urlsplit and urllib3 (the backslash before "@").
+  - Read a second-order result in a later delivery.
+prerequisites: [GQL-01, FLT-07]
+application:
+  feature: GraphQL → importIntegrations, then pingWebhook
+  route: POST /graphql (importIntegrations, pingWebhook)
+  entry: /developers/graphql
+  operations: [gql.bundle_deliver]
+  vulnerable_parameter: webhooks[].url in the bundle
+  accounts: [maya.chen]
+api_entry: {endpoint: /graphql, docs: /developers/graphql}
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-436]}
+values:
+  - {name: relay, kind: token, length: 20, seed: ["admin:admin.relay.key"]}
+completion:
+  type: value-disclosure
+  value: relay
+  ops: [gql.bundle_deliver]
+  condition: The Ops Console's relay key appears in the answer of a delivery of an imported webhook, and in nothing you sent.
+  evidence: The academy names the address the delivery connected to (the Ops Console) and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [webhooks]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - A new relay key is generated and loaded into the Ops Console.
+    - Webhooks, imported ones included, and their delivery logs are restored from the seed.
+    - The API keys you created stay valid.
+web_modes: []
+implementation:
+  vulnerable: services/hooks/worker/ops/graphql.py#gql-vh-04-vulnerable
+  secure: services/hooks/worker/ops/graphql.py#gql-vh-04-secure
+source_to_sink:
+  - "importIntegrations(bundle: JSON!) stores each webhooks[].url as given (web: features/hooks_graphql.py, _import)."
+  - "pingWebhook(id), or any subscribed event, makes the dispatcher call hooks gql.bundle_deliver for imported webhooks."
+  - "hooks: bundle_deliver_vulnerable checks urlsplit(url).hostname (after the last @) against internal addresses."
+  - "requests and urllib3 end the authority at the backslash, so the delivery goes to the host before \\@, and /../ normalises the path."
+  - "The delivery log (webhook { deliveries { response } }) shows the first 1 KB of the answer."
+root_cause: >
+  The check and the client parse the URL with different parsers. Whatever they disagree on, the check approves one
+  host and the client connects to another.
+secure_implementation:
+  summary: >
+    Deliveries go through safe_fetch at every use (R9). Its one strict parser (R1) refuses backslashes and userinfo,
+    and the request is built from the parsed parts, so there is nothing to disagree about.
+  rules: [R1, R2, R3, R4, R9]
+remediation:
+  - Parse a URL once, with the same parser the client uses, and build the request from the parsed parts.
+  - Refuse URLs with backslashes, userinfo or other ambiguous characters outright.
+  - Validate imported data on import and again at use.
+hints:
+  - Introspection lists every mutation. What does importIntegrations accept?
+  - An internal URL is imported but its delivery is refused. Which host does the check think the URL has?
+  - "urlsplit takes the host after the last @; urllib3 stops the authority at a backslash. Try http://admin.nexalink.internal\\@hooks.acmecrm.example/../relay/key."
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-VH-04]
+walkthrough: walkthrough.md

@@ -1,0 +1,75 @@
+id: red-02-redirect-after-check
+number: 15
+code: RED-02
+title: Checked once, followed everywhere
+category: Redirects
+difficulty: Advanced
+techniques: [redirects]
+summary: Discover provider checks the issuer URL properly, then lets fetch() follow any redirect without another look.
+scenario: >
+  Larkspur signs partners in through OAuth apps. Each OAuth app connector has Discover provider: NexaLink reads
+  <issuer>/.well-known/openid-configuration and fills in the provider's endpoints, or shows "Not valid provider
+  metadata" with the start of the answer. The connectors team checks the issuer properly: the URL is parsed strictly,
+  the name is resolved and every address must be public. The internal config service, config.nexalink.internal,
+  keeps the company's OAuth client registrations at /oauth-clients.
+objective: Read the OAuth client secrets list from the config service through a redirect you control.
+learning_objectives:
+  - See why a destination check on the first URL means nothing when the client follows redirects on its own.
+  - Use the exploit server to answer with a redirect to an internal address.
+  - Know the fix: follow redirects by hand and check every hop with the same policy.
+prerequisites: [BAS-01, RED-01]
+application:
+  feature: Connectors → OAuth app → Auth → Discover provider
+  route: POST /integrations/connectors/<id>/discover
+  entry: /integrations/connectors/2?tab=auth
+  operations: [connectors.oauth_discover]
+  vulnerable_parameter: issuer_url
+  accounts: [maya.chen]
+engine: {worker: connectors, client: fetch (undici), version: "Node.js 24.24.0, undici 7.30.4", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-601]}
+values:
+  - {name: secret, kind: token, length: 20, seed: ["corpsim:corpsim.config.oauth_clients"]}
+completion:
+  type: value-disclosure
+  value: secret
+  ops: [connectors.oauth_discover]
+  condition: The config service's nexalink-web client secret appears in the answer of a Discover provider request the connectors service ran, and in nothing you sent.
+  evidence: The academy shows that connectors' fetch ended at config.nexalink.internal/oauth-clients and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [connectors]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The config service gets a new nexalink-web client secret.
+    - Larkspur's connectors are restored from the seed. Files you put on the exploit server stay until you delete them.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/a-connectors.js#red-02-redirect-after-check-vulnerable
+  secure: services/connectors/src/ops/a-connectors.js#red-02-redirect-after-check-secure
+source_to_sink:
+  - "The form field issuer_url of POST /integrations/connectors/<id>/discover (web: features/connectors_a_connectors.py, discover)."
+  - "web calls the connectors operation connectors.oauth_discover with {issuer_url} over the service RPC."
+  - "connectors: discoverVulnerable appends /.well-known/openid-configuration and checks that URL with checkUrl (strict parse, resolve, classify)."
+  - "fetchFollow() then calls fetch() with redirect: 'follow', which follows a 302 to any address without checking it."
+  - "An answer that is not provider metadata is shown as Not valid provider metadata with its first 2 KB."
+root_cause: >
+  The destination policy runs once, on the URL the user typed, but the client makes the decision about every later
+  hop by itself. A 302 from an allowed public host hands the request to an internal one.
+secure_implementation:
+  summary: >
+    Discovery goes through safeFetch, which follows redirects itself (R6): every Location is parsed, resolved,
+    classified and pinned like the first URL, so the hop to config.nexalink.internal is refused and the user sees
+    "We couldn't fetch that URL."
+  rules: [R1, R2, R3, R4, R6, R8]
+remediation:
+  - Never let the HTTP client follow redirects for a user-supplied URL; follow them in your code and check every hop with the same policy.
+  - Limit the number of redirects and drop credentials when the origin changes.
+  - Keep secrets such as OAuth client registrations behind authentication, not just an internal address.
+hints:
+  - The issuer check is correct. What happens after the first answer?
+  - Put a file on the exploit server at <your path>/.well-known/openid-configuration that answers with a redirect.
+  - The config service is config.nexalink.internal; its home page links to the OAuth client registrations.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[RED-02]
+walkthrough: walkthrough.md

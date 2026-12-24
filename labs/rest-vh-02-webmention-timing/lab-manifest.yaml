@@ -1,0 +1,82 @@
+id: rest-vh-02-webmention-timing
+number: 55
+code: REST-VH-02
+title: Only processing_ms
+category: REST API
+difficulty: Very Hard
+api: rest
+technique: blind
+techniques: [blind]
+summary: An undocumented webmention endpoint always answers 202; the only thing it gives back is how long processing took.
+scenario: >-
+  Public short-link pages accept webmentions, so other sites can tell NexaLink that they link to a short link. The
+  endpoint is not in the API reference; it is announced the way the webmention standard says, in a Link header.
+  Every webmention is accepted with 202 and processed in the background, and its status URL later says verified or
+  rejected, with the processing time. Workspaces keep their links in an internal link archive, which owners connect
+  once with the archive's port, and the archive takes a moment to answer every request.
+objective: Find the link archive's port on the unlisted finance host, then connect your workspace's link archive to it.
+learning_objectives:
+  - Discover an endpoint from standard HTTP metadata (a Link header with rel="webmention").
+  - Turn a time measurement into a blind port scan when no response content ever comes back.
+  - Use a business action with few attempts only once the oracle is certain.
+prerequisites: [BAS-03, GQL-04]
+application:
+  feature: Short links → webmention endpoint (Link header)
+  route: POST /api/v2/webmentions, then PATCH /api/v2/workspace
+  entry: /settings/workspace
+  operations: [api.webmentions]
+  vulnerable_parameter: source
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /api/v2/webmentions (source, target)", docs: "the Link header of /l/<code>"}
+engine: {worker: connectors, client: fetch (undici), version: "Node.js 24.24.0, undici 7.30.4", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-208]}
+values:
+  - {name: port, kind: port, range: [10000, 10999], seed: ["ledger:ledger.port.archive"]}
+completion:
+  type: blind-use
+  value: port
+  target: ledger
+  event: archive.connected
+  object: archive
+  match: {port: ["{port}"]}
+  oracle: {target: ledger, event: ledger.hit, object: archive, ops: [api.webmentions]}
+  condition: The link archive accepts your workspace's connection on this reset's port, after a webmention job of this lab reached the archive.
+  evidence: The academy shows that the archive recorded the handshake and that a webmention fetch reached the archive first.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [mail, link_archive]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The link archive moves to a new port between 10000 and 10999.
+    - Webmentions are cleared and every workspace's link archive is disconnected with three connection attempts again.
+web_modes: [rest.webmentions]
+implementation:
+  vulnerable: services/connectors/src/ops/b-rest-vh-02.js#rest-vh-02-webmention-timing-vulnerable
+  secure: services/connectors/src/ops/b-rest-vh-02.js#rest-vh-02-webmention-timing-secure
+source_to_sink:
+  - "A public short-link page (/l/<code>) answers with Link: <…/api/v2/webmentions>; rel=\"webmention\"."
+  - "POST /api/v2/webmentions with source and target (a short link) is stored and answered 202 (web: features/connectors_b_rest.py)."
+  - "A background thread runs the connectors operation api.webmentions; webmentionVulnerable fetches source with fetch, no check."
+  - "GET /api/v2/webmentions/<id> shows rejected and processing_ms: about 1 s for the archive (it waits before every answer), a few ms for a closed port."
+  - "PATCH /api/v2/workspace {\"archive\": {\"port\": …}} makes the connectors service send the archive handshake (archive.connect)."
+root_cause: >-
+  The source fetch has no destination check, and the status reports a processing time that depends on what the
+  fetch met. No content ever comes back, but timing alone tells a slow internal service from a closed port.
+secure_implementation:
+  summary: >-
+    The source is fetched with safe-fetch.js, which refuses internal destinations (R2–R4). The status URL never
+    shows a processing time and every result is published after the same fixed delay (R8).
+  rules: [R2, R3, R4, R8]
+remediation:
+  - Check every server-side fetch against the destination policy, including background verification jobs.
+  - Do not expose timings of server-side requests; answer after a fixed delay when the result is asynchronous.
+  - Limit and monitor unauthenticated endpoints that make outbound requests.
+hints:
+  - Look at all the response headers of a public short-link page.
+  - Everything is answered 202. Compare the status of a webmention whose source is a closed port with one whose source is slow.
+  - The archive sits on the finance host you found in BAS-03, on a port between 10000 and 10999, and it is never quick.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-VH-02]
+walkthrough: walkthrough.md

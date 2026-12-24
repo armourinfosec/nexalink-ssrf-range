@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header with context %}
+{% block title %}Weekly digest preview{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='features/media/media.css') }}">{% endblock %}
+{% block content %}
+{% set acts %}<a class="btn" href="{{ url_for('admin.digest') }}">Back to the digest</a>{% endset %}
+{{ page_header('Weekly digest preview', 'Week ' ~ week ~ ' · ' ~ members ~ ' new member' ~ ('s' if members != 1 else '') ~ ', ' ~ inlined ~ ' avatar' ~ ('s' if inlined != 1 else '') ~ ' inlined', acts) }}
+<section class="card">
+  <p class="muted small">This is the e-mail admins get on Monday morning. Avatars are embedded so that mail clients that block remote images still show them.</p>
+  <iframe class="digest-preview" title="Weekly digest e-mail" sandbox srcdoc="{{ html }}"></iframe>
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+id: rest-05-cursor-next
+number: 33
+code: REST-05
+title: The cursor knows the next page
+category: REST API
+difficulty: Intermediate
+api: rest
+technique: redirects
+techniques:
+- redirects
+summary: The paging cursor is base64 JSON with the publisher's next URL, which only has to start with the publisher's origin;
+  redirects are followed.
+scenario: 'GET /api/v2/feeds/{id}/items returns a feed''s newest items and a next_cursor. Older pages come from the publisher:
+  the cursor carries the upstream address of the next page, and the feeds service fetches it when you pass the cursor back,
+  as long as it starts with the feed''s publisher origin.'
+objective: Read the feed ingest token from the Ops Console through Northwind's /out redirect.
+application:
+  feature: REST API → feed items paging
+  route: GET /api/v2/feeds/{id}/items?cursor=
+  entry: /developers
+  operations:
+  - api.feeds.items_page
+  vulnerable_parameter: cursor.next
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: GET /api/v2/feeds/{id}/items?cursor=
+  docs: /api/v2/openapi.json
+engine:
+  worker: feeds
+  client: requests
+  version: 2.34.2
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-601
+learning_objectives:
+- Decode a client-held cursor and find the URL inside it.
+- Chain a prefix check with an open redirect on the trusted origin.
+- Fix it with opaque, server-side cursors and checked redirects.
+prerequisites:
+- RED-01
+values:
+- name: ingest_token
+  kind: token
+  length: 20
+  seed:
+  - admin:admin.feeds.ingest_token
+completion:
+  type: value-disclosure
+  value: ingest_token
+  ops:
+  - api.feeds.items_page
+  condition: The ingest token comes back in a feed items page.
+  evidence: The feeds service followed the publisher's redirect to the Ops Console's feed ingest page, and the job's output
+    holds the per-reset value.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - feeds
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new feed ingest token is drawn and seeded into the Ops Console.
+  - Larkspur's feeds are restored to the seeded set.
+web_modes: []
+implementation:
+  vulnerable: services/feeds/worker/ops/apis.py#rest-05-cursor-next-vulnerable
+  secure: services/feeds/worker/ops/apis.py#rest-05-cursor-next-secure
+source_to_sink:
+- 'GET /api/v2/feeds/1/items?cursor=<base64 JSON> (web: features/feeds_api.py feed_items())'
+- rpc.op('feeds', 'api.feeds.items_page', {feed_url, page, next})
+- 'feeds: next must start with http://www.northwind-news.example/'
+- requests.get(next, allow_redirects=True) follows /out?url= to admin.nexalink.internal
+- '422 not_a_feed: the start of the page in the error message'
+root_cause: The cursor is client-held state that carries a URL, and the only check is a prefix match on the trusted origin.
+  The trusted origin has an open redirect, and requests follows it.
+secure_implementation:
+  summary: 'The cursor is only a page number: the upstream address is derived on the server from the stored feed, a cursor
+    with any other URL is refused, and safe_fetch checks every redirect.'
+  rules:
+  - R6
+  - R9
+remediation:
+- Keep upstream URLs on the server; give clients an opaque cursor id.
+- Never trust a prefix match on an origin that can redirect.
+- Follow redirects by hand and check every hop.
+hints:
+- Decode next_cursor. What is in it?
+- Only the beginning of the next URL is checked. Does Northwind have a page that sends you elsewhere?
+- Point `next` at `http://www.northwind-news.example/out?url=http://admin.nexalink.internal/feeds/ingest`.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-05]
+walkthrough: walkthrough.md

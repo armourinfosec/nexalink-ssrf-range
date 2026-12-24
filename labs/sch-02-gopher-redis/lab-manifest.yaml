@@ -1,0 +1,94 @@
+id: sch-02-gopher-redis
+number: 18
+code: SCH-02
+title: gopher to the cache
+category: URL schemes
+difficulty: Advanced
+summary: A sync source preview refuses file:// and nothing else, so gopher:// can speak Redis to the internal cache.
+scenario: Data sync pulls records from a remote source on a schedule. Before a source is saved, the imports service
+  previews it with libcurl and stores the first 512 bytes. After an incident, someone added a check that refuses
+  file:// URLs. The workspace's account flags (support level, data retention) live in an internal Redis cache.
+objective: Turn on the retention-override flag for Larkspur Logistics in the internal Redis cache.
+application:
+  feature: Data → Data sync → Add a remote source
+  route: POST /data/sync/sources
+  entry: /data/sync
+  operations:
+  - sync.source_preview
+  vulnerable_parameter: source_url
+  accounts:
+  - maya.chen
+engine:
+  worker: imports
+  client: pycurl (libcurl)
+  version: libcurl 8.14.1, pycurl 7.49.1
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-441
+learning_objectives:
+- Use gopher:// to send arbitrary bytes, including CR and LF, to a TCP service.
+- Speak Redis's inline protocol (SET key value, QUIT) through a URL.
+- See why a blocklist of one scheme is not a protocol restriction.
+prerequisites:
+- SCH-01
+values: []
+completion:
+  type: target-event
+  target: cache
+  event: redis.key_set
+  object: nexalink.flags.larkspur.retention_override
+  match:
+    value:
+    - '1'
+    - 'true'
+    - 'on'
+    - 'yes'
+  ops:
+  - sync.source_preview
+  condition: The cache records SET nexalink.flags.larkspur.retention_override to a true value, sent by the imports
+    service during a sync source preview.
+  evidence: The imports service's sync preview set nexalink.flags.larkspur.retention_override in the cache.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - sync
+  cache_keys:
+  - nexalink.flags.larkspur.retention_override
+  revoke_accounts: []
+  procedure:
+  - The retention-override flag is deleted from the cache.
+  - The workspace's sync sources are restored to their seed.
+web_modes: []
+implementation:
+  vulnerable: services/imports/worker/ops/sync.py#sch-02-gopher-redis-vulnerable
+  secure: services/imports/worker/ops/sync.py#sch-02-gopher-redis-secure
+source_to_sink:
+- 'POST /data/sync/sources, field source_url (web: features/imports_data.py)'
+- rpc.op('imports', 'sync.source_preview', {url})
+- 'imports: urlsplit(url).scheme == "file" is the only refusal'
+- 'curl_fetch(url) with libcurl''s default protocol list: gopher://cache.nexalink.internal:6379/_SET%20…'
+- Redis on cache.nexalink.internal:6379 executes SET nexalink.flags.larkspur.retention_override 1
+root_cause: The preview hands any URL to libcurl with its default protocol list, and the blocklist names one scheme.
+  gopher:// writes its path, percent-decoded, straight onto a TCP connection, so it can carry Redis commands; the
+  cache's default user has no password because "only the app can reach it".
+secure_implementation:
+  summary: 'The preview uses safe_fetch: only http and https reach the wire, on every hop (R5), and internal
+    addresses such as the cache are refused after resolution (R2, R3).'
+  rules:
+  - R5
+  - R2
+  - R3
+remediation:
+- Allow only http and https for every request and every redirect (libcurl CURLOPT_PROTOCOLS_STR and
+  CURLOPT_REDIR_PROTOCOLS_STR, or a client that speaks nothing else).
+- Refuse internal destinations after resolution, whatever the scheme.
+- Give the cache's default user a password and the least privilege it needs.
+hints:
+- The preview refuses file://. Which other schemes does libcurl speak by default?
+- 'gopher://host:port/_<bytes> sends the bytes after the underscore, percent-decoded: %0D%0A is CR LF.'
+- 'The cache is cache.nexalink.internal:6379. Flags are keys like nexalink.flags.<workspace>.<flag>.'
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SCH-02]
+walkthrough: walkthrough.md

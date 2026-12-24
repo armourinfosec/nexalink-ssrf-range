@@ -410,6 +410,15 @@ class LabService:
                                         "attempt", "the value came back, but it was in your own input")
                 self.store.set_job_outcome(job["job_id"], "echo")
                 return
+            oracle = lab.completion.get("oracle") or {}
+            if oracle.get("event") and not state["oracle_seen"]:
+                # The value must have been read by this lab's own feature first, not through another lab's.
+                ops = ", ".join(oracle.get("ops") or lab.ops)
+                self.store.add_activity(lab.lab_id, state["generation"], self.clock(), job["op"], job["mode"],
+                                        "attempt", f"the value came back, but no {ops} request of this lab reached "
+                                                   f"{oracle.get('target', 'the target')} first")
+                self.store.set_job_outcome(job["job_id"], "no-oracle")
+                return
             fetches = self.store.fetches(job["job_id"])
             self._solve(lab, job, rules.describe_fetches(lab.worker, fetches) + " and returned the lab's value")
 
@@ -419,7 +428,7 @@ class LabService:
             return
         blocked = job["mode"] == "secure" and (job["error_kind"] in REFUSED_KINDS or not job["ok"])
         self.store.increment(lab.lab_id, attempts=1, blocked=int(blocked))
-        if job["outcome"] == "echo":
+        if job["outcome"] in ("echo", "no-oracle"):
             return
         fetches = self.store.fetches(job["job_id"])
         if blocked:
@@ -468,8 +477,8 @@ class LabService:
                                           f"{lab.worker}'s {job['op']} job")
                     return "solved"
                 return "matched"
-            if lab.ctype == "blind-use":
-                oracle = comp.get("oracle") or {}
+            if lab.ctype in ("blind-use", "value-disclosure") and (comp.get("oracle") or {}).get("event"):
+                oracle = comp["oracle"]
                 oracle_ops = oracle.get("ops") or lab.ops
                 if job["mode"] == "vulnerable" and job["op"] in oracle_ops and rules.event_matches(oracle, ev, vals):
                     if not state["oracle_seen"]:

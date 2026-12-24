@@ -1,0 +1,11 @@
+{% from "macros.html" import csrf, when with context %}
+{% if imported_members %}
+<section class="card">
+  <h2>Imported from CSV</h2>
+  <p class="muted small">Invitations go out with the next weekly digest.</p>
+  <div class="scroll-x"><table class="table"><thead><tr><th>Name</th><th>E-mail</th><th>Role</th><th>Avatar</th><th>Imported</th></tr></thead><tbody>
+  {% for m in imported_members %}<tr><td>{{ m.name }}</td><td>{{ m.email }}</td><td>{{ m.role|capitalize }}</td><td>{% if m.avatar_url %}<code class="small">{{ m.avatar_url|truncate(48, True) }}</code>{% else %}<span class="muted">Initials</span>{% endif %}</td><td>{{ when(m.created_at) }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <form method="post" action="{{ url_for('media_digest.clear_imports') }}">{{ csrf() }}<button class="btn" type="submit">Remove imported members</button></form>
+</section>
+{% endif %}

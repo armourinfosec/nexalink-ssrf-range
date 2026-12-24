@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf with context %}
+{% block title %}Keyword monitor{% endblock %}
+{% block content %}
+{{ page_header('Keyword monitor', 'Alert when a page stops (or starts) containing a word') }}
+<section class="card narrow" id="keyword-result" aria-live="polite">
+  {% if error %}<div class="notice notice-error" data-outcome="error">{{ error }}</div>
+  {% elif found %}<div class="notice" data-outcome="found"><strong>Keyword found</strong> on {{ url }}.</div>
+  {% else %}<div class="notice notice-error" data-outcome="not-found"><strong>Keyword not found</strong> on {{ url }}.</div>{% endif %}
+  <form method="post" action="{{ url_for('monitors.index') }}/keyword" class="form-stack">{{ csrf() }}
+    <label>Page URL<input name="url" required value="{{ url }}"></label>
+    <label>Keyword<input name="keyword" required value="{{ keyword }}"></label>
+    <button class="btn btn-primary" type="submit">Check keyword</button></form>
+</section>
+{% endblock %}

@@ -1,0 +1,77 @@
+id: gql-vh-03-status-page-ttl
+number: 72
+code: GQL-VH-03
+title: Thirty seconds of patience
+category: GraphQL API
+difficulty: Very Hard
+api: graphql
+technique: dns-rebinding
+techniques: [dns-rebinding]
+summary: A status-page subscription refuses short TTLs and checks the address once, but the widget's poller resolves the name again every 10 seconds.
+scenario: >-
+  Workspaces follow their partners' status pages: subscribeStatusPage(input: {url}) adds a widget on the Monitors
+  page, refreshed every 10 seconds from the page's summary JSON, with the last summary shown for troubleshooting.
+  After a rebinding scare the subscription got stricter: the host name must publish a DNS TTL of at least 30
+  seconds, and every address it resolves to must be public. The Ops Console keeps an internal components summary
+  at /components/internal with a reference the platform team does not share.
+objective: Read the Ops Console's internal components reference in a status-page widget.
+learning_objectives:
+  - See that a check made once at subscription time says nothing about what a poller connects to later.
+  - Use a DNS record you control, with a TTL the check accepts, and change it after the check.
+  - Recognise R9 (check a stored URL again at every use) as the fix.
+prerequisites: [RBD-01, GQL-03]
+application:
+  feature: GraphQL API → subscribeStatusPage (Monitors → Status pages)
+  route: POST /graphql (subscribeStatusPage, statusPageWidgets)
+  entry: /monitors?tab=status
+  operations: [gql.status_page_subscribe, gql.status_page_poll]
+  vulnerable_parameter: input.url
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /graphql subscribeStatusPage(input: {url})", docs: /developers/graphql}
+engine: {worker: connectors, client: http.get, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-367]}
+values:
+  - {name: reference, kind: token, length: 20, seed: ["admin:admin.components.internal_status"]}
+completion:
+  type: value-disclosure
+  value: reference
+  ops: [gql.status_page_poll]
+  condition: The internal components reference appears in a status-page refresh the connectors service made, and in nothing you sent.
+  evidence: The academy names the address the poller connected to (the Ops Console) and that the lab's value came back.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - A new internal components reference is generated on the Ops Console.
+    - Every followed status page is removed.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/b-gql-vh-03.js#gql-vh-03-status-page-ttl-vulnerable
+  secure: services/connectors/src/ops/b-gql-vh-03.js#gql-vh-03-status-page-ttl-secure
+source_to_sink:
+  - "subscribeStatusPage(input: {url}) on POST /graphql (web: features/connectors_b_graphql.py) runs gql.status_page_subscribe."
+  - "subscribeVulnerable reads the name's A records with their TTL (dns.resolve4 with ttl): TTL under 30 s or a non-public address is refused, once."
+  - "The widget keeps the URL; every 10 seconds the poller runs gql.status_page_poll, and pollVulnerable calls http.get(url), which resolves the name again."
+  - "The answer's components and first 4 KB (lastResponse) are shown in the widget and in statusPageWidgets."
+root_cause: >-
+  The destination is checked when the URL is stored, not when it is used. A TTL is only a hint about caching; the
+  name can point anywhere at the next lookup, and the poller looks it up every time.
+secure_implementation:
+  summary: >-
+    Subscription and every refresh go through safe-fetch.js: each poll resolves the name, refuses denied addresses
+    and connects to the address it checked (R9 with R2–R4).
+  rules: [R2, R3, R4, R9]
+remediation:
+  - Check a stored URL again every time it is fetched, and pin the connection to the checked address.
+  - Do not treat a DNS TTL as a security property.
+  - Keep internal status documents behind authentication.
+hints:
+  - The dashboard's DNS page lets you create records with any TTL and change them later.
+  - The widget refreshes every 10 seconds. What does it fetch after you change your record?
+  - The Ops Console is admin.nexalink.internal on port 80 and ignores the Host header; the legacy office network directory (LegacyDirectoryService) lists its address.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-VH-03]
+walkthrough: walkthrough.md

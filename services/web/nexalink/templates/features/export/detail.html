@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, when with context %}
+{% block title %}{{ export.title }}{% endblock %}
+{% block content %}
+{% set kinds = {'pdf': 'PDF', 'screenshot': 'Screenshot', 'report': 'Report'} %}
+{% set acts %}{% if export.has_file %}<a class="btn btn-primary" href="{{ url_for('export_common.download', export_id=export.id) }}">Download {{ 'PNG' if export.kind == 'screenshot' else 'PDF' }}</a>{% endif %}<a class="btn" href="{{ url_for('exports.index') }}">All exports</a>{% endset %}
+{{ page_header(export.title, kinds.get(export.kind, export.kind) ~ ' · ' ~ (people.get(export.created_by, {}).get('name') or 'NexaLink'), acts) }}
+<div class="grid grid-main">
+  <section class="card">
+    {% if image %}<figure class="capture"><img src="{{ image }}" alt="Screenshot of {{ export.source }}" style="max-width:100%;height:auto;border:1px solid var(--border, #e5e7eb)"></figure>
+    {% elif export.status == 'ready' %}<p>Your file is ready. {{ export.details.get('pages', 1) }} page{{ '' if export.details.get('pages', 1) == 1 else 's' }}, {{ (export.size_bytes // 1024) or 1 }} KB.</p>
+    {% elif export.status == 'failed' %}<p class="error">{{ export.details.get('error') or 'The export failed.' }}</p>
+    {% else %}<p class="muted">This export is still being prepared. Reload the page in a moment.</p>{% endif %}
+  </section>
+  <aside class="card">
+    <h2>Details</h2>
+    <dl class="meta-list">
+      <dt>Status</dt><dd>{{ status(export.status) }}</dd>
+      <dt>Created</dt><dd>{{ when(export.created_at) }}</dd>
+      {% if export.source and export.kind == 'screenshot' %}<dt>Page</dt><dd class="mono small">{{ export.source }}</dd>{% endif %}
+      {% if export.details.get('width') %}<dt>Size</dt><dd>{{ export.details.width }} × {{ export.details.height }} px</dd>{% endif %}
+      {% if export.size_bytes %}<dt>File</dt><dd>{{ export.filename }} · {{ (export.size_bytes // 1024) or 1 }} KB</dd>{% endif %}
+    </dl>
+    {% if export.details.get('attachments') %}<h3>Attachments in this PDF</h3><ul class="status-list">{% for a in export.details.attachments %}<li>{{ a.name }} <span class="small muted">{{ (a.bytes // 1024) or 1 }} KB</span></li>{% endfor %}</ul>{% endif %}
+    {% if export.details.get('callback') and export.details.callback.get('requested') %}<h3>Notification</h3><p class="small">{{ 'Delivered' if export.details.callback.get('delivered') else 'Not delivered' }}{% if export.details.callback.get('status') %} (HTTP {{ export.details.callback.status }}){% endif %}</p>{% endif %}
+  </aside>
+</div>
+{% endblock %}

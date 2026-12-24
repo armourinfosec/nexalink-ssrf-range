@@ -1,0 +1,95 @@
+id: soap-06-mirror-endpoint
+number: 43
+code: SOAP-06
+title: The mirror nobody validated
+category: SOAP API
+difficulty: Intermediate
+api: soap
+technique: second-order
+techniques:
+- second-order
+summary: RegisterEndpoint validates Endpoint; the ext:Mirror extension element is stored as sent and read at every refresh.
+scenario: SubscriptionService lets integrations subscribe a workspace to a publisher's feed endpoint. RegisterEndpoint checks
+  that the endpoint is a reachable feed. The WSDL's Subscription type also accepts extension elements, such as ext:Mirror,
+  a mirror of the endpoint that refreshes read from. RefreshSubscription reports the refresh status.
+objective: Read the publisher secrets page of the Ops Console in a subscription's refresh status.
+application:
+  feature: SOAP SubscriptionService → RegisterEndpoint, then RefreshSubscription
+  route: POST /soap/SubscriptionService
+  entry: /developers
+  operations:
+  - soap.subscription.refresh
+  vulnerable_parameter: ext:Mirror
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /soap/SubscriptionService (RegisterEndpoint, RefreshSubscription)
+  docs: /soap/SubscriptionService?wsdl
+engine:
+  worker: feeds
+  client: requests
+  version: 2.34.2
+  language: Python
+cwe:
+  primary: CWE-918
+  related: []
+learning_objectives:
+- Read a WSDL for extension points the validation does not cover.
+- Store a URL with one request and have another request use it.
+- Fix it by checking every stored URL when it is used.
+prerequisites:
+- SO-01
+values:
+- name: publisher_secret
+  kind: token
+  length: 20
+  seed:
+  - admin:admin.publishers.secret
+completion:
+  type: value-disclosure
+  value: publisher_secret
+  ops:
+  - soap.subscription.refresh
+  condition: The publisher secret comes back in a RefreshSubscription answer.
+  evidence: A refresh read the stored mirror, which was the Ops Console's publisher secrets page, and the job's output holds
+    the per-reset value.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - feeds
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new publisher secret is drawn and seeded into the Ops Console.
+  - Subscriptions registered since the last reset are removed.
+web_modes: []
+implementation:
+  vulnerable: services/feeds/worker/ops/apis.py#soap-06-mirror-endpoint-vulnerable
+  secure: services/feeds/worker/ops/apis.py#soap-06-mirror-endpoint-secure
+source_to_sink:
+- 'RegisterEndpoint: Subscription/Endpoint checked by safe_fetch; Subscription/ext:Mirror stored in feeds.mirror_url (web:
+  features/feeds_api.py)'
+- RefreshSubscription(SubscriptionId) → rpc.op('feeds', 'soap.subscription.refresh', {feed_url, mirror_url})
+- 'feeds: requests.get(mirror_url)'
+- 'Status failed, Detail: Not a valid feed. The server returned: the page'
+root_cause: Validation covers the field the developers thought of (Endpoint). A second URL arrives through a schema extension,
+  is stored without a check and is fetched later by another operation.
+secure_implementation:
+  summary: Every stored URL, the mirror included, goes through safe_fetch at refresh time.
+  rules:
+  - R2
+  - R3
+  - R4
+  - R9
+remediation:
+- Check URLs where they are used, not only where they are received.
+- Validate or reject every element a schema extension point lets in.
+- Show a refresh failure without quoting what came back.
+hints:
+- Read the WSDL. What else may a Subscription carry?
+- RegisterEndpoint checks Endpoint. Which address does RefreshSubscription read?
+- Register with a real feed as Endpoint and `<ext:Mirror xmlns:ext="urn:nexalink:feeds:subscription-ext">http://admin.nexalink.internal/publishers/secrets</ext:Mirror>`,
+  then refresh.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-06]
+walkthrough: walkthrough.md

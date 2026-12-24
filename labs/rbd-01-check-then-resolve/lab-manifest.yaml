@@ -1,0 +1,90 @@
+id: rbd-01-check-then-resolve
+number: 16
+code: RBD-01
+title: Checked, then resolved again
+category: DNS rebinding
+difficulty: Advanced
+techniques:
+- dns-rebinding
+summary: Discovery resolves the website's name and checks every address, then requests resolves the name again.
+scenario: Discover from a website finds the feeds a site announces with `<link rel="alternate">`. Before it fetches the
+  page, the feeds service resolves the name and refuses private, loopback and metadata addresses. When the page announces
+  no feed, NexaLink says so and quotes the page's title and the start of its text.
+objective: Read the customer export from the Ops Console (admin.nexalink.internal) through feed discovery.
+application:
+  feature: Feeds → Discover from a website
+  route: POST /feeds/discover
+  entry: /feeds/discover
+  operations:
+  - feeds.discover
+  vulnerable_parameter: site_url
+  accounts:
+  - maya.chen
+engine:
+  worker: feeds
+  client: requests after a getaddrinfo check
+  version: 2.34.2
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-367
+learning_objectives:
+- Recognise a time-of-check to time-of-use gap between a DNS check and the connection.
+- Use a name whose answer changes between two lookups.
+- Fix it by connecting to the address that was checked.
+prerequisites:
+- FLT-05
+values:
+- name: export
+  kind: token
+  length: 20
+  seed:
+  - admin:admin.customers.export
+completion:
+  type: value-disclosure
+  value: export
+  ops:
+  - feeds.discover
+  condition: The customer export reference comes back in a discovery answer.
+  evidence: The feeds service connected to the Ops Console after its check had seen a public address, and the job's output
+    holds the per-reset value.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - feeds
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new customer export reference is drawn and seeded into the Ops Console.
+  - Larkspur's feeds are restored to the seeded set.
+web_modes: []
+implementation:
+  vulnerable: services/feeds/worker/ops/feeds.py#rbd-01-check-then-resolve-vulnerable
+  secure: services/feeds/worker/ops/feeds.py#rbd-01-check-then-resolve-secure
+source_to_sink:
+- 'POST /feeds/discover, field site_url (web: features/feeds_feeds.py discover())'
+- rpc.op('feeds', 'feeds.discover', {site_url})
+- 'feeds: socket.getaddrinfo(host) and every address classified (first lookup)'
+- 'requests.get(site_url): urllib3 calls getaddrinfo again (second lookup) and connects'
+- 'No feed found on <title>: <excerpt>'
+root_cause: The check and the connection each look the name up. A name with a short TTL can answer a public address to the
+  check and an internal one to the client.
+secure_implementation:
+  summary: safe_fetch resolves once, checks that address and connects to it; there is no second lookup.
+  rules:
+  - R2
+  - R3
+  - R4
+remediation:
+- Resolve once, check the addresses, and connect to the checked address (pin it).
+- Never let the HTTP client resolve a name the check already resolved.
+- Check again after every redirect, with the same pinning.
+hints:
+- The check is correct for the address it sees. How many times is the name looked up?
+- The dashboard's DNS page has names that answer differently on the first and the second lookup.
+- Try `http://<label>.<outside address, dashed>.<Ops Console address, dashed>.rebind.oast.test/customers/export`, with a
+  fresh label each time.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[RBD-01]
+walkthrough: walkthrough.md

@@ -1,0 +1,80 @@
+id: bld-01-keyword-oracle
+number: 20
+code: BLD-01
+title: A keyword monitor that answers yes or no
+category: Blind SSRF
+difficulty: Intermediate
+techniques: [blind]
+summary: The keyword check only says "found" or "not found", which is enough to read an internal secret one character at a time.
+scenario: >
+  Keyword monitors alert Larkspur when a partner page stops (or starts) containing a word. Before saving one, you can
+  run Check keyword: NexaLink fetches the page and answers only "Keyword found" or "Keyword not found". It never shows
+  the page. The company's CI server, ci.nexalink.internal on port 8080, serves its settings as compact JSON at
+  /api/settings, deploy token included. In Admin → Integrations, NexaLink can be connected to the CI server with that
+  deploy token.
+objective: Recover the CI server's deploy token through the keyword check and connect the CI integration with it.
+learning_objectives:
+  - Recognise a boolean oracle in a feature that never shows the response.
+  - Extract a secret with a growing prefix ("deploy_token":"a, "deploy_token":"ab, …).
+  - Understand why a refused destination must look exactly like a missing keyword.
+prerequisites: [BAS-01]
+application:
+  feature: Monitors → Keyword monitor → Check keyword
+  route: POST /monitors/keyword
+  entry: /monitors/new?kind=keyword
+  operations: [monitors.keyword]
+  vulnerable_parameter: url, keyword
+  accounts: [maya.chen]
+engine: {worker: connectors, client: http.get, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-204]}
+values:
+  - {name: key, kind: blind, length: 8, seed: ["corpsim:corpsim.ci.deploy_token"]}
+completion:
+  type: blind-use
+  value: key
+  ops: [monitors.keyword]
+  target: corpsim
+  event: ci.connected
+  object: deploy_token
+  oracle: {target: corpsim, event: ci.settings_read}
+  condition: The CI integration is connected with this reset's deploy token, after keyword checks the connectors service ran had read the CI settings.
+  evidence: The CI server recorded a connection with the deploy token after connectors' keyword checks had read /api/settings.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [monitors, admin]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The CI server gets a new deploy token (8 characters, a to z and 2 to 7).
+    - Larkspur's monitors and the Admin → Integrations settings are restored from the seed, and the check limits start again.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/a-monitors.js#bld-01-keyword-oracle-vulnerable
+  secure: services/connectors/src/ops/a-monitors.js#bld-01-keyword-oracle-secure
+source_to_sink:
+  - "The form fields url and keyword of POST /monitors/keyword (web: features/connectors_a_monitors.py, keyword_check)."
+  - "web calls the connectors operation monitors.keyword with {url, keyword} over the service RPC."
+  - "connectors: keywordCheckVulnerable runs http.get on the URL with no destination check and returns only {found}."
+  - "The page shows Keyword found or Keyword not found; one bit per request is enough to read the CI settings."
+  - "POST /admin/integrations/ci/connect sends the token to the CI server (baseline operation ci.connect)."
+root_cause: >
+  Any server-side request whose outcome you can observe is a read primitive, even when the body is hidden. The keyword
+  check reaches internal hosts and turns "does the answer contain X" into a yes/no question you can ask as often as
+  you like.
+secure_implementation:
+  summary: >
+    The page is fetched with safeFetch, which refuses the CI server's corporate address before connecting (R2 to R4).
+    A refused destination answers exactly like a missing keyword (R8), so the oracle says nothing about internal hosts.
+  rules: [R1, R2, R3, R4, R8]
+remediation:
+  - Apply the destination policy to every server-side request, including ones whose response the user never sees.
+  - Make refused destinations indistinguishable from ordinary failures.
+  - Rate-limit and log repeated checks of the same page with changing keywords.
+  - Keep secrets out of unauthenticated internal APIs.
+hints:
+  - The answer is only yes or no. What question could you ask about a page you cannot see?
+  - The CI server listens on port 8080 and writes compact JSON, so a key and its value look like "deploy_token":"…
+  - Deploy tokens use the letters a to z and the digits 2 to 7. Add one character at a time.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[BLD-01]
+walkthrough: walkthrough.md

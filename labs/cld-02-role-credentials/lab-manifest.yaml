@@ -1,0 +1,91 @@
+id: cld-02-role-credentials
+number: 5
+code: CLD-02
+title: Role credentials to the backup bucket
+category: Cloud metadata
+difficulty: Intermediate
+summary: The JSON importer fetches any URL with libcurl and shows the parsed answer, including the instance's
+  temporary role credentials.
+scenario: Data → Imports can pull an array of records from a JSON file on the web. The imports service fetches the
+  URL with libcurl and shows the parsed document as a tree before it saves the records. The service runs on a cloud
+  instance whose role can read the database backups NexaLink keeps in object storage.
+objective: Get the imports instance's role credentials and download the newest database backup object.
+application:
+  feature: Data → Imports → JSON from URL
+  route: POST /data/imports/json
+  entry: /data/imports
+  operations:
+  - imports.json
+  vulnerable_parameter: source_url
+  accounts:
+  - maya.chen
+engine:
+  worker: imports
+  client: pycurl (libcurl)
+  version: libcurl 8.14.1, pycurl 7.49.1
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-522
+learning_objectives:
+- Walk the instance metadata tree to the role credentials (AccessKeyId, SecretAccessKey, Token).
+- Sign object storage requests with temporary credentials (AWS Signature Version 4, session token header).
+- Understand why a role's credentials are only as safe as every server-side request on the instance.
+prerequisites:
+- CLD-01
+values: []
+completion:
+  type: credential-use
+  ops:
+  - imports.json
+  condition: Object storage serves the newest object of nexalink-imports-backups to credentials the metadata
+    service handed to the imports instance during a JSON import.
+  evidence: Storage served nexalink-imports-backups/db/2026-12-23/nexalink-prod.sql to the imports role's
+    credentials.
+cloud:
+  bucket: nexalink-imports-backups
+  key: db/2026-12-23/nexalink-prod.sql
+reset:
+  objects: []
+  web_datasets:
+  - imports
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - Credentials minted for this lab are revoked; new ones are minted on the next metadata request.
+  - The workspace's import history is restored to its seed.
+web_modes: []
+implementation:
+  vulnerable: services/imports/worker/ops/data_imports.py#cld-02-role-credentials-vulnerable
+  secure: services/imports/worker/ops/data_imports.py#cld-02-role-credentials-secure
+source_to_sink:
+- 'POST /data/imports/json, field source_url (web: features/imports_data.py)'
+- rpc.op('imports', 'imports.json', {url})
+- 'imports: curl_fetch(url) with libcurl''s defaults: no destination check, every protocol'
+- http://169.254.169.254/latest/meta-data/iam/security-credentials/nexalink-imports-svc answers with JSON
+- the import preview shows the parsed JSON tree, credentials included
+root_cause: The importer trusts the URL completely. The link-local metadata address answers any process on the
+  instance without a token (IMDSv1), so a server-side request that reaches it returns the role's credentials, and
+  the preview shows them.
+secure_implementation:
+  summary: The import uses safe_fetch, which resolves the name once, refuses link-local and every other internal
+    address (169.254.169.254 included) and pins the connection to the checked address; libcurl is not used.
+  rules:
+  - R2
+  - R3
+  - R4
+  - R7
+remediation:
+- Send every server-side fetch through one destination policy that refuses link-local, loopback and private
+  addresses after resolution.
+- Require IMDSv2 tokens on every instance (a PUT with a hop limit of 1), so a plain GET cannot reach credentials.
+- Scope instance roles to what the service needs; the importer has no reason to read database backups.
+hints:
+- The JSON importer shows whatever document it fetched, even when there are no records to import.
+- Cloud instances answer metadata requests on a link-local address. Start with /latest/meta-data/.
+- The role's name is listed under /latest/meta-data/iam/security-credentials/; the role's document is JSON.
+- Storage is reachable through the gateway at /storage/. Sign with the access key, the secret key and the session
+  token (x-amz-security-token), region eu-west-2.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[CLD-02]
+walkthrough: walkthrough.md

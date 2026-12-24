@@ -1,0 +1,95 @@
+id: so-02-digest-avatars
+number: 27
+code: SO-02
+title: Avatars inlined into the digest
+category: Second-order
+difficulty: Advanced
+summary: A members CSV stores avatar URLs without fetching them; the weekly digest later inlines them with file_get_contents
+  and no destination policy.
+scenario: 'Admins can import members from a CSV file on Admin → Members, with an optional avatar_url column. The
+  import only stores the address. On Monday the weekly digest e-mail lists the new members with their avatars, and
+  to keep faces visible in mail clients that block remote images, the media service inlines each avatar as a data:
+  URI. Admins can preview the e-mail at any time.'
+objective: Read the digest signing key from the Ops Console.
+application:
+  feature: Admin → Members → Import CSV, then Admin → Weekly digest → Weekly digest preview
+  route: POST /admin/members/import, then POST /admin/digest/preview
+  entry: /admin/members
+  operations:
+  - digest.preview
+  vulnerable_parameter: avatar_url (CSV column, stored)
+  accounts:
+  - maya.chen
+  - leo.martins
+engine:
+  worker: media
+  client: PHP file_get_contents (http stream wrapper)
+  version: PHP 8.4.29
+  language: PHP
+cwe:
+  primary: CWE-918
+  related: []
+learning_objectives:
+- Follow a stored value from the feature that saves it to the feature that uses it.
+- Recognise file_get_contents with a URL as a request client that follows redirects and speaks several wrappers.
+- 'Read data that comes back encoded (a base64 data: URI) and decode it.'
+prerequisites:
+- SO-01
+values:
+- name: digest_signing_key
+  kind: token
+  length: 20
+  seed:
+  - admin:admin.digest.signing_key
+completion:
+  type: value-disclosure
+  value: digest_signing_key
+  ops:
+  - digest.preview
+  condition: The digest signing key is inlined into a weekly digest preview.
+  evidence: The media service's digest builder fetched the Ops Console's digest settings with file_get_contents
+    and inlined them.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - media_members
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new digest signing key is drawn and seeded into the Ops Console.
+  - Members imported from CSV files are removed.
+web_modes: []
+implementation:
+  vulnerable: services/media/src/Ops/Digest.php#so-02-digest-avatars-vulnerable
+  secure: services/media/src/Ops/Digest.php#so-02-digest-avatars-secure
+source_to_sink:
+- 'POST /admin/members/import: the avatar_url column is stored in media_member_imports, never fetched (web: features/media_digest.py)'
+- 'POST /admin/digest/preview: rpc.op(''media'', ''digest.preview'', {members: [{…, avatar_url}]})'
+- 'media: str_starts_with($url, ''http'') is the only check'
+- Clients::fileGetContents($url) (fopen with the http wrapper)
+- The body is inlined as data:<type>;base64,… in the e-mail shown in the preview
+root_cause: 'The value is trusted because another feature stored it, and the feature that uses it fetches with a
+  different client and no policy. Validation at save time would not have helped either: only a check at the moment
+  of the request protects the request.'
+secure_implementation:
+  summary: Every avatar is fetched through SafeFetch at the moment the digest is built (image types only); file_get_contents
+    is never given a URL. A refused avatar stops the preview with one uniform error.
+  rules:
+  - R9
+  - R2
+  - R3
+  - R4
+  - R5
+  - R7
+remediation:
+- Check stored URLs again at every use, with the same policy as any other request.
+- Never pass a URL to file_get_contents or fopen; use one hardened client.
+- Accept only image types for an avatar.
+hints:
+- The import accepts any avatar_url and fetches nothing. Something else fetches it later.
+- The weekly digest preview inlines each new member's avatar. Look at the e-mail's source.
+- The Ops Console (admin.nexalink.internal) keeps the digest settings at /digest/settings.
+- 'A data: URI''s payload is base64.'
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SO-02]
+walkthrough: walkthrough.md

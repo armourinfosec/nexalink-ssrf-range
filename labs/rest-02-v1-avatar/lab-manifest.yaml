@@ -1,0 +1,96 @@
+id: rest-02-v1-avatar
+number: 30
+code: REST-02
+title: Version 1 never left
+category: REST API
+difficulty: Beginner
+api: rest
+technique: cloud-metadata
+techniques:
+- cloud-metadata
+summary: The documented /api/v2 avatar endpoint checks destinations; the old /api/v1 one, still live, fetches anything,
+  including the instance metadata service.
+scenario: NexaLink's API lets you set your avatar from a URL. The OpenAPI document lists GET /api/v2/avatar/fetch,
+  which goes through the destination policy. The first version of the endpoint was kept for old mobile clients and
+  still answers at /api/v1.
+objective: Read the media instance's user-data registration token.
+application:
+  feature: 'API: avatar from URL'
+  route: GET /api/v1/avatar/fetch?url=
+  entry: /developers
+  operations:
+  - api.v1.avatar_fetch
+  vulnerable_parameter: url (query)
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: GET /api/v1/avatar/fetch?url=
+  docs: /api/v2/openapi.json
+engine:
+  worker: media
+  client: PHP curl (ext-curl on libcurl 8.14.1)
+  version: PHP 8.4.29, libcurl 8.14.1
+  language: PHP
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-1059
+learning_objectives:
+- Look for older versions of a documented API endpoint.
+- Read instance user data from the metadata service at 169.254.169.254.
+- Make every version of an endpoint share one implementation.
+prerequisites:
+- CLD-01
+values:
+- name: bootstrap_token
+  kind: token
+  length: 20
+  seed:
+  - imds:imds.media.bootstrap_token
+completion:
+  type: value-disclosure
+  value: bootstrap_token
+  ops:
+  - api.v1.avatar_fetch
+  condition: The media instance's registration token comes back from the v1 avatar endpoint.
+  evidence: The media service fetched the instance user data and quoted it in its error.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - branding
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new registration token is drawn and seeded into the media instance's user data.
+  - Avatars are restored from the seed data.
+web_modes: []
+implementation:
+  vulnerable: services/media/src/Ops/Avatars.php#rest-02-v1-avatar-vulnerable
+  secure: services/media/src/Ops/Avatars.php#rest-02-v1-avatar-secure
+source_to_sink:
+- 'GET /api/v1/avatar/fetch?url= with an API key (web: features/media_profile.py, not in the OpenAPI document)'
+- rpc.op('media', 'api.v1.avatar_fetch', {url})
+- 'media: the original v1 handler, no destination check'
+- Clients::curl($url) → http://169.254.169.254/latest/user-data
+- 422 unsupported_image with the start of the file in the message
+root_cause: The fix was applied to the new version only. The old version kept its own handler, so the check exists
+  in one code path and the API has two.
+secure_implementation:
+  summary: Both versions run the same SafeFetch operation; the metadata address and every other internal address
+    are refused, and errors no longer quote the response.
+  rules:
+  - R2
+  - R3
+  - R4
+  - R8
+remediation:
+- Route every version of an endpoint to one implementation, or retire old versions.
+- Inventory the API (including versions the documentation no longer lists).
+- Require session tokens on the metadata service (IMDSv2) and block it from workers that do not need it.
+hints:
+- The OpenAPI document shows /api/v2/avatar/fetch. Try the same path with v1.
+- Cloud instances keep their boot configuration at http://169.254.169.254/latest/user-data.
+- The v1 endpoint quotes files that are not images.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-02]
+walkthrough: walkthrough.md

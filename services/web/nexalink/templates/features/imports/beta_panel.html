@@ -1,0 +1,9 @@
+<div class="stack" data-panel="beta-imports">
+  <p class="muted small">Beta API for {{ current_workspace.name }}: <code>/graphql/beta</code> (POST, API key). Schema introspection is off while the beta runs.</p>
+  <pre class="code">mutation {
+  importSource(input: {location: "http://files.partnerdrive.example/files/contacts.csv", transport: HTTP}) {
+    ok importId format rowCount columns
+  }
+}</pre>
+  <p class="small muted">Previews of sync sources and the build server connection are moving to the beta API next.</p>
+</div>

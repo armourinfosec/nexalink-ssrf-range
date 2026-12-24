@@ -1,0 +1,78 @@
+id: soap-07-soap12-rebinding
+number: 44
+code: SOAP-07
+title: The 1.2 binding
+category: SOAP API
+difficulty: Advanced
+api: soap
+technique: dns-rebinding
+techniques: [dns-rebinding, cloud-metadata]
+summary: MonitorService on SOAP 1.2 checks one DNS answer and connects with another, so a rebinding name reaches metadata.
+scenario: >
+  Partner systems run uptime checks through NexaLink's SOAP MonitorService: CheckTarget fetches a target and returns
+  its status, response time and the first 2 KB of the answer. The service has a SOAP 1.1 and a SOAP 1.2 binding. The
+  1.1 binding was rewritten to use NexaLink's destination policy; the 1.2 binding still runs the monitor's older
+  code, which resolves the target's name, checks that address and then hands the URL to the HTTP client. The
+  connectors service runs on a cloud instance with the role nexalink-connectors-svc, and the bucket
+  nexalink-soap-archive keeps archived SOAP messages.
+objective: Get the connectors role's credentials through MonitorService and download the newest object of the nexalink-soap-archive bucket with them.
+learning_objectives:
+  - See that two bindings of one SOAP operation can run different code.
+  - Use DNS rebinding (a name with TTL 0 that answers a public address first and an internal one next) against check-then-resolve code.
+  - Use metadata credentials against object storage (AWS Signature Version 4).
+prerequisites: [RBD-01, CLD-01]
+application:
+  feature: SOAP API → MonitorService → CheckTarget on the SOAP 1.2 binding
+  route: POST /soap/MonitorService (Content-Type application/soap+xml)
+  entry: /developers
+  operations: [soap.monitor.check12]
+  vulnerable_parameter: Target
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /soap/MonitorService (SOAP 1.2)", docs: "/soap/MonitorService?wsdl"}
+engine: {worker: connectors, client: http.get + dns.lookup, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-367]}
+values: []
+completion:
+  type: credential-use
+  ops: [soap.monitor.check12]
+  condition: Storage serves the newest object of nexalink-soap-archive to credentials the connectors role got from instance metadata during a SOAP 1.2 CheckTarget.
+  evidence: Storage served archive/2026-12/soap-messages.xml to nexalink-connectors-svc credentials minted for a soap.monitor.check12 job.
+cloud: {bucket: nexalink-soap-archive, key: archive/2026-12/soap-messages.xml}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Role credentials minted for this lab before the reset stop working.
+    - The rebinding counters of the exploit server's DNS start again.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/a-soap.js#soap-07-soap12-rebinding-vulnerable
+  secure: services/connectors/src/ops/a-soap.js#soap-07-soap12-rebinding-secure
+source_to_sink:
+  - "The Target element of a CheckTarget request sent with Content-Type application/soap+xml (web: features/connectors_a_soap.py, check_target)."
+  - "The 1.2 binding calls the connectors operation soap.monitor.check12; the 1.1 binding calls the checked soap.monitor.check."
+  - "connectors: check12Vulnerable resolves the name with dns.lookup() and refuses a private answer."
+  - "probe() then gives the URL to http.get(), which resolves the name again; a TTL 0 rebinding name now answers 169.254.169.254."
+  - "The CheckTargetResponse returns the first 2 KB of the answer in Snippet, the role credentials included."
+root_cause: >
+  Time of check is not time of use: the older binding checks the address of one DNS answer and lets the client
+  connect to the address of another. A name you control can answer differently each time it is asked.
+secure_implementation:
+  summary: >
+    Both bindings use safeFetch: the name is resolved once, every address is classified and the connection is pinned
+    to the checked address (R2 to R4), so a second DNS answer is never used. A later request that resolves to
+    169.254.169.254 is refused with "We couldn't fetch that URL."
+  rules: [R1, R2, R3, R4, R8]
+remediation:
+  - Resolve once, check every address, and connect to the checked address (a lookup function that returns only it).
+  - Keep one implementation behind every binding and version of an API.
+  - Require IMDSv2 session tokens and a hop limit of 1 so containers cannot read instance credentials.
+  - Give instance roles only the buckets they need.
+hints:
+  - Compare the two bindings in the WSDL, then send the same CheckTarget with Content-Type application/soap+xml.
+  - The exploit server's DNS answers <label>.<a-b-c-d>.<w-x-y-z>.rebind.oast.test with a.b.c.d first and w.x.y.z after (TTL 0). Use a fresh label each time.
+  - The role's credentials are at /latest/meta-data/iam/security-credentials/<role> on 169.254.169.254.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-07]
+walkthrough: walkthrough.md

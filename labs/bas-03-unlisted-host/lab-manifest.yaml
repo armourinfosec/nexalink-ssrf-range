@@ -1,0 +1,81 @@
+id: bas-03-unlisted-host
+number: 3
+code: BAS-03
+title: The host nobody listed
+category: Basic SSRF
+difficulty: Intermediate
+techniques: [basic]
+summary: Bulk check reports Up or Down, the answering address and why a check failed, which is all a network scan needs.
+scenario: >
+  Larkspur Logistics watches its partner sites with NexaLink uptime monitors. The Monitors page has a Bulk check tab
+  that checks up to 50 addresses at once (10 at a time) and shows, for every address, Up or Down, the response time,
+  the address that answered and why a check failed: refused, timed out, unreachable or an invalid response. NexaLink's
+  corporate network has a directory of named services (admin, config, wiki, ci, metrics, storage and cache under
+  nexalink.internal) and NexaLink's own worker nodes at .101 to .107. Finance runs one more host on that network that
+  is in no directory. Its reconciliation API listens on a port between 8000 and 8999 that changes at every reset.
+objective: Find the corporate host that is not in the directory and the port of its reconciliation API, and create a monitor on it that reports Up.
+learning_objectives:
+  - Use an SSRF that reports error classes (refused, timed out, unreachable) to tell live hosts from empty addresses.
+  - Map open ports on an internal host from the difference between a refused and an accepted connection.
+  - Understand why uniform error messages matter for any feature that connects to user-supplied addresses.
+prerequisites: [BAS-01]
+application:
+  feature: Monitors → Bulk check and New monitor
+  route: POST /monitors/check, POST /monitors
+  entry: /monitors?tab=bulk
+  operations: [monitors.check, monitors.create]
+  vulnerable_parameter: urls (one per line), url
+  accounts: [maya.chen]
+engine: {worker: connectors, client: http.get, version: "Node.js 24.24.0", language: JavaScript}
+cwe: {primary: CWE-918, related: [CWE-209]}
+values:
+  - {name: port, kind: port, range: [8000, 8999], seed: ["ledger:ledger.port.reconcile"]}
+completion:
+  type: target-event
+  ops: [monitors.create]
+  target: ledger
+  event: ledger.hit
+  object: reconcile
+  match: {port: ["{port}"]}
+  condition: The finance host's reconciliation API, on this reset's port, receives the first check of a new monitor that the connectors service ran.
+  evidence: The academy shows the request the reconciliation API received and that it came from a monitors.create job.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [monitors]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The reconciliation API moves to a new port between 8000 and 8999.
+    - Larkspur's monitors, their check history and status pages are restored from the seed, and the check limits start again.
+web_modes: []
+implementation:
+  vulnerable: services/connectors/src/ops/a-monitors.js#bas-03-unlisted-host-vulnerable
+  secure: services/connectors/src/ops/a-monitors.js#bas-03-unlisted-host-secure
+source_to_sink:
+  - "The form field urls of POST /monitors/check, and url of POST /monitors (web: features/connectors_a_monitors.py, bulk_check and create)."
+  - "web calls the connectors operations monitors.check {urls} and monitors.create {name, url, interval_s} over the service RPC."
+  - "connectors: bulkCheckVulnerable runs http.get on every address (1.5 s to connect, 10 at a time) with no destination check."
+  - "Each row returns status, response time, error class (refused, timed_out, unreachable, invalid_response) and the peer address."
+  - "createMonitorVulnerable runs the same check once and stores the monitor as Up or Down."
+root_cause: >
+  The monitor connects to any address and reports the difference between "nothing there" (timed out), "a host that
+  refused" and "a service that answered", with the address that answered. That turns an uptime check into a host
+  and port scanner for every network the connectors service can reach.
+secure_implementation:
+  summary: >
+    Every address goes through safeFetch, which refuses corporate, loopback and metadata addresses after resolving the
+    name and before any packet is sent. Every failure is the same plain "Down" with no reason and no address (R8),
+    and a new monitor on a refused address is not created.
+  rules: [R1, R2, R3, R4, R7, R8]
+remediation:
+  - Check every monitored address against one destination policy after resolving it, and pin the connection.
+  - Report failures uniformly ("Down") instead of passing connection errors and peer addresses through to the user.
+  - Rate-limit bulk checks and avoid showing internal addresses in results.
+  - Keep internal services off networks the fetch workers can reach, or firewall them.
+hints:
+  - Run Bulk check on a few names from the directory. What does each row tell you besides Up or Down?
+  - The answering address gives you the corporate network's range. Which addresses refuse quickly, and which time out?
+  - A host that refuses connections on port 80 is alive. Try its ports from 8000 to 8999, 50 at a time.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[BAS-03]
+walkthrough: walkthrough.md

@@ -1,0 +1,77 @@
+id: gql-ins-04-referrer-titles
+number: 77
+code: GQL-INS-04
+title: A referrer that changes its mind
+category: GraphQL API
+difficulty: Insane
+api: graphql
+technique: headers
+techniques: [headers, second-order, dns-rebinding]
+summary: A referrer is verified as public when it arrives and fetched for its title much later, under a name that may have moved.
+scenario: >-
+  Link analytics are an Owner-only field of the GraphQL API: Link.analytics lists the sites that sent visitors
+  through the link's short links. When a visit arrives from a new site, NexaLink checks that the referring host is
+  a public address and marks it verified. The page title of a verified referrer is fetched later, the first time
+  an owner reads the analytics.
+objective: Read the board audit page title from the Ops Console (admin.nexalink.internal/audit/board) through link analytics.
+learning_objectives:
+  - Follow a value from a request header into stored data and a later background fetch (second-order).
+  - See why a check made when data arrives says nothing about a later use of the same name.
+  - Control a name's answers over time with a zero-TTL record you can change.
+prerequisites: [HDR-01, GQL-07]
+application:
+  feature: Short-link visit (Referer), then GraphQL Link.analytics { referrers { url title } } (owners)
+  route: GET /l/<code>, then POST /graphql
+  entry: /links
+  operations: [analytics.verify_referrer, analytics.referrer_titles]
+  vulnerable_parameter: Referer header (stored), then the analytics field
+  accounts: [maya.chen]
+api_entry: {endpoint: POST /graphql (Link.analytics), docs: /developers/graphql}
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-367, CWE-350]}
+values:
+  - {name: title, kind: token, length: 20, seed: ["admin:admin.audit.board_title"]}
+completion:
+  type: value-disclosure
+  value: title
+  ops: [analytics.referrer_titles]
+  condition: Link analytics show the board audit page title from the Ops Console as a referrer's title.
+  evidence: The previews analytics.referrer_titles job fetched the stored referrer, now pointing at the Ops Console, and returned the board audit title.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [links]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new board audit title and seed it into the Ops Console.
+    - Restore Larkspur's links, visits, referrer insights and analytics.
+    - DNS records you created on the dashboard stay until you delete them.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/referrers.py#gql-ins-04-vulnerable
+  secure: services/previews/worker/ops/referrers.py#gql-ins-04-secure
+source_to_sink:
+  - GET /l/<code> stores the Referer header as a referrer insight and emits referrer.visit (web, views/links.py).
+  - The analytics feature (features/previews_links.py) asks the previews operation analytics.verify_referrer whether the host resolves to public addresses, and stores verified.
+  - Reading Link.analytics (features/previews_graphql.py) sends every verified referrer without a title to analytics.referrer_titles.
+  - analytics.referrer_titles calls requests.get on the stored URL, resolving the name again, and returns the page title.
+root_cause: >-
+  The verdict "public" was true for the address the name had when the visit arrived. The title fetch trusts the
+  stored verdict and resolves the name again much later, when it can point anywhere, including the Ops Console.
+secure_implementation:
+  summary: >-
+    Referrer URLs are never resolved or fetched (R9): analytics show the host, and a title only when a member saved
+    a link to the same page (from the preview cache). Any fetch would also be resolved, checked and pinned (R4).
+  rules: [R9, R4]
+remediation:
+  - Do not fetch URLs taken from request headers; enrich from data members created themselves.
+  - Check a destination at the moment of use, and connect to the address you checked.
+  - Never store a "safe" verdict for a name and reuse it later.
+solution: solution.py
+hints:
+  - Insights shows referrers; the GraphQL API has more about them for owners.
+  - A referrer is checked when the visit arrives, and its title is fetched later. What can change in between?
+  - The dashboard's DNS page lets you change an A record whenever you like, with a TTL of 0.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-INS-04]
+walkthrough: walkthrough.md

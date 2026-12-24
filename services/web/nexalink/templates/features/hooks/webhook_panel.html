@@ -1,0 +1,12 @@
+{% from "features/hooks/_answer.html" import answer with context %}
+{% from "macros.html" import csrf with context %}
+{% if test %}{{ answer(test, 'Test delivery') }}{% endif %}
+{% if show_ping and has_role('owner', 'admin', 'member') %}
+<section class="card narrow">
+  <h2>Ping</h2>
+  <p class="muted small">Sends a <code>ping</code> event to the saved endpoint now. The delivery appears in this log.</p>
+  <form method="post" action="{{ url_for('hooks_pages.webhook_ping', webhook_id=hook.id) }}" class="form-stack">{{ csrf() }}
+    <button class="btn" type="submit">Send ping</button>
+  </form>
+</section>
+{% endif %}

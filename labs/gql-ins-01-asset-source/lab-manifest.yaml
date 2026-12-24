@@ -1,0 +1,75 @@
+id: gql-ins-01-asset-source
+number: 74
+code: GQL-INS-01
+title: A beta source and a mapped address
+category: GraphQL API
+difficulty: Insane
+api: graphql
+technique: filter-bypass
+techniques: [filter-bypass, cloud-metadata]
+summary: A beta mutation checks IPv4 literals and host names, and lets a bracketed IPv4-mapped IPv6 host through.
+scenario: >-
+  Bluefin Analytics tries NexaLink's beta GraphQL API at /graphql/beta. Introspection is off there, but the server
+  still explains its validation errors. The beta has asset sources: brand files and media that the workspace pulls
+  from a URL, checked once when the source is registered and fetched on demand afterwards. The previews instance's
+  metadata service hands out role credentials.
+objective: Get the previews role's credentials through an asset source and download the newest finance object from storage.
+learning_objectives:
+  - Discover a schema with introspection off from field suggestions in validation errors.
+  - See how an address check that only knows IPv4 literals and names lets IPv6 literals through.
+  - Reach an IPv4 service through an IPv4-mapped IPv6 address and use the metadata credentials.
+prerequisites: [GQL-01, CLD-01, REST-VH-01]
+application:
+  feature: Beta GraphQL API → registerAssetSource(input:) and assetSource(id:) { fetch }
+  route: POST /graphql/beta
+  entry: /developers/graphql
+  operations: [gql.asset_source_register, gql.asset_source_fetch]
+  vulnerable_parameter: input.url
+  accounts: [priya.nair]
+api_entry: {endpoint: POST /graphql/beta (registerAssetSource, assetSource.fetch), docs: /developers/graphql}
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-1286, CWE-200]}
+values: []
+completion:
+  type: credential-use
+  condition: Storage serves the newest object of nexalink-finance to credentials an asset source fetch got from instance metadata.
+  evidence: Storage served the finance object to nexalink-previews-svc credentials minted for a gql.asset_source_fetch job.
+cloud: {bucket: nexalink-finance, key: finance/2026-q4/forecast.csv}
+reset:
+  objects: []
+  web_datasets: [previews_assets]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Restore Bluefin's asset sources, removing the ones registered during the attempt.
+    - Revoke the role credentials handed out during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/graphql.py#gql-ins-01-vulnerable
+  secure: services/previews/worker/ops/graphql.py#gql-ins-01-secure
+source_to_sink:
+  - Misspelt fields on /graphql/beta get "Did you mean …" answers that reveal registerAssetSource, AssetSourceInput.url, assetSource and fetch.
+  - registerAssetSource sends the url to the previews operation gql.asset_source_register (features/previews_graphql.py).
+  - The check refuses internal IPv4 literals and names that resolve to internal IPv4 addresses; a bracketed IPv6 host matches neither branch.
+  - assetSource(id) { fetch } sends the stored url to gql.asset_source_fetch, which calls requests.get(url) without checking again.
+  - requests connects to [::ffff:169.254.169.254], which is 169.254.169.254, and the metadata response is the fetched body.
+root_cause: >-
+  The registration check handles two shapes of host (an IPv4 literal and a name) and accepts anything else, so an
+  IPv6 literal that maps an IPv4 address reaches the metadata service; the stored URL is never checked again at
+  fetch time.
+secure_implementation:
+  summary: >-
+    Registration runs the shared check (R1 to R3), which parses IPv6 literals and unwraps IPv4-mapped addresses, and
+    every fetch goes through safe_fetch again (R9), so the source is refused at both steps.
+  rules: [R1, R2, R3, R4, R9]
+remediation:
+  - Parse the host with one strict parser and classify the resulting address, whatever its family or notation.
+  - Check stored URLs again at every use, not only when they are saved.
+  - Turn off field suggestions together with introspection, and require IMDSv2 tokens on instances.
+solution: solution.py
+hints:
+  - With introspection off, a misspelt field name still gets a helpful answer.
+  - The check knows what an IPv4 address and a host name look like. What else can go between http:// and the path?
+  - "::ffff:a.b.c.d is an IPv6 address that means the IPv4 address a.b.c.d."
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-INS-01]
+walkthrough: walkthrough.md

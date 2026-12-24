@@ -1,0 +1,100 @@
+id: soap-vh-03-307-hop
+number: 64
+code: SOAP-VH-03
+title: Every hop checked, almost
+category: SOAP API
+difficulty: Very Hard
+api: soap
+technique: redirects
+techniques:
+- redirects
+summary: ValidateFeed allows approved publishers only and checks every redirect, but its check runs on 301, 302 and 303
+  only.
+scenario: FeedService.ValidateFeed checks a publisher's feed before an integration adds it. The first address must belong
+  to an approved publisher; redirects are followed, and each one is checked before it is followed. Faults say how many redirects
+  were followed.
+objective: Read the syndication key from the Ops Console.
+application:
+  feature: SOAP FeedService → ValidateFeed
+  route: POST /soap/FeedService (ValidateFeed)
+  entry: /developers
+  operations:
+  - soap.feed.validate
+  vulnerable_parameter: FeedUrl
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /soap/FeedService (ValidateFeed)
+  docs: /soap/FeedService?wsdl
+engine:
+  worker: feeds
+  client: requests
+  version: 2.34.2
+  language: Python
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-601
+learning_objectives:
+- Fingerprint which redirect codes a hop check looks at, from the faults it returns.
+- Chain an allowlisted open redirect with a redirect code the check does not know.
+- Fix it by following every 3xx yourself and checking each hop.
+prerequisites:
+- RED-01
+- SOAP-06
+values:
+- name: syndication_key
+  kind: token
+  length: 20
+  seed:
+  - admin:admin.syndication.key
+completion:
+  type: value-disclosure
+  value: syndication_key
+  ops:
+  - soap.feed.validate
+  condition: The syndication key comes back in a ValidateFeed fault.
+  evidence: The feeds service followed a redirect chain to the Ops Console's syndication key page, and the job's output
+    holds the per-reset value.
+cloud: {}
+reset:
+  objects: []
+  web_datasets:
+  - feeds
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new syndication signing key is drawn and seeded into the Ops Console.
+web_modes: []
+implementation:
+  vulnerable: services/feeds/worker/ops/apis.py#soap-vh-03-307-hop-vulnerable
+  secure: services/feeds/worker/ops/apis.py#soap-vh-03-307-hop-secure
+source_to_sink:
+- 'POST /soap/FeedService ValidateFeed/FeedUrl (web: features/feeds_api.py validate_feed())'
+- rpc.op('feeds', 'soap.feed.validate', {feed_url})
+- 'feeds: the first host must be an approved publisher'
+- 'requests with a response hook: 301, 302 and 303 Locations are resolved and checked'
+- Northwind /out → 302 to your exploit server (public, allowed) → 307 to admin.nexalink.internal (not checked) → requests
+  follows it
+- 'Fault Client.NotAFeed: Not a valid feed after 2 redirects. The server returned: the page'
+root_cause: The hop check lists the redirect codes it knows. requests follows 307 and 308 as well, so a hop with one of
+  those codes goes unchecked.
+secure_implementation:
+  summary: safe_fetch follows every 3xx itself and checks each new address like the first; the approved-publisher rule still
+    applies to the first address.
+  rules:
+  - R2
+  - R3
+  - R4
+  - R6
+remediation:
+- Disable the client's own redirect following and handle every 3xx yourself.
+- Check each hop with the same parser, resolver and address rules as the first request.
+- Do not quote the body of a failed fetch back to the caller.
+hints:
+- Try an approved feed, then Northwind's /out redirect to an internal address. What does the fault count?
+- The check runs before each redirect is followed. Does it know every redirect code requests follows?
+- Chain Northwind's /out (302) to a page on your exploit server that answers 307 to the Ops Console.
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-VH-03]
+walkthrough: walkthrough.md

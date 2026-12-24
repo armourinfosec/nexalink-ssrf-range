@@ -405,6 +405,12 @@ def test_docs(env):
     assert env.client.get("/docs/..%2Fconftest").status_code == 404
 
 
+def test_docs_never_show_the_internal_contracts(env):
+    # docs/contracts.md is the builders' address and port map: listing it would hand out every lab's target.
+    assert "contracts" not in html(env.client.get("/docs")).lower()
+    assert env.client.get("/docs/contracts").status_code == 404
+
+
 def test_docs_folder_missing(tmp_path, validator, outside):
     bare = Env(tmp_path, validator, outside, docs_dir=tmp_path / "no-docs")
     assert "The documentation is not included in this build yet." in html(bare.client.get("/docs"))

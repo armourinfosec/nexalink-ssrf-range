@@ -6,6 +6,7 @@ target-event      the designated target event, from the lab's worker, inside a v
 credential-use    storage served the designated object to credentials minted for the lab
 callback          the callback listener heard from the lab's worker inside a vulnerable job window of the lab
 blind-use         the business action succeeded with the lab's value, after an oracle job of the lab reached it
+                  (value-disclosure may also name an oracle: the value counts only after a job of the lab read it)
 """
 from __future__ import annotations
 
@@ -97,11 +98,13 @@ def describe_fetches(worker: str, fetches: list[dict], limit: int = 2) -> str:
     """'hooks connected to 127.0.0.1:8001 (http://127.0.0.1:8001/)' for the evidence line."""
     parts = []
     for f in fetches:
-        target = f.get("url") or ""
+        # Some clients (requests, WeasyPrint's own fetcher) record the host and port, not the URL.
+        host = f.get("host") or ""
+        target = f.get("url") or (f"{host}:{f['port']}" if host and f.get("port") else host)
         where = f"{f['connected']}:{f['port']}" if f.get("connected") and f.get("port") else (f.get("connected") or "")
         if not target and not where:
             continue
-        parts.append(f"{target} ({where})" if where and where not in target else target or where)
+        parts.append(f"{target} ({where})" if target and where and where not in target else target or where)
         if len(parts) >= limit:
             break
     if not parts:

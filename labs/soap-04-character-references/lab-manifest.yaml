@@ -1,0 +1,97 @@
+id: soap-04-character-references
+number: 41
+code: SOAP-04
+title: The filter reads raw XML
+category: SOAP API
+difficulty: Intermediate
+api: soap
+technique: filter-bypass
+techniques:
+- filter-bypass
+summary: A filter looks for 169.254, localhost and internal in the raw SOAP text; the XML parser decodes character
+  references and CDATA afterwards.
+scenario: MediaService.ImportImage imports an image from a URL into the media library. After an incident, the web
+  tier started refusing any ImportImage request whose body contains 169.254, localhost or internal. The media service
+  then fetches the SourceUrl the XML parser produced.
+objective: Read the media instance's CdnKey tag from the metadata service.
+application:
+  feature: SOAP MediaService ImportImage
+  route: POST /soap/MediaService (ImportImage)
+  entry: /developers
+  operations:
+  - soap.media.import_image
+  vulnerable_parameter: SourceUrl
+  accounts:
+  - maya.chen
+api_entry:
+  endpoint: POST /soap/MediaService (ImportImage)
+  docs: /soap/MediaService?wsdl
+engine:
+  worker: media
+  client: PHP curl (ext-curl on libcurl 8.14.1)
+  version: PHP 8.4.29, libcurl 8.14.1
+  language: PHP
+cwe:
+  primary: CWE-918
+  related:
+  - CWE-184
+  - CWE-838
+learning_objectives:
+- Tell a filter on the serialisation (the raw XML) from a decision on the value (the parsed URL).
+- Write the same text with character references (&#x31;) or split it with CDATA sections.
+- Read instance tags from the metadata service.
+prerequisites:
+- SOAP-01
+values:
+- name: cdn_key
+  kind: token
+  length: 20
+  seed:
+  - imds:imds.media.tag.CdnKey
+completion:
+  type: value-disclosure
+  value: cdn_key
+  ops:
+  - soap.media.import_image
+  condition: The CdnKey tag comes back in an ImportImage fault.
+  evidence: The media service fetched the metadata tag and quoted it in the fault string.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+  - A new CdnKey tag value is drawn and seeded into the media instance's metadata.
+web_modes:
+- soap.media.rawfilter
+implementation:
+  vulnerable: services/media/src/Ops/Soap.php#soap-04-character-references-vulnerable
+  secure: services/media/src/Ops/Soap.php#soap-04-character-references-secure
+source_to_sink:
+- 'POST /soap/MediaService, ImportImage/SourceUrl (web: features/media_soap.py)'
+- 'web: the raw body is searched for 169.254, localhost and internal (handler mode soap.media.rawfilter)'
+- lxml decodes &#x31;69.254.169.254 and joins CDATA sections into the SourceUrl value
+- rpc.op('media', 'soap.media.import_image', {url}) → Clients::curl($url)
+- Client.UnsupportedMedia fault quoting the start of the tag value
+root_cause: The filter inspects one encoding of the input, while the code acts on another (the decoded value). Any
+  encoding the parser accepts and the filter does not know is a way around it.
+secure_implementation:
+  summary: The raw-text filter is gone; the media service fetches through SafeFetch, which decides on the parsed
+    URL and the resolved address, so 169.254.169.254 is refused however it was written.
+  rules:
+  - R1
+  - R2
+  - R3
+  - R4
+  - R8
+remediation:
+- Decide on the parsed and resolved value, never on the raw request text.
+- Apply the destination policy where the connection is made.
+- Do not quote fetched content in faults.
+hints:
+- The filter reads the request as you sent it. The media service gets the value after XML parsing.
+- In XML, &#x31; is the character 1, and <![CDATA[...]]> can split a word in two.
+- Instance tags are under http://169.254.169.254/latest/meta-data/tags/instance/.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[SOAP-04]
+walkthrough: walkthrough.md

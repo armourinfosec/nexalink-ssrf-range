@@ -1,0 +1,70 @@
+id: red-01-partner-open-redirect
+number: 14
+code: RED-01
+title: A trusted partner's redirect
+category: Redirects
+difficulty: Intermediate
+summary: Bluefin unfurls links from trusted domains only, and one trusted partner redirects anywhere.
+scenario: >-
+  Bluefin Analytics is on the Enterprise plan with the policy "unfurl links from trusted domains only": a link in a
+  Spaces message becomes a card only when its host is on the workspace's trusted list, and
+  www.northwind-news.example is on it. The previews service follows redirects while it builds the card.
+objective: Post a message whose card shows the reference of the latest audit digest from the internal Ops Console.
+learning_objectives:
+  - See that an allowlist of domains also trusts every redirect those domains serve.
+  - Find and use an open redirect on an allowlisted partner site.
+  - Understand why each redirect hop has to be checked like the first URL.
+prerequisites: [CLD-01]
+application:
+  feature: Spaces → message link unfurl (Bluefin, trusted domains only)
+  route: POST /spaces/<id>/messages
+  entry: /spaces
+  operations: [spaces.unfurl]
+  vulnerable_parameter: body (the first link in the message)
+  accounts: [priya.nair]
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-601]}
+values:
+  - {name: digest, kind: token, length: 20, seed: ["admin:admin.audit.digest_latest"]}
+completion:
+  type: value-disclosure
+  value: digest
+  ops: [spaces.unfurl]
+  condition: A Spaces unfurl card holds the latest audit digest reference from admin.nexalink.internal/audit/latest.
+  evidence: The previews spaces.unfurl job followed the partner's redirect to the Ops Console and returned the digest reference.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [spaces]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new digest reference and seed it into the Ops Console's latest audit digest.
+    - Restore Bluefin's Spaces and messages, removing messages posted during the attempt.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/spaces.py#red-01-vulnerable
+  secure: services/previews/worker/ops/spaces.py#red-01-secure
+source_to_sink:
+  - A message posted to POST /spaces/<id>/messages has its first link extracted by web (features/previews_spaces.py).
+  - web calls the previews operation spaces.unfurl with the link and the workspace's trusted domains.
+  - spaces.unfurl checks that the host is trusted, then calls requests.get(url, allow_redirects=True).
+  - requests follows the partner's 302 to the Location it names; the final page becomes the card shown in the channel.
+root_cause: >-
+  The trusted-domain rule is applied to the first URL only. requests follows redirects on its own, so a trusted
+  site's open redirect (/out?url=) hands the request to any host, including internal ones.
+secure_implementation:
+  summary: >-
+    safe_fetch follows redirects itself, at most three, and checks every hop's URL and resolved address like the
+    first one, so the hop to admin.nexalink.internal is refused. The trusted-domain policy stays as a business rule.
+  rules: [R1, R2, R3, R4, R6]
+remediation:
+  - Follow redirects by hand and run the full destination check on every Location.
+  - Treat an allowlist of domains as a business rule, never as the network boundary.
+  - Ask partners to restrict their redirectors, and report open redirects you find.
+hints:
+  - The Link previews panel lists the domains Bluefin trusts.
+  - Northwind News has a page that sends readers on to other sites.
+  - The latest audit digest lives at /audit/latest on the Ops Console, admin.nexalink.internal.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[RED-01]
+walkthrough: walkthrough.md

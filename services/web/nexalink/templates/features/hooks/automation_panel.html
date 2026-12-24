@@ -1,0 +1,2 @@
+{% from "features/hooks/_answer.html" import answer with context %}
+{% if run %}{{ answer(run, 'Test run · ' ~ run.method) }}{% endif %}

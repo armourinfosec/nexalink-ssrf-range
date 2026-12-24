@@ -1,0 +1,77 @@
+id: rest-ins-01-proxy-imdsv2
+number: 58
+code: REST-INS-01
+title: A proxy, a partner and a token
+category: REST API
+difficulty: Insane
+api: rest
+technique: redirects
+techniques: [redirects, cloud-metadata]
+summary: An undocumented integration proxy only talks to partner hosts, but it follows a partner's 307 redirects with your method and headers.
+scenario: >
+  The mobile share sheet opens links in the workspace's integrations ("Open in…") through an integration proxy that
+  is not in the OpenAPI document. The proxy only sends requests to an integration's partner base URL, such as the
+  Partner SSO provider. The hooks service behind it runs on a cloud instance whose metadata service requires session
+  tokens, and the role it hands out can read the dead-letter queue export in storage.
+objective: Read the hooks dead-letter object from storage.
+learning_objectives:
+  - Find an undocumented endpoint in a client bundle.
+  - Chain a partner's 307 redirect, which keeps the method, body and custom headers, into IMDSv2.
+  - Turn metadata credentials into a signed storage request.
+prerequisites: [CLD-03, RED-01]
+application:
+  feature: Mobile share sheet → Open in (integration proxy)
+  route: POST /api/v2/integrations/{id}/proxy
+  entry: /static/js/share-sheet.js
+  operations: [api.integrations.proxy]
+  vulnerable_parameter: path, method and headers (through a partner redirect)
+  accounts: [maya.chen]
+api_entry: {endpoint: "POST /api/v2/integrations/{id}/proxy", docs: /static/js/share-sheet.js}
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-601]}
+values: []
+completion:
+  type: credential-use
+  ops: [api.integrations.proxy]
+  condition: Storage serves the newest object of nexalink-hooks-dlq to credentials the hooks service fetched from instance metadata through the integration proxy.
+  evidence: The academy names the bucket and key storage served to the nexalink-hooks-svc credentials.
+cloud: {bucket: nexalink-hooks-dlq, key: dlq/2026-12-23/dead-letters.jsonl}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Credentials issued to this lab before the reset stop working.
+    - The API keys you created stay valid.
+web_modes: []
+implementation:
+  vulnerable: services/hooks/worker/ops/api.py#rest-ins-01-vulnerable
+  secure: services/hooks/worker/ops/api.py#rest-ins-01-secure
+source_to_sink:
+  - "share-sheet.js calls POST /api/v2/integrations/{id}/proxy with {method, path, headers, body} (web: features/hooks_api.py, integration_proxy)."
+  - "web checks that the integration's base URL is on a partner domain and calls hooks api.integrations.proxy."
+  - "hooks: proxy_vulnerable sends requests.request(method, base_url + path, headers=…, allow_redirects=True)."
+  - "id.partner-sso.example/continue?to=<url> answers 307; requests repeats the PUT with its headers at the new address, 169.254.169.254."
+  - "The token, the role name and the credentials come back in the proxy's answer; they sign GET /storage/nexalink-hooks-dlq/<key>."
+root_cause: >
+  The destination check covers only the first hop. The client follows redirects on its own, and a 307 carries the
+  method and the custom headers IMDSv2 relies on to the next address.
+secure_implementation:
+  summary: >
+    The proxy uses safe_fetch, which follows redirects by hand: every Location is parsed, resolved and classified
+    again (R6), so the partner's redirect to 169.254.169.254 is refused, and custom headers are dropped when the
+    origin changes.
+  rules: [R1, R2, R3, R4, R6, R8]
+remediation:
+  - Check every redirect hop with the same destination policy, or do not follow redirects in a proxy.
+  - Drop credentials and custom headers when a redirect changes origin.
+  - Do not publish undocumented endpoints in client bundles as a form of access control.
+  - Scope instance roles narrowly; the webhook service has no business reading its dead-letter export.
+hints:
+  - Client bundles often call endpoints the API reference does not list.
+  - The proxy only talks to partner hosts. What do those partners do with a URL in a query string?
+  - A 307 repeats the method and the headers. What does the metadata service need for a token?
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[REST-INS-01]
+walkthrough: walkthrough.md

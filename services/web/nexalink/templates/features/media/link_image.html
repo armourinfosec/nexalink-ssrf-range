@@ -1,0 +1,7 @@
+{% from "macros.html" import host with context %}
+<link rel="stylesheet" href="{{ url_for('static', filename='features/media/media.css') }}">
+<section class="card">
+  <h2>Preview image</h2>
+  <img class="link-preview-image" src="{{ proxied_image }}" alt="Preview image from {{ host(image_source) }}" loading="lazy">
+  <p class="small muted">Shown through NexaLink's image proxy, so your browser never contacts {{ host(image_source) }}.</p>
+</section>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, when with context %}
+{% block title %}Media · {{ item.title }}{% endblock %}
+{% block content %}
+{{ page_header(item.title, feed.title) }}
+<div class="grid grid-main">
+  <section class="card">
+    <h2>Preview</h2>
+    {% if error %}<p class="pill pill-bad">{{ error }}</p>
+    {% elif preview.kind == 'image' and preview.data_uri %}<img class="media-preview" src="{{ preview.data_uri }}" alt="{{ item.title }}" style="max-width:100%;height:auto">
+    {% elif preview.kind == 'text' %}<pre class="code" id="media-text">{{ preview.text }}</pre>
+    {% elif preview.kind == 'audio' %}<p>Audio file, ready to play in your podcast app.</p>
+    {% elif preview.kind == 'video' %}<p>Video file, ready to play in your video app.</p>
+    {% elif preview.kind == 'unavailable' %}<p class="muted">The file isn't available right now (HTTP {{ preview.status }}).</p>
+    {% else %}<p class="muted">No preview for this kind of file.</p>{% endif %}
+  </section>
+  <aside class="card">
+    <h2>File</h2>
+    <dl class="dl">
+      <dt>Address</dt><dd class="break"><code>{{ enclosure.url }}</code></dd>
+      <dt>Type</dt><dd id="media-type">{{ preview.content_type if preview else (enclosure.type or '—') }}</dd>
+      <dt>Size</dt><dd id="media-size">{% if preview %}{{ preview.size }} bytes{% elif enclosure.length %}{{ enclosure.length }} bytes{% else %}—{% endif %}</dd>
+      <dt>Published</dt><dd>{{ when(item.published_at) }}</dd>
+    </dl>
+    <p><a class="btn btn-small" href="{{ url_for('feeds.detail', feed_id=feed.id) }}">Back to the feed</a></p>
+  </aside>
+</div>
+{% endblock %}

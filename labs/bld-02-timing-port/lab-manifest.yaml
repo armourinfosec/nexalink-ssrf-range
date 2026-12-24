@@ -1,0 +1,80 @@
+id: bld-02-timing-port
+number: 21
+code: BLD-02
+title: Only the clock answers
+category: Blind SSRF
+difficulty: Advanced
+techniques: [blind]
+summary: Endpoint verification only says Verified or Verification failed, but it answers when the round trip ends, and the metrics agent is slow.
+scenario: >
+  Before NexaLink trusts a webhook endpoint it sends a challenge request, and the endpoint must echo the challenge.
+  The Verify endpoint button shows only "Verified" or "Verification failed", never the response. NexaLink's own
+  metrics agent runs on metrics.nexalink.internal on a port that changes with every deployment, and it takes a
+  little over two seconds to answer anything. Admins connect it under Admin → Integrations → Metrics, with three
+  attempts a day.
+objective: Find the metrics agent's port from timing alone, then connect it under Admin → Integrations → Metrics.
+learning_objectives:
+  - Use response time as a side channel when a feature shows no response at all.
+  - Tell closed ports (fast failures) from a slow listener with a script.
+  - Turn a blind finding into a business action with the value you measured.
+prerequisites: [BAS-01]
+application:
+  feature: Webhooks → Verification → Verify endpoint
+  route: POST /integrations/webhooks/<id>/verify
+  entry: /integrations/webhooks
+  operations: [webhooks.verify]
+  vulnerable_parameter: url
+  accounts: [maya.chen]
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-208]}
+values:
+  - {name: port, kind: port, range: [9100, 9199], seed: ["corpsim:corpsim.metrics.port"]}
+completion:
+  type: blind-use
+  value: port
+  ops: [webhooks.verify]
+  target: corpsim
+  event: metrics.connected
+  object: metrics
+  match: {port: ["{port}"]}
+  oracle: {target: corpsim, event: agent.hit, object: metrics, match: {port: ["{port}"]}}
+  condition: The metrics agent accepts NexaLink's handshake on its per-reset port, after at least one endpoint verification from the hooks service reached that port.
+  evidence: The academy names the business event (metrics.connected) and that verification requests reached the agent first.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: [webhooks, admin]
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - The metrics agent moves to a new port between 9100 and 9199.
+    - Admin → Integrations is restored, so the metrics agent is disconnected and three connection attempts are available again.
+    - Larkspur's webhooks are restored from the seed.
+web_modes: []
+implementation:
+  vulnerable: services/hooks/worker/ops/webhooks.py#bld-02-vulnerable
+  secure: services/hooks/worker/ops/webhooks.py#bld-02-secure
+source_to_sink:
+  - "The form field url of POST /integrations/webhooks/<id>/verify (features/hooks_pages.py, webhook_verify)."
+  - "web calls the hooks operation webhooks.verify over the service RPC and waits for it."
+  - "hooks: verify_vulnerable sends the challenge GET with requests and returns only {verified}, when the round trip ends."
+  - "Closed ports fail in milliseconds; the metrics agent answers after 2.5 s, so the page takes 2.5 s longer."
+  - "POST /admin/integrations/metrics/connect {port} → hooks metrics.connect → POST metrics.nexalink.internal:<port>/api/v1/handshake."
+root_cause: >
+  Hiding the response is not enough: the request still goes to any address, and the time the feature takes depends
+  on what answered.
+secure_implementation:
+  summary: >
+    Verification goes through safe_fetch, which refuses internal addresses and ports outside 80, 443 and 8080
+    (R2 to R4), and the verdict always arrives after the same fixed five seconds (R8), so timing says nothing.
+  rules: [R2, R3, R4, R8]
+remediation:
+  - Apply the destination policy to verification requests too, even when no response is shown.
+  - Make blind features answer in constant time (queue the work and report later), so timing is not an oracle.
+  - Limit ports to the ones a public endpoint uses.
+hints:
+  - Verification shows no response, but how long does the page take?
+  - Compare a closed port on metrics.nexalink.internal with an open one. The agent's port is between 9100 and 9199.
+  - "Script it: verify http://metrics.nexalink.internal:<port>/ for each port and time each request; then use the slow port in Admin → Integrations → Metrics."
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[BLD-02]
+walkthrough: walkthrough.md

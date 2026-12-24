@@ -1,0 +1,12 @@
+{% macro answer(r, title) -%}
+<section class="card" id="result">
+  <div class="card-head"><h2>{{ title }}</h2>{% if r.ok %}<span class="pill {{ 'pill-ok' if r.status and 200 <= r.status < 300 else 'pill-bad' }}">HTTP {{ r.status }}</span>{% else %}<span class="pill pill-bad">Failed</span>{% endif %}</div>
+  {% if r.ok %}
+  <dl class="dl"><dt>Endpoint</dt><dd class="break"><code>{{ r.url }}</code></dd>{% if r.elapsed_ms is not none %}<dt>Time</dt><dd>{{ r.elapsed_ms }} ms</dd>{% endif %}{% for k, v in r.headers.items() %}<dt>{{ k }}</dt><dd class="break">{{ v }}</dd>{% endfor %}</dl>
+  <pre class="code" data-response-body>{{ r.body or 'No response body' }}</pre>
+  {% if r.truncated %}<p class="small muted">Only the start of the response is shown.</p>{% endif %}
+  {% else %}
+  <p class="small" data-response-error>{{ r.error }}</p>
+  {% endif %}
+</section>
+{%- endmacro %}

@@ -1,0 +1,72 @@
+id: gql-01-introspection-diagnostics
+number: 46
+code: GQL-01
+title: A field only introspection shows
+category: GraphQL API
+difficulty: Beginner
+api: graphql
+technique: basic
+techniques: [basic]
+summary: The GraphQL schema still carries a diagnostics field that fetches any URL and returns the body.
+scenario: >-
+  NexaLink's GraphQL API at /graphql is documented by its explorer and has introspection on. Engineers once added a
+  field to debug the previews service from the explorer; it was never announced, but the schema still answers for
+  it.
+objective: Read the rollout override key from the internal wiki's release notes through the GraphQL API.
+learning_objectives:
+  - Use introspection to list every field a GraphQL schema exposes, documented or not.
+  - Call a query field with arguments and read nested results.
+  - Recognise debug fields as server-side request inputs.
+prerequisites: []
+application:
+  feature: GraphQL API → Query.linkDiagnostics(url:)
+  route: POST /graphql
+  entry: /developers/graphql
+  operations: [gql.link_diagnostics]
+  vulnerable_parameter: url
+  accounts: [maya.chen]
+api_entry: {endpoint: POST /graphql (Query.linkDiagnostics), docs: /developers/graphql}
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-912]}
+values:
+  - {name: key, kind: token, length: 20, seed: ["corpsim:corpsim.wiki.release_notes_internal"]}
+completion:
+  type: value-disclosure
+  value: key
+  ops: [gql.link_diagnostics]
+  condition: linkDiagnostics returns the wiki's internal release notes with the rollout override key.
+  evidence: The previews gql.link_diagnostics job fetched wiki.nexalink.internal/releases/internal-notes and returned the key.
+cloud: {}
+reset:
+  objects: []
+  web_datasets: []
+  cache_keys: []
+  revoke_accounts: []
+  procedure:
+    - Draw a new rollout override key and seed it into the wiki's internal release notes.
+web_modes: []
+implementation:
+  vulnerable: services/previews/worker/ops/graphql.py#gql-01-vulnerable
+  secure: services/previews/worker/ops/graphql.py#gql-01-secure
+source_to_sink:
+  - An introspection query on /graphql lists Query.linkDiagnostics(url: String!) returning LinkDiagnostics.
+  - The resolver (web, features/previews_graphql.py) passes url to the previews operation gql.link_diagnostics.
+  - gql.link_diagnostics calls requests.get(url) with no check and returns status, type, timing and the body.
+root_cause: >-
+  A debug field left in the production schema fetches any URL from inside the network and returns the whole
+  response; introspection makes it as visible as any documented field.
+secure_implementation:
+  summary: >-
+    The field stays in the schema (only its mention in the documentation changes) and fetches through safe_fetch,
+    so internal names and private addresses are refused.
+  rules: [R1, R2, R3, R4, R7]
+remediation:
+  - Remove debug fields from production schemas, or restrict them to staff roles.
+  - Apply the destination policy in the fetch layer used by every resolver.
+  - Treat introspection as public documentation when reviewing what a schema exposes.
+hints:
+  - The explorer only shows example queries; the schema can describe itself.
+  - Look for fields on Query that take a url.
+  - The wiki is at http://wiki.nexalink.internal; release notes live under /releases/.
+regression_test: tests/e2e/test_labs.py::test_vulnerable_build_is_exploitable[GQL-01]
+walkthrough: walkthrough.md

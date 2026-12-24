@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, empty with context %}
+{% block title %}Import preview{% endblock %}
+{% block content %}
+{{ page_header({'csv': 'CSV import', 'json': 'JSON import', 'ics': 'Calendar subscription'}[kind], url) }}
+{% if error %}
+<section class="card" data-import-result="error">
+  <div class="notice notice-error" id="import-error">{{ error }}</div>
+  {% if excerpt %}<pre class="code" id="import-excerpt">{{ excerpt }}</pre>{% endif %}
+  <p class="small muted">Check that the URL points to the file itself and that the file is shared with NexaLink.</p>
+</section>
+{% else %}
+<section class="card scroll-x" data-import-result="ok">
+  <div class="card-head"><h2 id="import-summary">{% if import_id %}{{ doc.row_count }} {{ 'events' if kind == 'ics' else 'rows' }} imported{% else %}No records found{% endif %}</h2>
+    {% if import_id %}<a class="btn btn-small" href="{{ url_for('data.import_detail', import_id=import_id) }}">Open import</a>{% endif %}</div>
+  {% if doc.rows %}
+  {% set columns = doc.columns[:8] %}
+  <table class="table" id="import-rows"><thead><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+  {% for r in doc.rows[:20] %}<tr>{% for c in columns %}<td>{{ r.get(c, '') }}</td>{% endfor %}</tr>{% endfor %}
+  </tbody></table>
+  {% if doc.row_count > 20 %}<p class="small muted">Showing 20 of {{ doc.row_count }}.</p>{% endif %}
+  {% else %}
+  <p class="muted">This document has no list of records, so nothing was imported. This is what it contains:</p>
+  {% endif %}
+  {% if doc.tree %}<h3>Document</h3><pre class="code" id="import-tree">{{ doc.tree }}</pre>{% endif %}
+</section>
+{% endif %}
+<p><a href="{{ url_for('data.imports') }}">← All imports</a></p>
+{% endblock %}

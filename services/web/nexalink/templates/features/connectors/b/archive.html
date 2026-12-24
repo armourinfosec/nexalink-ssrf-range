@@ -1,0 +1,9 @@
+{% from "macros.html" import status, when with context %}
+<section class="card" id="link-archive">
+  <div class="card-head"><h2>Link archive</h2>{{ status(archive.status) }}</div>
+  <p class="muted small">A snapshot of every saved link, kept for seven years in NexaLink's internal archive. Workspace owners and admins connect it once with the API: <code>PATCH /api/v2/workspace</code> with <code>{"archive": {"port": &lt;archive port&gt;}}</code>.</p>
+  <dl class="dl">
+    {% if archive.status == 'connected' %}<dt>Port</dt><dd>{{ archive.port }}</dd><dt>Version</dt><dd>{{ archive.version or '—' }}</dd><dt>Connected</dt><dd>{{ when(archive.connected_at) }}</dd>{% endif %}
+    <dt>Connection attempts left</dt><dd>{{ attempts_left }} of 3</dd>
+  </dl>
+</section>

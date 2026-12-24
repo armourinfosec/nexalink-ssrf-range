@@ -1,0 +1,7 @@
+<section class="card" data-panel="import-limits">
+  <div class="card-head"><h2>Plan limits</h2></div>
+  <dl class="dl">
+    <dt>Rows per import</dt><dd id="row-quota">{{ "{:,}".format(row_quota) }}</dd>
+    <dt>Priority support</dt><dd id="priority-support">{{ 'Included' if priority_support else 'Not included' }}</dd>
+  </dl>
+</section>
