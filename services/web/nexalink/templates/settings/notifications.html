@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, status, when with context %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+{% include "settings/_tabs.html" %}
+<section class="card narrow">
+  <h2>Chat channel</h2>
+  <p class="muted small">Post monitor alerts and failed deliveries to your team chat through an incoming webhook.</p>
+  {% set ch = channels[0] if channels else None %}
+  <form method="post" action="{{ url_for('settings.notifications') }}/channel/test" class="form-stack">{{ csrf() }}
+    <label>Incoming webhook URL<input name="webhook_url" type="url" value="{{ ch.webhook_url if ch else '' }}" required></label>
+    <button class="btn btn-primary" type="submit">Send test</button>
+  </form>
+  {% if ch and ch.last_test_at %}<p class="small muted">Last test {{ when(ch.last_test_at) }} {{ status(ch.last_status) }}</p>{% endif %}
+</section>
+{{ panels('settings.notifications', channels=channels) }}
+{% endblock %}

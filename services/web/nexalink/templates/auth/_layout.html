@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body_class %}auth{% endblock %}
+{% block shell %}
+<main class="auth-shell">
+  <div class="auth-card card">
+    <a class="brand brand-large" href="{{ url_for('auth.login') }}">{% include "_logo.html" %}<span>NexaLink</span></a>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, msg in messages %}<div class="notice {{ 'notice-error' if cat == 'error' else '' }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    {% block auth %}{% endblock %}
+  </div>
+  <p class="auth-foot muted">NexaLink Ltd · Bristol · <a href="{{ url_for('auth.forgot') }}">Help signing in</a></p>
+</main>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, when with context %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+{% include "settings/_tabs.html" %}
+<div class="grid grid-main">
+  <section class="card">
+    <h2>Your profile</h2>
+    <form method="post" action="{{ url_for('settings.profile') }}" class="form-stack">{{ csrf() }}
+      <label>Name<input name="name" value="{{ current_user.name }}" required></label>
+      <label>Job title<input name="title" value="{{ current_user.title }}"></label>
+      <label>Phone<input name="phone" value="{{ current_user.phone }}"></label>
+      <label>Time zone<input name="timezone" value="{{ current_user.timezone }}"></label>
+      <button class="btn btn-primary" type="submit">Save profile</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Avatar</h2>
+    <div class="avatar-preview">{% if avatar and avatar.data_uri %}<img src="{{ avatar.data_uri }}" alt="Your avatar" width="96" height="96">{% else %}<span class="avatar avatar-large">{{ current_user.name[:1] }}</span>{% endif %}</div>
+    <form method="post" action="{{ url_for('settings.profile') }}/avatar-url" class="form-stack">{{ csrf() }}
+      <label>Avatar from URL<input name="avatar_url" type="url" value="{{ avatar.source_url if avatar else '' }}" placeholder="https://cdn.brightpixel.example/avatars/you.png"></label>
+      <button class="btn" type="submit">Use this image</button>
+    </form>
+    {% if avatar and avatar.updated_at %}<p class="small muted">Updated {{ when(avatar.updated_at) }}</p>{% endif %}
+  </section>
+</div>
+{{ panels('settings.profile', avatar=avatar) }}
+{% endblock %}

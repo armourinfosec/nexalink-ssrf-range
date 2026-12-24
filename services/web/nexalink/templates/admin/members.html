@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, when with context %}
+{% block title %}Members{% endblock %}
+{% block content %}
+{{ page_header('Members', current_workspace.name) }}
+<div class="grid grid-main">
+  <section class="card scroll-x">
+    <table class="table"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>E-mail</th><th>Joined</th></tr></thead><tbody>
+    {% for m in members %}<tr><td><span class="avatar avatar-small">{{ m.name[:1] }}</span> {{ m.name }}<br><span class="small muted">{{ m.title }}</span></td><td><code>{{ m.username }}</code></td><td>{{ m.role|capitalize }}</td><td>{{ m.email }}</td><td>{{ when(m.joined_at) }}</td></tr>{% endfor %}
+    </tbody></table>
+    {% if invites %}<h3>Pending invitations</h3><ul class="status-list">{% for i in invites %}<li>{{ i.email }} <span class="pill pill-neutral">{{ i.role|capitalize }}</span></li>{% endfor %}</ul>{% endif %}
+  </section>
+  <aside class="stack">
+    <section class="card"><h2>Invite someone</h2>
+      <form method="post" action="{{ url_for('admin.invite') }}" class="form-stack">{{ csrf() }}
+        <label>E-mail<input name="email" type="email" required></label>
+        <label>Role<select name="role">{% for r in roles %}{% if r != 'owner' or current_role == 'owner' %}<option value="{{ r }}" {% if r == 'member' %}selected{% endif %}>{{ r|capitalize }}</option>{% endif %}{% endfor %}</select></label>
+        <button class="btn btn-primary" type="submit">Send invitation</button>
+      </form></section>
+    <section class="card"><h2>Import members</h2><p class="muted small">CSV with the columns <code>name</code>, <code>email</code>, <code>role</code> and optionally <code>avatar_url</code>.</p>
+      <form method="post" action="{{ url_for('admin.members') }}/import" enctype="multipart/form-data" class="form-stack">{{ csrf() }}
+        <label>CSV file<input name="file" type="file" accept=".csv,text/csv" required></label>
+        <button class="btn" type="submit">Import CSV</button>
+      </form></section>
+  </aside>
+</div>
+{{ panels('admin.members', members=members) }}
+{% endblock %}

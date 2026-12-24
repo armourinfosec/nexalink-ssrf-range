@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Callbacks{% endblock %}
+{% block content %}
+<div class="row between page-head">
+  <h1>Callbacks</h1>
+  <div class="row">
+    <a class="btn btn-secondary" href="{{ url_for('academy.callbacks_page', kind=kind or None) }}">Refresh</a>
+    <form method="post" action="{{ url_for('academy.callbacks_clear') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn btn-danger" type="submit" data-confirm="Clear every recorded callback?">Clear callbacks</button>
+    </form>
+  </div>
+</div>
+<p class="muted">Your callback listener on the range's simulated internet. Any host under <code>cb.oast.test</code>,
+  any path and any method on ports 80 and 8080, is answered and logged here, and so is every DNS query for a name
+  under <code>cb.oast.test</code>. Use a fresh label per attempt, for example
+  <code>http://bas01-try1.cb.oast.test/</code>, to tell your requests apart. A NexaLink worker reaching it is how
+  blind and out-of-band labs are proven.</p>
+
+{% if error %}<div class="result err page-block" role="status"><span class="result-title">Callbacks unavailable</span>The outside service did not answer ({{ error }}). Is the range running (<code>./nexalink status</code>)?</div>{% endif %}
+
+<div class="filters" role="group" aria-label="Kind">
+  <a class="chip {{ 'on' if not kind }}" href="{{ url_for('academy.callbacks_page') }}">All ({{ total }})</a>
+  <a class="chip {{ 'on' if kind == 'http' }}" href="{{ url_for('academy.callbacks_page', kind='http') }}">HTTP ({{ counts.http }})</a>
+  <a class="chip {{ 'on' if kind == 'dns' }}" href="{{ url_for('academy.callbacks_page', kind='dns') }}">DNS ({{ counts.dns }})</a>
+</div>
+
+<section class="card card-pad">
+  {% if callbacks %}
+  <div class="tbl-wrap">
+  <table class="tbl cb-tbl">
+    <thead><tr><th>Time (UTC)</th><th>Kind</th><th>From</th><th>Request</th></tr></thead>
+    <tbody>
+      {% for c in callbacks %}
+        <tr>
+          <td class="num" title="{{ c.at | when }}">{{ c.at | clock }}</td>
+          <td><span class="badge {{ 'b-cat' if c.kind == 'http' else 'b-in_progress' }}">{{ c.kind | upper }}</span></td>
+          <td><code>{{ c.source }}</code></td>
+          <td>
+            {% if c.kind == 'dns' %}
+              <code>{{ c.type }} {{ c.name }}</code>
+            {% else %}
+              <details class="cb-detail">
+                <summary><code>{{ c.method }} {{ c.host }}{% if c.port and c.port not in (80, '80') %}:{{ c.port }}{% endif %}{{ c.path }}</code></summary>
+                <div class="code-block"><div class="file">Headers</div><pre><code>{% for line in c.header_lines %}{{ line }}
+{% endfor %}</code></pre></div>
+                {% if c.body %}<div class="code-block"><div class="file">Body</div><pre><code>{{ c.body }}</code></pre></div>{% endif %}
+              </details>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">No callbacks yet{% if kind %} of this kind{% endif %}. Point a NexaLink feature at
+    <code>http://&lt;label&gt;.cb.oast.test/</code> and refresh.</p>
+  {% endif %}
+</section>
+{% endblock %}

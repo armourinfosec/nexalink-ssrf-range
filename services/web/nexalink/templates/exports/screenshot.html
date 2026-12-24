@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf with context %}
+{% block title %}Capture screenshot{% endblock %}
+{% block content %}
+{{ page_header('Capture screenshot', 'A full-page PNG of any public web page, for reports and archives') }}
+<section class="card narrow"><form method="post" action="{{ url_for('exports.screenshot') }}" class="form-stack">{{ csrf() }}
+  <label>Page URL<input name="page_url" required placeholder="https://www.harbor-weekly.example/"></label>
+  <label>Width<select name="width"><option value="1280" selected>Desktop (1280 px)</option><option value="390">Phone (390 px)</option></select></label>
+  <button class="btn btn-primary" type="submit">Capture</button></form></section>
+{% endblock %}

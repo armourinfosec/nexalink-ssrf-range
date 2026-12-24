@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, when, empty with context %}
+{% block title %}{{ feed.title }}{% endblock %}
+{% block content %}
+{{ page_header(feed.title, feed.feed_url) }}
+<section class="card">
+  {% if items %}<ul class="feed-items">{% for i in items %}<li><div><a href="{{ i.link }}" rel="noopener">{{ i.title }}</a><p class="muted small clamp">{{ i.summary }}</p><span class="small muted">{{ when(i.published_at) }}</span></div>
+  {% if enclosures.get(i.id) %}<a class="btn btn-small" href="{{ url_for('feeds.detail', feed_id=feed.id) }}/items/{{ i.id }}/media">Media preview</a>{% endif %}</li>{% endfor %}</ul>
+  {% else %}{{ empty('No items yet') }}{% endif %}
+</section>
+{{ panels('feeds.detail', feed=feed) }}
+{% endblock %}

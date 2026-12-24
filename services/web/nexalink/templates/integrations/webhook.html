@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, tabs, csrf, status, when, empty with context %}
+{% block title %}{{ hook.name }}{% endblock %}
+{% block content %}
+{{ page_header(hook.name, hook.url) }}
+{{ tabs([('settings', 'Settings', url_for('integrations.webhook', webhook_id=hook.id)), ('deliveries', 'Deliveries', url_for('integrations.webhook', webhook_id=hook.id, tab='deliveries')), ('verification', 'Verification', url_for('integrations.webhook', webhook_id=hook.id, tab='verification'))], tab) }}
+{% if tab == 'settings' %}
+<div class="grid grid-main">
+  <section class="card">
+    <h2>Endpoint</h2>
+    <dl class="dl"><dt>URL</dt><dd class="break"><code>{{ hook.url }}</code></dd><dt>Events</dt><dd>{{ hook.events|replace(',', ', ') }}</dd><dt>Status</dt><dd>{{ status('active' if hook.active else 'paused') }}</dd><dt>Created</dt><dd>{{ when(hook.created_at) }}</dd></dl>
+  </section>
+  <section class="card">
+    <h2>Send a test event</h2>
+    <p class="muted small">Sends a sample <code>link.created</code> event and shows your endpoint's response.</p>
+    <form method="post" action="{{ url_for('integrations.webhook', webhook_id=hook.id) }}/test" class="form-stack">{{ csrf() }}
+      <label>Endpoint URL<input name="url" type="url" value="{{ hook.url }}" required></label>
+      <button class="btn btn-primary" type="submit">Send test</button>
+    </form>
+  </section>
+</div>
+{% elif tab == 'deliveries' %}
+<section class="card">
+  {% if deliveries %}<table class="table"><thead><tr><th>Event</th><th>Result</th><th>Code</th><th>Time</th><th>When</th></tr></thead><tbody>
+  {% for d in deliveries %}<tr><td><a href="{{ url_for('integrations.delivery', webhook_id=hook.id, delivery_id=d.id) }}"><code>{{ d.event }}</code></a></td><td>{{ status(d.outcome) }}</td><td>{{ d.status_code or '—' }}</td><td>{{ d.duration_ms or '—' }} ms</td><td>{{ when(d.created_at) }}</td></tr>{% endfor %}
+  </tbody></table>{% else %}{{ empty('No deliveries yet') }}{% endif %}
+</section>
+{% else %}
+<section class="card narrow">
+  <h2>Verify endpoint</h2>
+  <p class="muted small">NexaLink sends a challenge request; your endpoint must echo the challenge to be verified.{% if hook.verified_at %} Last verified {{ when(hook.verified_at) }}.{% endif %}</p>
+  <form method="post" action="{{ url_for('integrations.webhook', webhook_id=hook.id) }}/verify" class="form-stack">{{ csrf() }}
+    <label>Endpoint URL<input name="url" type="url" value="{{ hook.url }}" required></label>
+    <button class="btn btn-primary" type="submit">Verify endpoint</button>
+  </form>
+</section>
+{% endif %}
+{{ panels('webhooks.detail', hook=hook, tab=tab) }}
+{% endblock %}

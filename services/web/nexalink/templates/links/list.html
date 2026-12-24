@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, empty, host, when with context %}
+{% block title %}Links{% endblock %}
+{% block content %}
+{% set add %}{% if has_role('owner', 'admin', 'member') %}<a class="btn btn-primary" href="{{ url_for('links.new') }}">Add link</a>{% endif %}{% endset %}
+{{ page_header('Links', 'Everything your team saved', add) }}
+<form class="filters" method="get">
+  <select name="collection" data-autosubmit aria-label="Collection"><option value="">All collections</option>{% for c in collections %}<option value="{{ c.id }}" {% if coll == c.id %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+  <input type="search" name="q" value="{{ q }}" placeholder="Filter by title or address" aria-label="Filter">
+  <button class="btn" type="submit">Filter</button>
+</form>
+{% if links %}
+<div class="cards">
+{% for l in links %}
+  <a class="card link-card" href="{{ url_for('links.detail', link_id=l.id) }}">
+    <div class="thumb" aria-hidden="true">{{ (l.site_name or host(l.url))[:1]|upper }}</div>
+    <div><strong>{{ l.title or l.url }}</strong><p class="muted small clamp">{{ l.description }}</p><span class="small muted">{{ l.site_name or host(l.url) }}{% if l.collection_name %} · {{ l.collection_name }}{% endif %} · {{ when(l.created_at) }}</span></div>
+  </a>
+{% endfor %}
+</div>
+{% else %}{{ empty('No links match', 'Add a link or change the filter.') }}{% endif %}
+{% endblock %}

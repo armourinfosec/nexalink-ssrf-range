@@ -1,0 +1,3851 @@
+{
+ "imports": [
+  {
+   "id": 1,
+   "workspace_id": 1,
+   "kind": "csv",
+   "name": "Customer contacts",
+   "source_url": "http://files.partnerdrive.example/exports/contacts.csv",
+   "status": "completed",
+   "row_count": 60,
+   "created_by": 1,
+   "created_at": "2026-09-22T09:00:00Z"
+  },
+  {
+   "id": 2,
+   "workspace_id": 1,
+   "kind": "json",
+   "name": "Saved links from the old wiki",
+   "source_url": "http://files.partnerdrive.example/exports/links.json",
+   "status": "completed",
+   "row_count": 40,
+   "created_by": 1,
+   "created_at": "2026-09-29T09:00:00Z"
+  },
+  {
+   "id": 3,
+   "workspace_id": 1,
+   "kind": "ics",
+   "name": "Dock schedule",
+   "source_url": "http://files.partnerdrive.example/calendars/docks.ics",
+   "status": "completed",
+   "row_count": 30,
+   "created_by": 1,
+   "created_at": "2026-10-06T09:00:00Z"
+  },
+  {
+   "id": 4,
+   "workspace_id": 1,
+   "kind": "csv",
+   "name": "Approved suppliers",
+   "source_url": "http://files.partnerdrive.example/exports/suppliers.csv",
+   "status": "completed",
+   "row_count": 50,
+   "created_by": 1,
+   "created_at": "2026-10-13T09:00:00Z"
+  },
+  {
+   "id": 5,
+   "workspace_id": 1,
+   "kind": "json",
+   "name": "Open shipments",
+   "source_url": "http://hooks.acmecrm.example/api/v3/shipments.json",
+   "status": "completed",
+   "row_count": 45,
+   "created_by": 1,
+   "created_at": "2026-10-20T09:00:00Z"
+  },
+  {
+   "id": 6,
+   "workspace_id": 2,
+   "kind": "csv",
+   "name": "Panel respondents",
+   "source_url": "http://files.partnerdrive.example/exports/panel.csv",
+   "status": "completed",
+   "row_count": 60,
+   "created_by": 5,
+   "created_at": "2026-10-27T09:00:00Z"
+  },
+  {
+   "id": 7,
+   "workspace_id": 2,
+   "kind": "json",
+   "name": "Research reading list",
+   "source_url": "http://files.partnerdrive.example/exports/reading.json",
+   "status": "completed",
+   "row_count": 50,
+   "created_by": 5,
+   "created_at": "2026-11-03T09:00:00Z"
+  },
+  {
+   "id": 8,
+   "workspace_id": 2,
+   "kind": "ics",
+   "name": "Client calendar",
+   "source_url": "http://files.partnerdrive.example/calendars/clients.ics",
+   "status": "completed",
+   "row_count": 25,
+   "created_by": 5,
+   "created_at": "2026-11-10T09:00:00Z"
+  },
+  {
+   "id": 9,
+   "workspace_id": 3,
+   "kind": "csv",
+   "name": "Studio clients",
+   "source_url": "http://files.partnerdrive.example/exports/studio.csv",
+   "status": "completed",
+   "row_count": 25,
+   "created_by": 12,
+   "created_at": "2026-11-17T09:00:00Z"
+  },
+  {
+   "id": 10,
+   "workspace_id": 3,
+   "kind": "json",
+   "name": "Mood board links",
+   "source_url": "http://files.partnerdrive.example/exports/moodboard.json",
+   "status": "completed",
+   "row_count": 15,
+   "created_by": 12,
+   "created_at": "2026-11-24T09:00:00Z"
+  }
+ ],
+ "import_rows": [
+  {
+   "id": 1,
+   "import_id": 1,
+   "data": {
+    "name": "Dev Morgan",
+    "email": "dev.morgan@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0808"
+   }
+  },
+  {
+   "id": 2,
+   "import_id": 1,
+   "data": {
+    "name": "Quinn Iqbal",
+    "email": "quinn.iqbal@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0660"
+   }
+  },
+  {
+   "id": 3,
+   "import_id": 1,
+   "data": {
+    "name": "Vik Price",
+    "email": "vik.price@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0501"
+   }
+  },
+  {
+   "id": 4,
+   "import_id": 1,
+   "data": {
+    "name": "Rhys Abbott",
+    "email": "rhys.abbott@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0542"
+   }
+  },
+  {
+   "id": 5,
+   "import_id": 1,
+   "data": {
+    "name": "Hamid Jones",
+    "email": "hamid.jones@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0757"
+   }
+  },
+  {
+   "id": 6,
+   "import_id": 1,
+   "data": {
+    "name": "Gwen Walsh",
+    "email": "gwen.walsh@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0985"
+   }
+  },
+  {
+   "id": 7,
+   "import_id": 1,
+   "data": {
+    "name": "Rhys Hughes",
+    "email": "rhys.hughes@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0723"
+   }
+  },
+  {
+   "id": 8,
+   "import_id": 1,
+   "data": {
+    "name": "Keira Evans",
+    "email": "keira.evans@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0735"
+   }
+  },
+  {
+   "id": 9,
+   "import_id": 1,
+   "data": {
+    "name": "Theo Price",
+    "email": "theo.price@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0518"
+   }
+  },
+  {
+   "id": 10,
+   "import_id": 1,
+   "data": {
+    "name": "Elif Khan",
+    "email": "elif.khan@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0522"
+   }
+  },
+  {
+   "id": 11,
+   "import_id": 1,
+   "data": {
+    "name": "Hamid Foster",
+    "email": "hamid.foster@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0664"
+   }
+  },
+  {
+   "id": 12,
+   "import_id": 1,
+   "data": {
+    "name": "Mira Chowdhury",
+    "email": "mira.chowdhury@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0559"
+   }
+  },
+  {
+   "id": 13,
+   "import_id": 1,
+   "data": {
+    "name": "Gwen Chowdhury",
+    "email": "gwen.chowdhury@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0517"
+   }
+  },
+  {
+   "id": 14,
+   "import_id": 1,
+   "data": {
+    "name": "Wren Foster",
+    "email": "wren.foster@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0827"
+   }
+  },
+  {
+   "id": 15,
+   "import_id": 1,
+   "data": {
+    "name": "Vik Shaw",
+    "email": "vik.shaw@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0745"
+   }
+  },
+  {
+   "id": 16,
+   "import_id": 1,
+   "data": {
+    "name": "Sana Novak",
+    "email": "sana.novak@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0594"
+   }
+  },
+  {
+   "id": 17,
+   "import_id": 1,
+   "data": {
+    "name": "Wren Iqbal",
+    "email": "wren.iqbal@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0751"
+   }
+  },
+  {
+   "id": 18,
+   "import_id": 1,
+   "data": {
+    "name": "Yusuf Griffiths",
+    "email": "yusuf.griffiths@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0686"
+   }
+  },
+  {
+   "id": 19,
+   "import_id": 1,
+   "data": {
+    "name": "Elif Abbott",
+    "email": "elif.abbott@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0814"
+   }
+  },
+  {
+   "id": 20,
+   "import_id": 1,
+   "data": {
+    "name": "Quinn Iqbal",
+    "email": "quinn.iqbal@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0667"
+   }
+  },
+  {
+   "id": 21,
+   "import_id": 1,
+   "data": {
+    "name": "Pavel Patel",
+    "email": "pavel.patel@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0660"
+   }
+  },
+  {
+   "id": 22,
+   "import_id": 1,
+   "data": {
+    "name": "Isla Iqbal",
+    "email": "isla.iqbal@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0571"
+   }
+  },
+  {
+   "id": 23,
+   "import_id": 1,
+   "data": {
+    "name": "Aisha Young",
+    "email": "aisha.young@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0766"
+   }
+  },
+  {
+   "id": 24,
+   "import_id": 1,
+   "data": {
+    "name": "Wren Chowdhury",
+    "email": "wren.chowdhury@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0842"
+   }
+  },
+  {
+   "id": 25,
+   "import_id": 1,
+   "data": {
+    "name": "Luca Griffiths",
+    "email": "luca.griffiths@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0651"
+   }
+  },
+  {
+   "id": 26,
+   "import_id": 1,
+   "data": {
+    "name": "Keira Davies",
+    "email": "keira.davies@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0595"
+   }
+  },
+  {
+   "id": 27,
+   "import_id": 1,
+   "data": {
+    "name": "Zara Reid",
+    "email": "zara.reid@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0773"
+   }
+  },
+  {
+   "id": 28,
+   "import_id": 1,
+   "data": {
+    "name": "Zara Abbott",
+    "email": "zara.abbott@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0918"
+   }
+  },
+  {
+   "id": 29,
+   "import_id": 1,
+   "data": {
+    "name": "Carys Thomas",
+    "email": "carys.thomas@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0805"
+   }
+  },
+  {
+   "id": 30,
+   "import_id": 1,
+   "data": {
+    "name": "Wren Patel",
+    "email": "wren.patel@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0535"
+   }
+  },
+  {
+   "id": 31,
+   "import_id": 1,
+   "data": {
+    "name": "Yusuf Morgan",
+    "email": "yusuf.morgan@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0677"
+   }
+  },
+  {
+   "id": 32,
+   "import_id": 1,
+   "data": {
+    "name": "Ben Iqbal",
+    "email": "ben.iqbal@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0677"
+   }
+  },
+  {
+   "id": 33,
+   "import_id": 1,
+   "data": {
+    "name": "Yusuf Shaw",
+    "email": "yusuf.shaw@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0719"
+   }
+  },
+  {
+   "id": 34,
+   "import_id": 1,
+   "data": {
+    "name": "Rhys Iqbal",
+    "email": "rhys.iqbal@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0664"
+   }
+  },
+  {
+   "id": 35,
+   "import_id": 1,
+   "data": {
+    "name": "Zara Shaw",
+    "email": "zara.shaw@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0610"
+   }
+  },
+  {
+   "id": 36,
+   "import_id": 1,
+   "data": {
+    "name": "Dev Young",
+    "email": "dev.young@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0651"
+   }
+  },
+  {
+   "id": 37,
+   "import_id": 1,
+   "data": {
+    "name": "Pavel Walsh",
+    "email": "pavel.walsh@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0827"
+   }
+  },
+  {
+   "id": 38,
+   "import_id": 1,
+   "data": {
+    "name": "Quinn Price",
+    "email": "quinn.price@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0789"
+   }
+  },
+  {
+   "id": 39,
+   "import_id": 1,
+   "data": {
+    "name": "Niall Owen",
+    "email": "niall.owen@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0867"
+   }
+  },
+  {
+   "id": 40,
+   "import_id": 1,
+   "data": {
+    "name": "Pavel Khan",
+    "email": "pavel.khan@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0578"
+   }
+  },
+  {
+   "id": 41,
+   "import_id": 1,
+   "data": {
+    "name": "Carys Morgan",
+    "email": "carys.morgan@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0822"
+   }
+  },
+  {
+   "id": 42,
+   "import_id": 1,
+   "data": {
+    "name": "Vik Novak",
+    "email": "vik.novak@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0555"
+   }
+  },
+  {
+   "id": 43,
+   "import_id": 1,
+   "data": {
+    "name": "Wren Khan",
+    "email": "wren.khan@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0613"
+   }
+  },
+  {
+   "id": 44,
+   "import_id": 1,
+   "data": {
+    "name": "Wren Jones",
+    "email": "wren.jones@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0608"
+   }
+  },
+  {
+   "id": 45,
+   "import_id": 1,
+   "data": {
+    "name": "Dev Patel",
+    "email": "dev.patel@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0900"
+   }
+  },
+  {
+   "id": 46,
+   "import_id": 1,
+   "data": {
+    "name": "Ben Griffiths",
+    "email": "ben.griffiths@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0591"
+   }
+  },
+  {
+   "id": 47,
+   "import_id": 1,
+   "data": {
+    "name": "Niall Thomas",
+    "email": "niall.thomas@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0896"
+   }
+  },
+  {
+   "id": 48,
+   "import_id": 1,
+   "data": {
+    "name": "Carys Griffiths",
+    "email": "carys.griffiths@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0986"
+   }
+  },
+  {
+   "id": 49,
+   "import_id": 1,
+   "data": {
+    "name": "Pavel Hughes",
+    "email": "pavel.hughes@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0935"
+   }
+  },
+  {
+   "id": 50,
+   "import_id": 1,
+   "data": {
+    "name": "Niall Jones",
+    "email": "niall.jones@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0534"
+   }
+  },
+  {
+   "id": 51,
+   "import_id": 1,
+   "data": {
+    "name": "Luca Griffiths",
+    "email": "luca.griffiths@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0980"
+   }
+  },
+  {
+   "id": 52,
+   "import_id": 1,
+   "data": {
+    "name": "Rhys Owen",
+    "email": "rhys.owen@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0916"
+   }
+  },
+  {
+   "id": 53,
+   "import_id": 1,
+   "data": {
+    "name": "Luca Davies",
+    "email": "luca.davies@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0608"
+   }
+  },
+  {
+   "id": 54,
+   "import_id": 1,
+   "data": {
+    "name": "Keira Evans",
+    "email": "keira.evans@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0636"
+   }
+  },
+  {
+   "id": 55,
+   "import_id": 1,
+   "data": {
+    "name": "Zara Evans",
+    "email": "zara.evans@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0870"
+   }
+  },
+  {
+   "id": 56,
+   "import_id": 1,
+   "data": {
+    "name": "Uma Owen",
+    "email": "uma.owen@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0792"
+   }
+  },
+  {
+   "id": 57,
+   "import_id": 1,
+   "data": {
+    "name": "Quinn Evans",
+    "email": "quinn.evans@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0808"
+   }
+  },
+  {
+   "id": 58,
+   "import_id": 1,
+   "data": {
+    "name": "Sana Evans",
+    "email": "sana.evans@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0593"
+   }
+  },
+  {
+   "id": 59,
+   "import_id": 1,
+   "data": {
+    "name": "Luca Walsh",
+    "email": "luca.walsh@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0890"
+   }
+  },
+  {
+   "id": 60,
+   "import_id": 1,
+   "data": {
+    "name": "Isla Shaw",
+    "email": "isla.shaw@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0888"
+   }
+  },
+  {
+   "id": 61,
+   "import_id": 2,
+   "data": {
+    "title": "Weekly client onboarding analysis",
+    "url": "http://www.northwind-news.example/2026/11/client-onboarding"
+   }
+  },
+  {
+   "id": 62,
+   "import_id": 2,
+   "data": {
+    "title": "Early warehouse automation guide",
+    "url": "http://www.northwind-news.example/2026/07/warehouse-automation"
+   }
+  },
+  {
+   "id": 63,
+   "import_id": 2,
+   "data": {
+    "title": "Coastal supplier audits report",
+    "url": "http://www.northwind-news.example/2026/12/supplier-audits"
+   }
+  },
+  {
+   "id": 64,
+   "import_id": 2,
+   "data": {
+    "title": "Weekly freight rates survey",
+    "url": "http://www.northwind-news.example/2026/02/freight-rates"
+   }
+  },
+  {
+   "id": 65,
+   "import_id": 2,
+   "data": {
+    "title": "Regional customs filings forecast",
+    "url": "http://www.northwind-news.example/2026/06/customs-filings"
+   }
+  },
+  {
+   "id": 66,
+   "import_id": 2,
+   "data": {
+    "title": "Annual rail freight guide",
+    "url": "http://www.northwind-news.example/2026/12/rail-freight"
+   }
+  },
+  {
+   "id": 67,
+   "import_id": 2,
+   "data": {
+    "title": "Weekly studio pricing survey",
+    "url": "http://www.northwind-news.example/2026/06/studio-pricing"
+   }
+  },
+  {
+   "id": 68,
+   "import_id": 2,
+   "data": {
+    "title": "Weekly data pipelines guide",
+    "url": "http://www.northwind-news.example/2026/03/data-pipelines"
+   }
+  },
+  {
+   "id": 69,
+   "import_id": 2,
+   "data": {
+    "title": "Northern carrier contracts survey",
+    "url": "http://www.northwind-news.example/2026/01/carrier-contracts"
+   }
+  },
+  {
+   "id": 70,
+   "import_id": 2,
+   "data": {
+    "title": "Quarterly brand refresh outlook",
+    "url": "http://www.northwind-news.example/2026/11/brand-refresh"
+   }
+  },
+  {
+   "id": 71,
+   "import_id": 2,
+   "data": {
+    "title": "Early port congestion report",
+    "url": "http://www.northwind-news.example/2026/03/port-congestion"
+   }
+  },
+  {
+   "id": 72,
+   "import_id": 2,
+   "data": {
+    "title": "Coastal inventory turns review",
+    "url": "http://www.northwind-news.example/2026/07/inventory-turns"
+   }
+  },
+  {
+   "id": 73,
+   "import_id": 2,
+   "data": {
+    "title": "Early demand planning checklist",
+    "url": "http://www.northwind-news.example/2026/12/demand-planning"
+   }
+  },
+  {
+   "id": 74,
+   "import_id": 2,
+   "data": {
+    "title": "Regional survey design guide",
+    "url": "http://www.northwind-news.example/2026/11/survey-design"
+   }
+  },
+  {
+   "id": 75,
+   "import_id": 2,
+   "data": {
+    "title": "Practical studio pricing survey",
+    "url": "http://www.northwind-news.example/2026/05/studio-pricing"
+   }
+  },
+  {
+   "id": 76,
+   "import_id": 2,
+   "data": {
+    "title": "Independent data pipelines outlook",
+    "url": "http://www.northwind-news.example/2026/06/data-pipelines"
+   }
+  },
+  {
+   "id": 77,
+   "import_id": 2,
+   "data": {
+    "title": "Annual cold chain capacity notes",
+    "url": "http://www.northwind-news.example/2026/09/cold-chain-capacity"
+   }
+  },
+  {
+   "id": 78,
+   "import_id": 2,
+   "data": {
+    "title": "Northern freight rates forecast",
+    "url": "http://www.northwind-news.example/2026/01/freight-rates"
+   }
+  },
+  {
+   "id": 79,
+   "import_id": 2,
+   "data": {
+    "title": "Revised data pipelines review",
+    "url": "http://www.northwind-news.example/2026/04/data-pipelines"
+   }
+  },
+  {
+   "id": 80,
+   "import_id": 2,
+   "data": {
+    "title": "Quarterly pricing models briefing",
+    "url": "http://www.northwind-news.example/2026/07/pricing-models"
+   }
+  },
+  {
+   "id": 81,
+   "import_id": 2,
+   "data": {
+    "title": "Practical client onboarding report",
+    "url": "http://www.northwind-news.example/2026/10/client-onboarding"
+   }
+  },
+  {
+   "id": 82,
+   "import_id": 2,
+   "data": {
+    "title": "Practical typography checklist",
+    "url": "http://www.northwind-news.example/2026/12/typography"
+   }
+  },
+  {
+   "id": 83,
+   "import_id": 2,
+   "data": {
+    "title": "Updated typography briefing",
+    "url": "http://www.northwind-news.example/2026/06/typography"
+   }
+  },
+  {
+   "id": 84,
+   "import_id": 2,
+   "data": {
+    "title": "Practical customer churn notes",
+    "url": "http://www.northwind-news.example/2026/10/customer-churn"
+   }
+  },
+  {
+   "id": 85,
+   "import_id": 2,
+   "data": {
+    "title": "Annual data pipelines review",
+    "url": "http://www.northwind-news.example/2026/07/data-pipelines"
+   }
+  },
+  {
+   "id": 86,
+   "import_id": 2,
+   "data": {
+    "title": "Independent market sizing report",
+    "url": "http://www.northwind-news.example/2026/10/market-sizing"
+   }
+  },
+  {
+   "id": 87,
+   "import_id": 2,
+   "data": {
+    "title": "Revised survey design checklist",
+    "url": "http://www.northwind-news.example/2026/03/survey-design"
+   }
+  },
+  {
+   "id": 88,
+   "import_id": 2,
+   "data": {
+    "title": "Practical fuel surcharges checklist",
+    "url": "http://www.northwind-news.example/2026/11/fuel-surcharges"
+   }
+  },
+  {
+   "id": 89,
+   "import_id": 2,
+   "data": {
+    "title": "Weekly warehouse automation outlook",
+    "url": "http://www.northwind-news.example/2026/12/warehouse-automation"
+   }
+  },
+  {
+   "id": 90,
+   "import_id": 2,
+   "data": {
+    "title": "Practical data pipelines briefing",
+    "url": "http://www.northwind-news.example/2026/05/data-pipelines"
+   }
+  },
+  {
+   "id": 91,
+   "import_id": 2,
+   "data": {
+    "title": "Midland client onboarding briefing",
+    "url": "http://www.northwind-news.example/2026/11/client-onboarding"
+   }
+  },
+  {
+   "id": 92,
+   "import_id": 2,
+   "data": {
+    "title": "Practical survey design forecast",
+    "url": "http://www.northwind-news.example/2026/12/survey-design"
+   }
+  },
+  {
+   "id": 93,
+   "import_id": 2,
+   "data": {
+    "title": "Weekly warehouse automation briefing",
+    "url": "http://www.northwind-news.example/2026/08/warehouse-automation"
+   }
+  },
+  {
+   "id": 94,
+   "import_id": 2,
+   "data": {
+    "title": "Revised typography outlook",
+    "url": "http://www.northwind-news.example/2026/10/typography"
+   }
+  },
+  {
+   "id": 95,
+   "import_id": 2,
+   "data": {
+    "title": "Independent freight rates outlook",
+    "url": "http://www.northwind-news.example/2026/12/freight-rates"
+   }
+  },
+  {
+   "id": 96,
+   "import_id": 2,
+   "data": {
+    "title": "Annual data pipelines outlook",
+    "url": "http://www.northwind-news.example/2026/07/data-pipelines"
+   }
+  },
+  {
+   "id": 97,
+   "import_id": 2,
+   "data": {
+    "title": "Updated port congestion checklist",
+    "url": "http://www.northwind-news.example/2026/06/port-congestion"
+   }
+  },
+  {
+   "id": 98,
+   "import_id": 2,
+   "data": {
+    "title": "Practical fleet electrification outlook",
+    "url": "http://www.northwind-news.example/2026/03/fleet-electrification"
+   }
+  },
+  {
+   "id": 99,
+   "import_id": 2,
+   "data": {
+    "title": "Early supplier audits guide",
+    "url": "http://www.northwind-news.example/2026/04/supplier-audits"
+   }
+  },
+  {
+   "id": 100,
+   "import_id": 2,
+   "data": {
+    "title": "Coastal cold chain capacity guide",
+    "url": "http://www.northwind-news.example/2026/01/cold-chain-capacity"
+   }
+  },
+  {
+   "id": 101,
+   "import_id": 3,
+   "data": {
+    "summary": "Kingswood Metals delivery window",
+    "start": "2027-01-10T11:00:00Z",
+    "location": "Dock 9"
+   }
+  },
+  {
+   "id": 102,
+   "import_id": 3,
+   "data": {
+    "summary": "Avonmouth Freight delivery window",
+    "start": "2027-01-02T14:00:00Z",
+    "location": "Dock 6"
+   }
+  },
+  {
+   "id": 103,
+   "import_id": 3,
+   "data": {
+    "summary": "Redland Foods delivery window",
+    "start": "2027-01-12T11:00:00Z",
+    "location": "Dock 1"
+   }
+  },
+  {
+   "id": 104,
+   "import_id": 3,
+   "data": {
+    "summary": "Brunel Packaging delivery window",
+    "start": "2027-01-11T13:00:00Z",
+    "location": "Dock 8"
+   }
+  },
+  {
+   "id": 105,
+   "import_id": 3,
+   "data": {
+    "summary": "Redland Foods delivery window",
+    "start": "2027-01-27T14:00:00Z",
+    "location": "Dock 5"
+   }
+  },
+  {
+   "id": 106,
+   "import_id": 3,
+   "data": {
+    "summary": "Bedminster Print delivery window",
+    "start": "2027-01-22T15:00:00Z",
+    "location": "Dock 5"
+   }
+  },
+  {
+   "id": 107,
+   "import_id": 3,
+   "data": {
+    "summary": "Bedminster Print delivery window",
+    "start": "2027-01-12T12:00:00Z",
+    "location": "Dock 9"
+   }
+  },
+  {
+   "id": 108,
+   "import_id": 3,
+   "data": {
+    "summary": "Brunel Packaging delivery window",
+    "start": "2027-01-22T08:00:00Z",
+    "location": "Dock 4"
+   }
+  },
+  {
+   "id": 109,
+   "import_id": 3,
+   "data": {
+    "summary": "Avonmouth Freight delivery window",
+    "start": "2027-01-13T13:00:00Z",
+    "location": "Dock 10"
+   }
+  },
+  {
+   "id": 110,
+   "import_id": 3,
+   "data": {
+    "summary": "Clifton Cold Store delivery window",
+    "start": "2027-01-10T09:00:00Z",
+    "location": "Dock 4"
+   }
+  },
+  {
+   "id": 111,
+   "import_id": 3,
+   "data": {
+    "summary": "Kingswood Metals delivery window",
+    "start": "2027-01-12T10:00:00Z",
+    "location": "Dock 12"
+   }
+  },
+  {
+   "id": 112,
+   "import_id": 3,
+   "data": {
+    "summary": "Portishead Marine delivery window",
+    "start": "2027-01-04T14:00:00Z",
+    "location": "Dock 8"
+   }
+  },
+  {
+   "id": 113,
+   "import_id": 3,
+   "data": {
+    "summary": "Hotwells Textiles delivery window",
+    "start": "2027-01-06T12:00:00Z",
+    "location": "Dock 8"
+   }
+  },
+  {
+   "id": 114,
+   "import_id": 3,
+   "data": {
+    "summary": "Bedminster Print delivery window",
+    "start": "2027-01-16T13:00:00Z",
+    "location": "Dock 6"
+   }
+  },
+  {
+   "id": 115,
+   "import_id": 3,
+   "data": {
+    "summary": "Portishead Marine delivery window",
+    "start": "2027-01-12T08:00:00Z",
+    "location": "Dock 1"
+   }
+  },
+  {
+   "id": 116,
+   "import_id": 3,
+   "data": {
+    "summary": "Hotwells Textiles delivery window",
+    "start": "2027-01-19T12:00:00Z",
+    "location": "Dock 1"
+   }
+  },
+  {
+   "id": 117,
+   "import_id": 3,
+   "data": {
+    "summary": "Bedminster Print delivery window",
+    "start": "2027-01-01T10:00:00Z",
+    "location": "Dock 2"
+   }
+  },
+  {
+   "id": 118,
+   "import_id": 3,
+   "data": {
+    "summary": "Portishead Marine delivery window",
+    "start": "2027-01-26T12:00:00Z",
+    "location": "Dock 12"
+   }
+  },
+  {
+   "id": 119,
+   "import_id": 3,
+   "data": {
+    "summary": "Portishead Marine delivery window",
+    "start": "2027-01-12T10:00:00Z",
+    "location": "Dock 11"
+   }
+  },
+  {
+   "id": 120,
+   "import_id": 3,
+   "data": {
+    "summary": "Brunel Packaging delivery window",
+    "start": "2027-01-09T08:00:00Z",
+    "location": "Dock 9"
+   }
+  },
+  {
+   "id": 121,
+   "import_id": 3,
+   "data": {
+    "summary": "Kingswood Metals delivery window",
+    "start": "2027-01-07T07:00:00Z",
+    "location": "Dock 7"
+   }
+  },
+  {
+   "id": 122,
+   "import_id": 3,
+   "data": {
+    "summary": "Redland Foods delivery window",
+    "start": "2027-01-11T09:00:00Z",
+    "location": "Dock 12"
+   }
+  },
+  {
+   "id": 123,
+   "import_id": 3,
+   "data": {
+    "summary": "Kingswood Metals delivery window",
+    "start": "2027-01-03T11:00:00Z",
+    "location": "Dock 6"
+   }
+  },
+  {
+   "id": 124,
+   "import_id": 3,
+   "data": {
+    "summary": "Avonmouth Freight delivery window",
+    "start": "2027-01-16T15:00:00Z",
+    "location": "Dock 4"
+   }
+  },
+  {
+   "id": 125,
+   "import_id": 3,
+   "data": {
+    "summary": "Clifton Cold Store delivery window",
+    "start": "2027-01-02T10:00:00Z",
+    "location": "Dock 2"
+   }
+  },
+  {
+   "id": 126,
+   "import_id": 3,
+   "data": {
+    "summary": "Severn Parcels delivery window",
+    "start": "2027-01-09T11:00:00Z",
+    "location": "Dock 5"
+   }
+  },
+  {
+   "id": 127,
+   "import_id": 3,
+   "data": {
+    "summary": "Brunel Packaging delivery window",
+    "start": "2027-01-10T11:00:00Z",
+    "location": "Dock 6"
+   }
+  },
+  {
+   "id": 128,
+   "import_id": 3,
+   "data": {
+    "summary": "Redland Foods delivery window",
+    "start": "2027-01-10T10:00:00Z",
+    "location": "Dock 9"
+   }
+  },
+  {
+   "id": 129,
+   "import_id": 3,
+   "data": {
+    "summary": "Avonmouth Freight delivery window",
+    "start": "2027-01-25T09:00:00Z",
+    "location": "Dock 7"
+   }
+  },
+  {
+   "id": 130,
+   "import_id": 3,
+   "data": {
+    "summary": "Avonmouth Freight delivery window",
+    "start": "2027-01-27T16:00:00Z",
+    "location": "Dock 7"
+   }
+  },
+  {
+   "id": 131,
+   "import_id": 4,
+   "data": {
+    "supplier": "Kingswood Metals",
+    "contact": "Hamid Hughes",
+    "rating": "B",
+    "audit_due": "2027-01-10"
+   }
+  },
+  {
+   "id": 132,
+   "import_id": 4,
+   "data": {
+    "supplier": "Clifton Cold Store",
+    "contact": "Quinn Davies",
+    "rating": "C",
+    "audit_due": "2027-06-03"
+   }
+  },
+  {
+   "id": 133,
+   "import_id": 4,
+   "data": {
+    "supplier": "Portishead Marine",
+    "contact": "Rhys Price",
+    "rating": "B",
+    "audit_due": "2027-02-14"
+   }
+  },
+  {
+   "id": 134,
+   "import_id": 4,
+   "data": {
+    "supplier": "Portishead Marine",
+    "contact": "Theo Iqbal",
+    "rating": "C",
+    "audit_due": "2027-02-28"
+   }
+  },
+  {
+   "id": 135,
+   "import_id": 4,
+   "data": {
+    "supplier": "Redland Foods",
+    "contact": "Dev Price",
+    "rating": "A",
+    "audit_due": "2027-03-25"
+   }
+  },
+  {
+   "id": 136,
+   "import_id": 4,
+   "data": {
+    "supplier": "Portishead Marine",
+    "contact": "Wren Barker",
+    "rating": "A",
+    "audit_due": "2027-04-09"
+   }
+  },
+  {
+   "id": 137,
+   "import_id": 4,
+   "data": {
+    "supplier": "Kingswood Metals",
+    "contact": "Wren Young",
+    "rating": "A",
+    "audit_due": "2027-05-18"
+   }
+  },
+  {
+   "id": 138,
+   "import_id": 4,
+   "data": {
+    "supplier": "Clifton Cold Store",
+    "contact": "Pavel Khan",
+    "rating": "C",
+    "audit_due": "2027-07-18"
+   }
+  },
+  {
+   "id": 139,
+   "import_id": 4,
+   "data": {
+    "supplier": "Filton Components",
+    "contact": "Hamid Abbott",
+    "rating": "C",
+    "audit_due": "2027-02-06"
+   }
+  },
+  {
+   "id": 140,
+   "import_id": 4,
+   "data": {
+    "supplier": "Brunel Packaging",
+    "contact": "Jack Evans",
+    "rating": "A",
+    "audit_due": "2027-09-03"
+   }
+  },
+  {
+   "id": 141,
+   "import_id": 4,
+   "data": {
+    "supplier": "Avonmouth Freight",
+    "contact": "Mira Foster",
+    "rating": "C",
+    "audit_due": "2027-02-17"
+   }
+  },
+  {
+   "id": 142,
+   "import_id": 4,
+   "data": {
+    "supplier": "Redland Foods",
+    "contact": "Finn Abbott",
+    "rating": "A",
+    "audit_due": "2027-05-13"
+   }
+  },
+  {
+   "id": 143,
+   "import_id": 4,
+   "data": {
+    "supplier": "Avonmouth Freight",
+    "contact": "Finn Abbott",
+    "rating": "A",
+    "audit_due": "2027-01-06"
+   }
+  },
+  {
+   "id": 144,
+   "import_id": 4,
+   "data": {
+    "supplier": "Bedminster Print",
+    "contact": "Hamid Khan",
+    "rating": "B",
+    "audit_due": "2027-03-10"
+   }
+  },
+  {
+   "id": 145,
+   "import_id": 4,
+   "data": {
+    "supplier": "Bedminster Print",
+    "contact": "Quinn Shaw",
+    "rating": "C",
+    "audit_due": "2027-09-08"
+   }
+  },
+  {
+   "id": 146,
+   "import_id": 4,
+   "data": {
+    "supplier": "Hotwells Textiles",
+    "contact": "Pavel Abbott",
+    "rating": "A",
+    "audit_due": "2027-03-28"
+   }
+  },
+  {
+   "id": 147,
+   "import_id": 4,
+   "data": {
+    "supplier": "Avonmouth Freight",
+    "contact": "Theo Foster",
+    "rating": "C",
+    "audit_due": "2027-07-23"
+   }
+  },
+  {
+   "id": 148,
+   "import_id": 4,
+   "data": {
+    "supplier": "Brunel Packaging",
+    "contact": "Uma Novak",
+    "rating": "A",
+    "audit_due": "2027-04-19"
+   }
+  },
+  {
+   "id": 149,
+   "import_id": 4,
+   "data": {
+    "supplier": "Hotwells Textiles",
+    "contact": "Uma Davies",
+    "rating": "C",
+    "audit_due": "2027-03-02"
+   }
+  },
+  {
+   "id": 150,
+   "import_id": 4,
+   "data": {
+    "supplier": "Bedminster Print",
+    "contact": "Rhys Foster",
+    "rating": "B",
+    "audit_due": "2027-03-04"
+   }
+  },
+  {
+   "id": 151,
+   "import_id": 4,
+   "data": {
+    "supplier": "Filton Components",
+    "contact": "Theo Iqbal",
+    "rating": "A",
+    "audit_due": "2027-01-02"
+   }
+  },
+  {
+   "id": 152,
+   "import_id": 4,
+   "data": {
+    "supplier": "Portishead Marine",
+    "contact": "Ben Walsh",
+    "rating": "B",
+    "audit_due": "2027-07-01"
+   }
+  },
+  {
+   "id": 153,
+   "import_id": 4,
+   "data": {
+    "supplier": "Severn Parcels",
+    "contact": "Theo Lewis",
+    "rating": "A",
+    "audit_due": "2027-04-03"
+   }
+  },
+  {
+   "id": 154,
+   "import_id": 4,
+   "data": {
+    "supplier": "Clifton Cold Store",
+    "contact": "Vik Davies",
+    "rating": "A",
+    "audit_due": "2027-01-28"
+   }
+  },
+  {
+   "id": 155,
+   "import_id": 4,
+   "data": {
+    "supplier": "Brunel Packaging",
+    "contact": "Theo Chowdhury",
+    "rating": "A",
+    "audit_due": "2027-06-23"
+   }
+  },
+  {
+   "id": 156,
+   "import_id": 4,
+   "data": {
+    "supplier": "Kingswood Metals",
+    "contact": "Rhys Patel",
+    "rating": "A",
+    "audit_due": "2027-09-16"
+   }
+  },
+  {
+   "id": 157,
+   "import_id": 4,
+   "data": {
+    "supplier": "Clifton Cold Store",
+    "contact": "Elif Owen",
+    "rating": "C",
+    "audit_due": "2027-03-01"
+   }
+  },
+  {
+   "id": 158,
+   "import_id": 4,
+   "data": {
+    "supplier": "Brunel Packaging",
+    "contact": "Orla Young",
+    "rating": "A",
+    "audit_due": "2027-07-05"
+   }
+  },
+  {
+   "id": 159,
+   "import_id": 4,
+   "data": {
+    "supplier": "Brunel Packaging",
+    "contact": "Vik Reid",
+    "rating": "B",
+    "audit_due": "2027-07-13"
+   }
+  },
+  {
+   "id": 160,
+   "import_id": 4,
+   "data": {
+    "supplier": "Portishead Marine",
+    "contact": "Orla Davies",
+    "rating": "A",
+    "audit_due": "2027-04-05"
+   }
+  },
+  {
+   "id": 161,
+   "import_id": 4,
+   "data": {
+    "supplier": "Severn Parcels",
+    "contact": "Orla Price",
+    "rating": "B",
+    "audit_due": "2027-03-27"
+   }
+  },
+  {
+   "id": 162,
+   "import_id": 4,
+   "data": {
+    "supplier": "Redland Foods",
+    "contact": "Wren Thomas",
+    "rating": "A",
+    "audit_due": "2027-04-24"
+   }
+  },
+  {
+   "id": 163,
+   "import_id": 4,
+   "data": {
+    "supplier": "Clifton Cold Store",
+    "contact": "Theo Iqbal",
+    "rating": "A",
+    "audit_due": "2027-02-15"
+   }
+  },
+  {
+   "id": 164,
+   "import_id": 4,
+   "data": {
+    "supplier": "Hotwells Textiles",
+    "contact": "Keira Jones",
+    "rating": "B",
+    "audit_due": "2027-06-15"
+   }
+  },
+  {
+   "id": 165,
+   "import_id": 4,
+   "data": {
+    "supplier": "Hotwells Textiles",
+    "contact": "Ben Evans",
+    "rating": "C",
+    "audit_due": "2027-07-02"
+   }
+  },
+  {
+   "id": 166,
+   "import_id": 4,
+   "data": {
+    "supplier": "Hotwells Textiles",
+    "contact": "Elif Griffiths",
+    "rating": "C",
+    "audit_due": "2027-06-23"
+   }
+  },
+  {
+   "id": 167,
+   "import_id": 4,
+   "data": {
+    "supplier": "Severn Parcels",
+    "contact": "Mira Abbott",
+    "rating": "A",
+    "audit_due": "2027-02-19"
+   }
+  },
+  {
+   "id": 168,
+   "import_id": 4,
+   "data": {
+    "supplier": "Brunel Packaging",
+    "contact": "Luca Davies",
+    "rating": "B",
+    "audit_due": "2027-07-14"
+   }
+  },
+  {
+   "id": 169,
+   "import_id": 4,
+   "data": {
+    "supplier": "Severn Parcels",
+    "contact": "Yusuf Thomas",
+    "rating": "B",
+    "audit_due": "2027-03-18"
+   }
+  },
+  {
+   "id": 170,
+   "import_id": 4,
+   "data": {
+    "supplier": "Clifton Cold Store",
+    "contact": "Yusuf Walsh",
+    "rating": "C",
+    "audit_due": "2027-02-08"
+   }
+  },
+  {
+   "id": 171,
+   "import_id": 4,
+   "data": {
+    "supplier": "Avonmouth Freight",
+    "contact": "Jack Shaw",
+    "rating": "A",
+    "audit_due": "2027-01-07"
+   }
+  },
+  {
+   "id": 172,
+   "import_id": 4,
+   "data": {
+    "supplier": "Hotwells Textiles",
+    "contact": "Isla Davies",
+    "rating": "B",
+    "audit_due": "2027-02-05"
+   }
+  },
+  {
+   "id": 173,
+   "import_id": 4,
+   "data": {
+    "supplier": "Kingswood Metals",
+    "contact": "Jack Novak",
+    "rating": "A",
+    "audit_due": "2027-01-01"
+   }
+  },
+  {
+   "id": 174,
+   "import_id": 4,
+   "data": {
+    "supplier": "Avonmouth Freight",
+    "contact": "Niall Jones",
+    "rating": "A",
+    "audit_due": "2027-02-25"
+   }
+  },
+  {
+   "id": 175,
+   "import_id": 4,
+   "data": {
+    "supplier": "Severn Parcels",
+    "contact": "Mira Young",
+    "rating": "A",
+    "audit_due": "2027-06-01"
+   }
+  },
+  {
+   "id": 176,
+   "import_id": 4,
+   "data": {
+    "supplier": "Severn Parcels",
+    "contact": "Finn Novak",
+    "rating": "A",
+    "audit_due": "2027-03-26"
+   }
+  },
+  {
+   "id": 177,
+   "import_id": 4,
+   "data": {
+    "supplier": "Avonmouth Freight",
+    "contact": "Luca Khan",
+    "rating": "C",
+    "audit_due": "2027-09-13"
+   }
+  },
+  {
+   "id": 178,
+   "import_id": 4,
+   "data": {
+    "supplier": "Severn Parcels",
+    "contact": "Dev Reid",
+    "rating": "C",
+    "audit_due": "2027-07-18"
+   }
+  },
+  {
+   "id": 179,
+   "import_id": 4,
+   "data": {
+    "supplier": "Bedminster Print",
+    "contact": "Niall Shaw",
+    "rating": "A",
+    "audit_due": "2027-01-27"
+   }
+  },
+  {
+   "id": 180,
+   "import_id": 4,
+   "data": {
+    "supplier": "Avonmouth Freight",
+    "contact": "Uma Barker",
+    "rating": "C",
+    "audit_due": "2027-08-01"
+   }
+  },
+  {
+   "id": 181,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-38558",
+    "customer": "Bedminster Print",
+    "pallets": 22,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 182,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-43131",
+    "customer": "Portishead Marine",
+    "pallets": 18,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 183,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-76002",
+    "customer": "Kingswood Metals",
+    "pallets": 12,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 184,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-47843",
+    "customer": "Bedminster Print",
+    "pallets": 4,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 185,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-67482",
+    "customer": "Avonmouth Freight",
+    "pallets": 12,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 186,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-94873",
+    "customer": "Bedminster Print",
+    "pallets": 16,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 187,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-70728",
+    "customer": "Portishead Marine",
+    "pallets": 16,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 188,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-52561",
+    "customer": "Brunel Packaging",
+    "pallets": 7,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 189,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-82626",
+    "customer": "Redland Foods",
+    "pallets": 1,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 190,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-60056",
+    "customer": "Bedminster Print",
+    "pallets": 19,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 191,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-75610",
+    "customer": "Brunel Packaging",
+    "pallets": 13,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 192,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-83772",
+    "customer": "Brunel Packaging",
+    "pallets": 24,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 193,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-76714",
+    "customer": "Severn Parcels",
+    "pallets": 25,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 194,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-87865",
+    "customer": "Hotwells Textiles",
+    "pallets": 20,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 195,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-41044",
+    "customer": "Brunel Packaging",
+    "pallets": 5,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 196,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-77817",
+    "customer": "Brunel Packaging",
+    "pallets": 26,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 197,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-93650",
+    "customer": "Filton Components",
+    "pallets": 9,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 198,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-58919",
+    "customer": "Kingswood Metals",
+    "pallets": 16,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 199,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-17923",
+    "customer": "Hotwells Textiles",
+    "pallets": 16,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 200,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-66468",
+    "customer": "Kingswood Metals",
+    "pallets": 17,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 201,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-69118",
+    "customer": "Filton Components",
+    "pallets": 24,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 202,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-95024",
+    "customer": "Bedminster Print",
+    "pallets": 10,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 203,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-86573",
+    "customer": "Hotwells Textiles",
+    "pallets": 9,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 204,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-33691",
+    "customer": "Hotwells Textiles",
+    "pallets": 12,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 205,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-80319",
+    "customer": "Avonmouth Freight",
+    "pallets": 5,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 206,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-89372",
+    "customer": "Kingswood Metals",
+    "pallets": 13,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 207,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-97692",
+    "customer": "Clifton Cold Store",
+    "pallets": 24,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 208,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-79552",
+    "customer": "Severn Parcels",
+    "pallets": 10,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 209,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-64772",
+    "customer": "Kingswood Metals",
+    "pallets": 8,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 210,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-54840",
+    "customer": "Avonmouth Freight",
+    "pallets": 17,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 211,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-92652",
+    "customer": "Portishead Marine",
+    "pallets": 4,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 212,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-94373",
+    "customer": "Redland Foods",
+    "pallets": 12,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 213,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-22111",
+    "customer": "Redland Foods",
+    "pallets": 17,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 214,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-46676",
+    "customer": "Bedminster Print",
+    "pallets": 14,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 215,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-48405",
+    "customer": "Hotwells Textiles",
+    "pallets": 23,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 216,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-93569",
+    "customer": "Brunel Packaging",
+    "pallets": 21,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 217,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-83230",
+    "customer": "Severn Parcels",
+    "pallets": 25,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 218,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-99719",
+    "customer": "Filton Components",
+    "pallets": 8,
+    "status": "delivered"
+   }
+  },
+  {
+   "id": 219,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-56284",
+    "customer": "Avonmouth Freight",
+    "pallets": 20,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 220,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-83746",
+    "customer": "Clifton Cold Store",
+    "pallets": 4,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 221,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-27700",
+    "customer": "Clifton Cold Store",
+    "pallets": 19,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 222,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-55077",
+    "customer": "Severn Parcels",
+    "pallets": 14,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 223,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-92702",
+    "customer": "Hotwells Textiles",
+    "pallets": 18,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 224,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-20881",
+    "customer": "Hotwells Textiles",
+    "pallets": 23,
+    "status": "in transit"
+   }
+  },
+  {
+   "id": 225,
+   "import_id": 5,
+   "data": {
+    "reference": "SHP-44718",
+    "customer": "Severn Parcels",
+    "pallets": 5,
+    "status": "booked"
+   }
+  },
+  {
+   "id": 226,
+   "import_id": 6,
+   "data": {
+    "name": "Vik Chowdhury",
+    "email": "vik.chowdhury@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0629"
+   }
+  },
+  {
+   "id": 227,
+   "import_id": 6,
+   "data": {
+    "name": "Uma Walsh",
+    "email": "uma.walsh@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0938"
+   }
+  },
+  {
+   "id": 228,
+   "import_id": 6,
+   "data": {
+    "name": "Aisha Shaw",
+    "email": "aisha.shaw@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0582"
+   }
+  },
+  {
+   "id": 229,
+   "import_id": 6,
+   "data": {
+    "name": "Quinn Price",
+    "email": "quinn.price@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0795"
+   }
+  },
+  {
+   "id": 230,
+   "import_id": 6,
+   "data": {
+    "name": "Vik Chowdhury",
+    "email": "vik.chowdhury@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0762"
+   }
+  },
+  {
+   "id": 231,
+   "import_id": 6,
+   "data": {
+    "name": "Dev Novak",
+    "email": "dev.novak@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0986"
+   }
+  },
+  {
+   "id": 232,
+   "import_id": 6,
+   "data": {
+    "name": "Elif Thomas",
+    "email": "elif.thomas@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0577"
+   }
+  },
+  {
+   "id": 233,
+   "import_id": 6,
+   "data": {
+    "name": "Quinn Khan",
+    "email": "quinn.khan@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0896"
+   }
+  },
+  {
+   "id": 234,
+   "import_id": 6,
+   "data": {
+    "name": "Dev Barker",
+    "email": "dev.barker@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0801"
+   }
+  },
+  {
+   "id": 235,
+   "import_id": 6,
+   "data": {
+    "name": "Vik Foster",
+    "email": "vik.foster@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0990"
+   }
+  },
+  {
+   "id": 236,
+   "import_id": 6,
+   "data": {
+    "name": "Jack Lewis",
+    "email": "jack.lewis@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0536"
+   }
+  },
+  {
+   "id": 237,
+   "import_id": 6,
+   "data": {
+    "name": "Jack Griffiths",
+    "email": "jack.griffiths@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0510"
+   }
+  },
+  {
+   "id": 238,
+   "import_id": 6,
+   "data": {
+    "name": "Carys Foster",
+    "email": "carys.foster@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0774"
+   }
+  },
+  {
+   "id": 239,
+   "import_id": 6,
+   "data": {
+    "name": "Hamid Chowdhury",
+    "email": "hamid.chowdhury@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0546"
+   }
+  },
+  {
+   "id": 240,
+   "import_id": 6,
+   "data": {
+    "name": "Uma Young",
+    "email": "uma.young@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0841"
+   }
+  },
+  {
+   "id": 241,
+   "import_id": 6,
+   "data": {
+    "name": "Dev Walsh",
+    "email": "dev.walsh@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0689"
+   }
+  },
+  {
+   "id": 242,
+   "import_id": 6,
+   "data": {
+    "name": "Hamid Davies",
+    "email": "hamid.davies@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0883"
+   }
+  },
+  {
+   "id": 243,
+   "import_id": 6,
+   "data": {
+    "name": "Theo Iqbal",
+    "email": "theo.iqbal@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0699"
+   }
+  },
+  {
+   "id": 244,
+   "import_id": 6,
+   "data": {
+    "name": "Uma Lewis",
+    "email": "uma.lewis@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0802"
+   }
+  },
+  {
+   "id": 245,
+   "import_id": 6,
+   "data": {
+    "name": "Hamid Novak",
+    "email": "hamid.novak@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0944"
+   }
+  },
+  {
+   "id": 246,
+   "import_id": 6,
+   "data": {
+    "name": "Jack Barker",
+    "email": "jack.barker@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0985"
+   }
+  },
+  {
+   "id": 247,
+   "import_id": 6,
+   "data": {
+    "name": "Niall Evans",
+    "email": "niall.evans@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0735"
+   }
+  },
+  {
+   "id": 248,
+   "import_id": 6,
+   "data": {
+    "name": "Luca Lewis",
+    "email": "luca.lewis@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0528"
+   }
+  },
+  {
+   "id": 249,
+   "import_id": 6,
+   "data": {
+    "name": "Yusuf Hughes",
+    "email": "yusuf.hughes@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0617"
+   }
+  },
+  {
+   "id": 250,
+   "import_id": 6,
+   "data": {
+    "name": "Pavel Thomas",
+    "email": "pavel.thomas@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0715"
+   }
+  },
+  {
+   "id": 251,
+   "import_id": 6,
+   "data": {
+    "name": "Theo Morgan",
+    "email": "theo.morgan@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0895"
+   }
+  },
+  {
+   "id": 252,
+   "import_id": 6,
+   "data": {
+    "name": "Jack Hughes",
+    "email": "jack.hughes@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0860"
+   }
+  },
+  {
+   "id": 253,
+   "import_id": 6,
+   "data": {
+    "name": "Elif Lewis",
+    "email": "elif.lewis@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0589"
+   }
+  },
+  {
+   "id": 254,
+   "import_id": 6,
+   "data": {
+    "name": "Quinn Jones",
+    "email": "quinn.jones@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0557"
+   }
+  },
+  {
+   "id": 255,
+   "import_id": 6,
+   "data": {
+    "name": "Dev Iqbal",
+    "email": "dev.iqbal@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0789"
+   }
+  },
+  {
+   "id": 256,
+   "import_id": 6,
+   "data": {
+    "name": "Keira Jones",
+    "email": "keira.jones@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0907"
+   }
+  },
+  {
+   "id": 257,
+   "import_id": 6,
+   "data": {
+    "name": "Ben Hughes",
+    "email": "ben.hughes@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0561"
+   }
+  },
+  {
+   "id": 258,
+   "import_id": 6,
+   "data": {
+    "name": "Gwen Lewis",
+    "email": "gwen.lewis@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0552"
+   }
+  },
+  {
+   "id": 259,
+   "import_id": 6,
+   "data": {
+    "name": "Carys Shaw",
+    "email": "carys.shaw@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0834"
+   }
+  },
+  {
+   "id": 260,
+   "import_id": 6,
+   "data": {
+    "name": "Gwen Walsh",
+    "email": "gwen.walsh@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0744"
+   }
+  },
+  {
+   "id": 261,
+   "import_id": 6,
+   "data": {
+    "name": "Luca Griffiths",
+    "email": "luca.griffiths@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0709"
+   }
+  },
+  {
+   "id": 262,
+   "import_id": 6,
+   "data": {
+    "name": "Jack Hughes",
+    "email": "jack.hughes@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0925"
+   }
+  },
+  {
+   "id": 263,
+   "import_id": 6,
+   "data": {
+    "name": "Uma Reid",
+    "email": "uma.reid@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0694"
+   }
+  },
+  {
+   "id": 264,
+   "import_id": 6,
+   "data": {
+    "name": "Sana Thomas",
+    "email": "sana.thomas@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0791"
+   }
+  },
+  {
+   "id": 265,
+   "import_id": 6,
+   "data": {
+    "name": "Niall Patel",
+    "email": "niall.patel@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0620"
+   }
+  },
+  {
+   "id": 266,
+   "import_id": 6,
+   "data": {
+    "name": "Mira Evans",
+    "email": "mira.evans@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0706"
+   }
+  },
+  {
+   "id": 267,
+   "import_id": 6,
+   "data": {
+    "name": "Sana Iqbal",
+    "email": "sana.iqbal@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0543"
+   }
+  },
+  {
+   "id": 268,
+   "import_id": 6,
+   "data": {
+    "name": "Carys Shaw",
+    "email": "carys.shaw@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0873"
+   }
+  },
+  {
+   "id": 269,
+   "import_id": 6,
+   "data": {
+    "name": "Ben Owen",
+    "email": "ben.owen@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0923"
+   }
+  },
+  {
+   "id": 270,
+   "import_id": 6,
+   "data": {
+    "name": "Elif Lewis",
+    "email": "elif.lewis@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0686"
+   }
+  },
+  {
+   "id": 271,
+   "import_id": 6,
+   "data": {
+    "name": "Zara Davies",
+    "email": "zara.davies@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0646"
+   }
+  },
+  {
+   "id": 272,
+   "import_id": 6,
+   "data": {
+    "name": "Hamid Shaw",
+    "email": "hamid.shaw@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0664"
+   }
+  },
+  {
+   "id": 273,
+   "import_id": 6,
+   "data": {
+    "name": "Ben Foster",
+    "email": "ben.foster@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0534"
+   }
+  },
+  {
+   "id": 274,
+   "import_id": 6,
+   "data": {
+    "name": "Jack Novak",
+    "email": "jack.novak@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0901"
+   }
+  },
+  {
+   "id": 275,
+   "import_id": 6,
+   "data": {
+    "name": "Vik Davies",
+    "email": "vik.davies@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0858"
+   }
+  },
+  {
+   "id": 276,
+   "import_id": 6,
+   "data": {
+    "name": "Rhys Walsh",
+    "email": "rhys.walsh@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0862"
+   }
+  },
+  {
+   "id": 277,
+   "import_id": 6,
+   "data": {
+    "name": "Yusuf Iqbal",
+    "email": "yusuf.iqbal@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0776"
+   }
+  },
+  {
+   "id": 278,
+   "import_id": 6,
+   "data": {
+    "name": "Niall Reid",
+    "email": "niall.reid@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0558"
+   }
+  },
+  {
+   "id": 279,
+   "import_id": 6,
+   "data": {
+    "name": "Uma Shaw",
+    "email": "uma.shaw@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0602"
+   }
+  },
+  {
+   "id": 280,
+   "import_id": 6,
+   "data": {
+    "name": "Pavel Davies",
+    "email": "pavel.davies@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0946"
+   }
+  },
+  {
+   "id": 281,
+   "import_id": 6,
+   "data": {
+    "name": "Carys Walsh",
+    "email": "carys.walsh@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0768"
+   }
+  },
+  {
+   "id": 282,
+   "import_id": 6,
+   "data": {
+    "name": "Isla Foster",
+    "email": "isla.foster@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0544"
+   }
+  },
+  {
+   "id": 283,
+   "import_id": 6,
+   "data": {
+    "name": "Orla Lewis",
+    "email": "orla.lewis@filton-components.example",
+    "company": "Filton Components",
+    "phone": "+44 117 496 0696"
+   }
+  },
+  {
+   "id": 284,
+   "import_id": 6,
+   "data": {
+    "name": "Vik Shaw",
+    "email": "vik.shaw@bedminster-print.example",
+    "company": "Bedminster Print",
+    "phone": "+44 117 496 0718"
+   }
+  },
+  {
+   "id": 285,
+   "import_id": 6,
+   "data": {
+    "name": "Pavel Thomas",
+    "email": "pavel.thomas@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0943"
+   }
+  },
+  {
+   "id": 286,
+   "import_id": 7,
+   "data": {
+    "title": "Independent studio pricing notes",
+    "url": "http://www.northwind-news.example/2026/03/studio-pricing"
+   }
+  },
+  {
+   "id": 287,
+   "import_id": 7,
+   "data": {
+    "title": "Annual typography guide",
+    "url": "http://www.northwind-news.example/2026/08/typography"
+   }
+  },
+  {
+   "id": 288,
+   "import_id": 7,
+   "data": {
+    "title": "Early last-mile delivery briefing",
+    "url": "http://www.northwind-news.example/2026/02/last-mile-delivery"
+   }
+  },
+  {
+   "id": 289,
+   "import_id": 7,
+   "data": {
+    "title": "Weekly market sizing analysis",
+    "url": "http://www.northwind-news.example/2026/08/market-sizing"
+   }
+  },
+  {
+   "id": 290,
+   "import_id": 7,
+   "data": {
+    "title": "Early brand refresh briefing",
+    "url": "http://www.northwind-news.example/2026/07/brand-refresh"
+   }
+  },
+  {
+   "id": 291,
+   "import_id": 7,
+   "data": {
+    "title": "Quarterly cross-dock planning survey",
+    "url": "http://www.northwind-news.example/2026/06/cross-dock-planning"
+   }
+  },
+  {
+   "id": 292,
+   "import_id": 7,
+   "data": {
+    "title": "Revised pricing models survey",
+    "url": "http://www.northwind-news.example/2026/08/pricing-models"
+   }
+  },
+  {
+   "id": 293,
+   "import_id": 7,
+   "data": {
+    "title": "Early market sizing notes",
+    "url": "http://www.northwind-news.example/2026/09/market-sizing"
+   }
+  },
+  {
+   "id": 294,
+   "import_id": 7,
+   "data": {
+    "title": "Practical data pipelines forecast",
+    "url": "http://www.northwind-news.example/2026/07/data-pipelines"
+   }
+  },
+  {
+   "id": 295,
+   "import_id": 7,
+   "data": {
+    "title": "Midland rail freight notes",
+    "url": "http://www.northwind-news.example/2026/08/rail-freight"
+   }
+  },
+  {
+   "id": 296,
+   "import_id": 7,
+   "data": {
+    "title": "Practical fleet electrification guide",
+    "url": "http://www.northwind-news.example/2026/12/fleet-electrification"
+   }
+  },
+  {
+   "id": 297,
+   "import_id": 7,
+   "data": {
+    "title": "Early brand refresh forecast",
+    "url": "http://www.northwind-news.example/2026/02/brand-refresh"
+   }
+  },
+  {
+   "id": 298,
+   "import_id": 7,
+   "data": {
+    "title": "Regional port congestion guide",
+    "url": "http://www.northwind-news.example/2026/09/port-congestion"
+   }
+  },
+  {
+   "id": 299,
+   "import_id": 7,
+   "data": {
+    "title": "Revised survey design guide",
+    "url": "http://www.northwind-news.example/2026/05/survey-design"
+   }
+  },
+  {
+   "id": 300,
+   "import_id": 7,
+   "data": {
+    "title": "Practical client onboarding briefing",
+    "url": "http://www.northwind-news.example/2026/05/client-onboarding"
+   }
+  },
+  {
+   "id": 301,
+   "import_id": 7,
+   "data": {
+    "title": "Quarterly customer churn outlook",
+    "url": "http://www.northwind-news.example/2026/03/customer-churn"
+   }
+  },
+  {
+   "id": 302,
+   "import_id": 7,
+   "data": {
+    "title": "Early customs filings survey",
+    "url": "http://www.northwind-news.example/2026/08/customs-filings"
+   }
+  },
+  {
+   "id": 303,
+   "import_id": 7,
+   "data": {
+    "title": "Early last-mile delivery report",
+    "url": "http://www.northwind-news.example/2026/08/last-mile-delivery"
+   }
+  },
+  {
+   "id": 304,
+   "import_id": 7,
+   "data": {
+    "title": "Updated carrier contracts review",
+    "url": "http://www.northwind-news.example/2026/05/carrier-contracts"
+   }
+  },
+  {
+   "id": 305,
+   "import_id": 7,
+   "data": {
+    "title": "Annual fleet electrification report",
+    "url": "http://www.northwind-news.example/2026/06/fleet-electrification"
+   }
+  },
+  {
+   "id": 306,
+   "import_id": 7,
+   "data": {
+    "title": "Midland client onboarding report",
+    "url": "http://www.northwind-news.example/2026/08/client-onboarding"
+   }
+  },
+  {
+   "id": 307,
+   "import_id": 7,
+   "data": {
+    "title": "Midland customer churn review",
+    "url": "http://www.northwind-news.example/2026/06/customer-churn"
+   }
+  },
+  {
+   "id": 308,
+   "import_id": 7,
+   "data": {
+    "title": "Coastal warehouse automation report",
+    "url": "http://www.northwind-news.example/2026/09/warehouse-automation"
+   }
+  },
+  {
+   "id": 309,
+   "import_id": 7,
+   "data": {
+    "title": "Independent fleet electrification briefing",
+    "url": "http://www.northwind-news.example/2026/10/fleet-electrification"
+   }
+  },
+  {
+   "id": 310,
+   "import_id": 7,
+   "data": {
+    "title": "Revised rail freight briefing",
+    "url": "http://www.northwind-news.example/2026/06/rail-freight"
+   }
+  },
+  {
+   "id": 311,
+   "import_id": 7,
+   "data": {
+    "title": "Regional freight rates notes",
+    "url": "http://www.northwind-news.example/2026/09/freight-rates"
+   }
+  },
+  {
+   "id": 312,
+   "import_id": 7,
+   "data": {
+    "title": "Practical rail freight checklist",
+    "url": "http://www.northwind-news.example/2026/09/rail-freight"
+   }
+  },
+  {
+   "id": 313,
+   "import_id": 7,
+   "data": {
+    "title": "Midland fleet electrification guide",
+    "url": "http://www.northwind-news.example/2026/10/fleet-electrification"
+   }
+  },
+  {
+   "id": 314,
+   "import_id": 7,
+   "data": {
+    "title": "Quarterly cold chain capacity guide",
+    "url": "http://www.northwind-news.example/2026/07/cold-chain-capacity"
+   }
+  },
+  {
+   "id": 315,
+   "import_id": 7,
+   "data": {
+    "title": "Quarterly fuel surcharges checklist",
+    "url": "http://www.northwind-news.example/2026/06/fuel-surcharges"
+   }
+  },
+  {
+   "id": 316,
+   "import_id": 7,
+   "data": {
+    "title": "Practical client onboarding analysis",
+    "url": "http://www.northwind-news.example/2026/03/client-onboarding"
+   }
+  },
+  {
+   "id": 317,
+   "import_id": 7,
+   "data": {
+    "title": "Midland pricing models guide",
+    "url": "http://www.northwind-news.example/2026/01/pricing-models"
+   }
+  },
+  {
+   "id": 318,
+   "import_id": 7,
+   "data": {
+    "title": "Annual customer churn report",
+    "url": "http://www.northwind-news.example/2026/05/customer-churn"
+   }
+  },
+  {
+   "id": 319,
+   "import_id": 7,
+   "data": {
+    "title": "Coastal market sizing report",
+    "url": "http://www.northwind-news.example/2026/06/market-sizing"
+   }
+  },
+  {
+   "id": 320,
+   "import_id": 7,
+   "data": {
+    "title": "Northern studio pricing outlook",
+    "url": "http://www.northwind-news.example/2026/08/studio-pricing"
+   }
+  },
+  {
+   "id": 321,
+   "import_id": 7,
+   "data": {
+    "title": "Annual returns handling review",
+    "url": "http://www.northwind-news.example/2026/05/returns-handling"
+   }
+  },
+  {
+   "id": 322,
+   "import_id": 7,
+   "data": {
+    "title": "Coastal typography guide",
+    "url": "http://www.northwind-news.example/2026/09/typography"
+   }
+  },
+  {
+   "id": 323,
+   "import_id": 7,
+   "data": {
+    "title": "Annual rail freight review",
+    "url": "http://www.northwind-news.example/2026/01/rail-freight"
+   }
+  },
+  {
+   "id": 324,
+   "import_id": 7,
+   "data": {
+    "title": "Annual pricing models forecast",
+    "url": "http://www.northwind-news.example/2026/06/pricing-models"
+   }
+  },
+  {
+   "id": 325,
+   "import_id": 7,
+   "data": {
+    "title": "Coastal fleet electrification notes",
+    "url": "http://www.northwind-news.example/2026/11/fleet-electrification"
+   }
+  },
+  {
+   "id": 326,
+   "import_id": 7,
+   "data": {
+    "title": "Midland customs filings notes",
+    "url": "http://www.northwind-news.example/2026/02/customs-filings"
+   }
+  },
+  {
+   "id": 327,
+   "import_id": 7,
+   "data": {
+    "title": "Independent fleet electrification report",
+    "url": "http://www.northwind-news.example/2026/12/fleet-electrification"
+   }
+  },
+  {
+   "id": 328,
+   "import_id": 7,
+   "data": {
+    "title": "Updated supplier audits forecast",
+    "url": "http://www.northwind-news.example/2026/04/supplier-audits"
+   }
+  },
+  {
+   "id": 329,
+   "import_id": 7,
+   "data": {
+    "title": "Regional supplier audits report",
+    "url": "http://www.northwind-news.example/2026/09/supplier-audits"
+   }
+  },
+  {
+   "id": 330,
+   "import_id": 7,
+   "data": {
+    "title": "Revised client onboarding forecast",
+    "url": "http://www.northwind-news.example/2026/11/client-onboarding"
+   }
+  },
+  {
+   "id": 331,
+   "import_id": 7,
+   "data": {
+    "title": "Independent customer churn review",
+    "url": "http://www.northwind-news.example/2026/07/customer-churn"
+   }
+  },
+  {
+   "id": 332,
+   "import_id": 7,
+   "data": {
+    "title": "Coastal cold chain capacity checklist",
+    "url": "http://www.northwind-news.example/2026/03/cold-chain-capacity"
+   }
+  },
+  {
+   "id": 333,
+   "import_id": 7,
+   "data": {
+    "title": "Coastal brand refresh notes",
+    "url": "http://www.northwind-news.example/2026/06/brand-refresh"
+   }
+  },
+  {
+   "id": 334,
+   "import_id": 7,
+   "data": {
+    "title": "Independent supplier audits analysis",
+    "url": "http://www.northwind-news.example/2026/11/supplier-audits"
+   }
+  },
+  {
+   "id": 335,
+   "import_id": 7,
+   "data": {
+    "title": "Regional cross-dock planning analysis",
+    "url": "http://www.northwind-news.example/2026/05/cross-dock-planning"
+   }
+  },
+  {
+   "id": 336,
+   "import_id": 8,
+   "data": {
+    "summary": "Avonmouth Freight delivery window",
+    "start": "2027-01-14T13:00:00Z",
+    "location": "Dock 6"
+   }
+  },
+  {
+   "id": 337,
+   "import_id": 8,
+   "data": {
+    "summary": "Severn Parcels delivery window",
+    "start": "2027-01-12T14:00:00Z",
+    "location": "Dock 8"
+   }
+  },
+  {
+   "id": 338,
+   "import_id": 8,
+   "data": {
+    "summary": "Brunel Packaging delivery window",
+    "start": "2027-01-13T14:00:00Z",
+    "location": "Dock 2"
+   }
+  },
+  {
+   "id": 339,
+   "import_id": 8,
+   "data": {
+    "summary": "Redland Foods delivery window",
+    "start": "2027-01-27T07:00:00Z",
+    "location": "Dock 7"
+   }
+  },
+  {
+   "id": 340,
+   "import_id": 8,
+   "data": {
+    "summary": "Hotwells Textiles delivery window",
+    "start": "2027-01-08T13:00:00Z",
+    "location": "Dock 11"
+   }
+  },
+  {
+   "id": 341,
+   "import_id": 8,
+   "data": {
+    "summary": "Bedminster Print delivery window",
+    "start": "2027-01-02T07:00:00Z",
+    "location": "Dock 9"
+   }
+  },
+  {
+   "id": 342,
+   "import_id": 8,
+   "data": {
+    "summary": "Bedminster Print delivery window",
+    "start": "2027-01-28T08:00:00Z",
+    "location": "Dock 8"
+   }
+  },
+  {
+   "id": 343,
+   "import_id": 8,
+   "data": {
+    "summary": "Kingswood Metals delivery window",
+    "start": "2027-01-01T15:00:00Z",
+    "location": "Dock 6"
+   }
+  },
+  {
+   "id": 344,
+   "import_id": 8,
+   "data": {
+    "summary": "Redland Foods delivery window",
+    "start": "2027-01-09T12:00:00Z",
+    "location": "Dock 5"
+   }
+  },
+  {
+   "id": 345,
+   "import_id": 8,
+   "data": {
+    "summary": "Bedminster Print delivery window",
+    "start": "2027-01-02T08:00:00Z",
+    "location": "Dock 7"
+   }
+  },
+  {
+   "id": 346,
+   "import_id": 8,
+   "data": {
+    "summary": "Portishead Marine delivery window",
+    "start": "2027-01-09T15:00:00Z",
+    "location": "Dock 10"
+   }
+  },
+  {
+   "id": 347,
+   "import_id": 8,
+   "data": {
+    "summary": "Portishead Marine delivery window",
+    "start": "2027-01-13T14:00:00Z",
+    "location": "Dock 12"
+   }
+  },
+  {
+   "id": 348,
+   "import_id": 8,
+   "data": {
+    "summary": "Portishead Marine delivery window",
+    "start": "2027-01-14T07:00:00Z",
+    "location": "Dock 3"
+   }
+  },
+  {
+   "id": 349,
+   "import_id": 8,
+   "data": {
+    "summary": "Kingswood Metals delivery window",
+    "start": "2027-01-24T14:00:00Z",
+    "location": "Dock 2"
+   }
+  },
+  {
+   "id": 350,
+   "import_id": 8,
+   "data": {
+    "summary": "Kingswood Metals delivery window",
+    "start": "2027-01-04T12:00:00Z",
+    "location": "Dock 11"
+   }
+  },
+  {
+   "id": 351,
+   "import_id": 8,
+   "data": {
+    "summary": "Brunel Packaging delivery window",
+    "start": "2027-01-01T09:00:00Z",
+    "location": "Dock 9"
+   }
+  },
+  {
+   "id": 352,
+   "import_id": 8,
+   "data": {
+    "summary": "Filton Components delivery window",
+    "start": "2027-01-04T12:00:00Z",
+    "location": "Dock 4"
+   }
+  },
+  {
+   "id": 353,
+   "import_id": 8,
+   "data": {
+    "summary": "Filton Components delivery window",
+    "start": "2027-01-25T08:00:00Z",
+    "location": "Dock 8"
+   }
+  },
+  {
+   "id": 354,
+   "import_id": 8,
+   "data": {
+    "summary": "Bedminster Print delivery window",
+    "start": "2027-01-13T11:00:00Z",
+    "location": "Dock 1"
+   }
+  },
+  {
+   "id": 355,
+   "import_id": 8,
+   "data": {
+    "summary": "Avonmouth Freight delivery window",
+    "start": "2027-01-22T13:00:00Z",
+    "location": "Dock 8"
+   }
+  },
+  {
+   "id": 356,
+   "import_id": 8,
+   "data": {
+    "summary": "Filton Components delivery window",
+    "start": "2027-01-01T14:00:00Z",
+    "location": "Dock 9"
+   }
+  },
+  {
+   "id": 357,
+   "import_id": 8,
+   "data": {
+    "summary": "Redland Foods delivery window",
+    "start": "2027-01-03T12:00:00Z",
+    "location": "Dock 11"
+   }
+  },
+  {
+   "id": 358,
+   "import_id": 8,
+   "data": {
+    "summary": "Bedminster Print delivery window",
+    "start": "2027-01-20T16:00:00Z",
+    "location": "Dock 1"
+   }
+  },
+  {
+   "id": 359,
+   "import_id": 8,
+   "data": {
+    "summary": "Clifton Cold Store delivery window",
+    "start": "2027-01-12T13:00:00Z",
+    "location": "Dock 1"
+   }
+  },
+  {
+   "id": 360,
+   "import_id": 8,
+   "data": {
+    "summary": "Avonmouth Freight delivery window",
+    "start": "2027-01-13T07:00:00Z",
+    "location": "Dock 12"
+   }
+  },
+  {
+   "id": 361,
+   "import_id": 9,
+   "data": {
+    "name": "Luca Khan",
+    "email": "luca.khan@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0946"
+   }
+  },
+  {
+   "id": 362,
+   "import_id": 9,
+   "data": {
+    "name": "Vik Reid",
+    "email": "vik.reid@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0938"
+   }
+  },
+  {
+   "id": 363,
+   "import_id": 9,
+   "data": {
+    "name": "Vik Thomas",
+    "email": "vik.thomas@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0702"
+   }
+  },
+  {
+   "id": 364,
+   "import_id": 9,
+   "data": {
+    "name": "Theo Foster",
+    "email": "theo.foster@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0882"
+   }
+  },
+  {
+   "id": 365,
+   "import_id": 9,
+   "data": {
+    "name": "Quinn Evans",
+    "email": "quinn.evans@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0850"
+   }
+  },
+  {
+   "id": 366,
+   "import_id": 9,
+   "data": {
+    "name": "Pavel Price",
+    "email": "pavel.price@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0734"
+   }
+  },
+  {
+   "id": 367,
+   "import_id": 9,
+   "data": {
+    "name": "Theo Griffiths",
+    "email": "theo.griffiths@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0618"
+   }
+  },
+  {
+   "id": 368,
+   "import_id": 9,
+   "data": {
+    "name": "Yusuf Abbott",
+    "email": "yusuf.abbott@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0939"
+   }
+  },
+  {
+   "id": 369,
+   "import_id": 9,
+   "data": {
+    "name": "Rhys Price",
+    "email": "rhys.price@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0873"
+   }
+  },
+  {
+   "id": 370,
+   "import_id": 9,
+   "data": {
+    "name": "Quinn Foster",
+    "email": "quinn.foster@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0886"
+   }
+  },
+  {
+   "id": 371,
+   "import_id": 9,
+   "data": {
+    "name": "Uma Price",
+    "email": "uma.price@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0956"
+   }
+  },
+  {
+   "id": 372,
+   "import_id": 9,
+   "data": {
+    "name": "Elif Walsh",
+    "email": "elif.walsh@kingswood-metals.example",
+    "company": "Kingswood Metals",
+    "phone": "+44 117 496 0586"
+   }
+  },
+  {
+   "id": 373,
+   "import_id": 9,
+   "data": {
+    "name": "Mira Novak",
+    "email": "mira.novak@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0831"
+   }
+  },
+  {
+   "id": 374,
+   "import_id": 9,
+   "data": {
+    "name": "Sana Foster",
+    "email": "sana.foster@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0924"
+   }
+  },
+  {
+   "id": 375,
+   "import_id": 9,
+   "data": {
+    "name": "Jack Hughes",
+    "email": "jack.hughes@severn-parcels.example",
+    "company": "Severn Parcels",
+    "phone": "+44 117 496 0572"
+   }
+  },
+  {
+   "id": 376,
+   "import_id": 9,
+   "data": {
+    "name": "Sana Owen",
+    "email": "sana.owen@clifton-cold-store.example",
+    "company": "Clifton Cold Store",
+    "phone": "+44 117 496 0983"
+   }
+  },
+  {
+   "id": 377,
+   "import_id": 9,
+   "data": {
+    "name": "Hamid Novak",
+    "email": "hamid.novak@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0518"
+   }
+  },
+  {
+   "id": 378,
+   "import_id": 9,
+   "data": {
+    "name": "Gwen Thomas",
+    "email": "gwen.thomas@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0609"
+   }
+  },
+  {
+   "id": 379,
+   "import_id": 9,
+   "data": {
+    "name": "Finn Owen",
+    "email": "finn.owen@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0824"
+   }
+  },
+  {
+   "id": 380,
+   "import_id": 9,
+   "data": {
+    "name": "Finn Thomas",
+    "email": "finn.thomas@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0517"
+   }
+  },
+  {
+   "id": 381,
+   "import_id": 9,
+   "data": {
+    "name": "Dev Khan",
+    "email": "dev.khan@portishead-marine.example",
+    "company": "Portishead Marine",
+    "phone": "+44 117 496 0642"
+   }
+  },
+  {
+   "id": 382,
+   "import_id": 9,
+   "data": {
+    "name": "Niall Evans",
+    "email": "niall.evans@avonmouth-freight.example",
+    "company": "Avonmouth Freight",
+    "phone": "+44 117 496 0512"
+   }
+  },
+  {
+   "id": 383,
+   "import_id": 9,
+   "data": {
+    "name": "Orla Thomas",
+    "email": "orla.thomas@hotwells-textiles.example",
+    "company": "Hotwells Textiles",
+    "phone": "+44 117 496 0853"
+   }
+  },
+  {
+   "id": 384,
+   "import_id": 9,
+   "data": {
+    "name": "Uma Novak",
+    "email": "uma.novak@redland-foods.example",
+    "company": "Redland Foods",
+    "phone": "+44 117 496 0719"
+   }
+  },
+  {
+   "id": 385,
+   "import_id": 9,
+   "data": {
+    "name": "Pavel Hughes",
+    "email": "pavel.hughes@brunel-packaging.example",
+    "company": "Brunel Packaging",
+    "phone": "+44 117 496 0899"
+   }
+  },
+  {
+   "id": 386,
+   "import_id": 10,
+   "data": {
+    "title": "Independent inventory turns outlook",
+    "url": "http://www.northwind-news.example/2026/10/inventory-turns"
+   }
+  },
+  {
+   "id": 387,
+   "import_id": 10,
+   "data": {
+    "title": "Northern fuel surcharges outlook",
+    "url": "http://www.northwind-news.example/2026/02/fuel-surcharges"
+   }
+  },
+  {
+   "id": 388,
+   "import_id": 10,
+   "data": {
+    "title": "Coastal carrier contracts briefing",
+    "url": "http://www.northwind-news.example/2026/08/carrier-contracts"
+   }
+  },
+  {
+   "id": 389,
+   "import_id": 10,
+   "data": {
+    "title": "Midland survey design outlook",
+    "url": "http://www.northwind-news.example/2026/02/survey-design"
+   }
+  },
+  {
+   "id": 390,
+   "import_id": 10,
+   "data": {
+    "title": "Coastal demand planning analysis",
+    "url": "http://www.northwind-news.example/2026/06/demand-planning"
+   }
+  },
+  {
+   "id": 391,
+   "import_id": 10,
+   "data": {
+    "title": "Quarterly customs filings report",
+    "url": "http://www.northwind-news.example/2026/11/customs-filings"
+   }
+  },
+  {
+   "id": 392,
+   "import_id": 10,
+   "data": {
+    "title": "Independent studio pricing outlook",
+    "url": "http://www.northwind-news.example/2026/03/studio-pricing"
+   }
+  },
+  {
+   "id": 393,
+   "import_id": 10,
+   "data": {
+    "title": "Early cross-dock planning survey",
+    "url": "http://www.northwind-news.example/2026/07/cross-dock-planning"
+   }
+  },
+  {
+   "id": 394,
+   "import_id": 10,
+   "data": {
+    "title": "Early warehouse automation outlook",
+    "url": "http://www.northwind-news.example/2026/02/warehouse-automation"
+   }
+  },
+  {
+   "id": 395,
+   "import_id": 10,
+   "data": {
+    "title": "Updated port congestion review",
+    "url": "http://www.northwind-news.example/2026/08/port-congestion"
+   }
+  },
+  {
+   "id": 396,
+   "import_id": 10,
+   "data": {
+    "title": "Regional client onboarding review",
+    "url": "http://www.northwind-news.example/2026/04/client-onboarding"
+   }
+  },
+  {
+   "id": 397,
+   "import_id": 10,
+   "data": {
+    "title": "Practical carrier contracts notes",
+    "url": "http://www.northwind-news.example/2026/08/carrier-contracts"
+   }
+  },
+  {
+   "id": 398,
+   "import_id": 10,
+   "data": {
+    "title": "Northern typography outlook",
+    "url": "http://www.northwind-news.example/2026/08/typography"
+   }
+  },
+  {
+   "id": 399,
+   "import_id": 10,
+   "data": {
+    "title": "Weekly inventory turns outlook",
+    "url": "http://www.northwind-news.example/2026/11/inventory-turns"
+   }
+  },
+  {
+   "id": 400,
+   "import_id": 10,
+   "data": {
+    "title": "Midland last-mile delivery review",
+    "url": "http://www.northwind-news.example/2026/07/last-mile-delivery"
+   }
+  }
+ ]
+}

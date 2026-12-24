@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, tabs, csrf, when, host, empty with context %}
+{% block title %}{{ link.title or link.url }}{% endblock %}
+{% block content %}
+{% set acts %}<button class="btn" type="button" data-share="{{ link.url }}">Share</button><form method="post" action="{{ url_for('links.detail', link_id=link.id) }}/refresh">{{ csrf() }}<input type="hidden" name="url" value="{{ link.url }}"><button class="btn" type="submit">Refresh preview</button></form>{% endset %}
+{{ page_header(link.title or link.url, link.url, acts) }}
+{{ tabs([('preview', 'Preview', url_for('links.detail', link_id=link.id)), ('notes', 'Notes', url_for('links.detail', link_id=link.id, tab='notes')), ('insights', 'Insights', url_for('links.insights', link_id=link.id))], tab) }}
+{% if tab == 'preview' %}
+<div class="grid grid-main">
+  <section class="card preview-card">
+    <div class="thumb thumb-large" aria-hidden="true">{{ ((preview.site_name if preview else '') or host(link.url))[:1]|upper }}</div>
+    <div>
+      <p class="muted small">{{ (preview.site_name if preview else link.site_name) or host(link.url) }}</p>
+      <h2>{{ (preview.title if preview else link.title) or link.url }}</h2>
+      <p>{{ (preview.description if preview else link.description) }}</p>
+      <p class="small muted">Preview {{ 'updated ' ~ when(preview.fetched_at) if preview and preview.fetched_at else 'not built yet' }}{% if link.status != 'ok' %} · <span class="pill pill-bad">{{ link.status|capitalize }}</span>{% endif %}</p>
+    </div>
+  </section>
+  <aside class="card">
+    <h2>Details</h2>
+    <dl class="dl">
+      <dt>Collection</dt><dd>{% if collection %}<a href="{{ url_for('links.collection', collection_id=collection.id) }}">{{ collection.name }}</a>{% else %}—{% endif %}</dd>
+      <dt>Added by</dt><dd>{{ people.get(link.added_by, {}).get('name', '—') }}</dd>
+      <dt>Added</dt><dd>{{ when(link.created_at) }}</dd>
+      <dt>Short links</dt><dd>{% for s in shorts %}<code>/l/{{ s.code }}</code> ({{ s.clicks }} clicks){% if not loop.last %}<br>{% endif %}{% else %}—{% endfor %}</dd>
+    </dl>
+  </aside>
+</div>
+{{ panels('links.detail', link=link, preview=preview) }}
+{% elif tab == 'notes' %}
+<section class="card narrow">
+  <form method="post" action="{{ url_for('links.notes', link_id=link.id) }}" class="form-stack">{{ csrf() }}
+    <label>Notes for your team<textarea name="notes" rows="8">{{ link.notes }}</textarea></label>
+    <button class="btn btn-primary" type="submit">Save notes</button>
+  </form>
+</section>
+{% else %}
+<section class="card">
+  <div class="card-head"><h2>Top referrers</h2><span class="muted small">{{ visits }} visits through short links</span></div>
+  {% if insights %}
+  <table class="table"><thead><tr><th>Referrer</th><th>Page title</th><th>Visits</th><th>Last seen</th></tr></thead><tbody>
+  {% for i in insights %}<tr><td>{{ i.host }}</td><td>{{ i.title or '—' }}</td><td>{{ i.visits }}</td><td>{{ when(i.last_seen) }}</td></tr>{% endfor %}
+  </tbody></table>
+  {% else %}{{ empty('No referrers yet', 'Share a short link to see where visitors come from.') }}{% endif %}
+</section>
+{{ panels('links.insights', link=link, insights=insights) }}
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/share-sheet.js') }}" defer></script>{% endblock %}

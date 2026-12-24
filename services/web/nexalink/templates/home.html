@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, when, empty, host with context %}
+{% block title %}Home{% endblock %}
+{% block content %}
+{{ page_header('Good to see you, ' ~ current_user.name.split(' ')[0], current_workspace.name ~ ' · ' ~ current_workspace.plan ~ ' plan') }}
+<div class="grid grid-main">
+  <div class="stack">
+    <section class="card">
+      <div class="card-head"><h2>Recent links</h2>{% if has_role('owner', 'admin', 'member') %}<a href="{{ url_for('links.new') }}" class="btn btn-small btn-primary">Add link</a>{% endif %}</div>
+      {% if links %}
+      <ul class="link-list">{% for l in links %}
+        <li><a href="{{ url_for('links.detail', link_id=l.id) }}"><strong>{{ l.title or l.url }}</strong></a><span class="muted small">{{ l.site_name or host(l.url) }} · {{ when(l.created_at) }}</span></li>
+      {% endfor %}</ul>
+      {% else %}{{ empty('No links yet', 'Paste a URL to save your first link.') }}{% endif %}
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Failing deliveries</h2><a href="{{ url_for('integrations.webhooks') }}" class="small">All webhooks</a></div>
+      {% if failing %}
+      <table class="table"><thead><tr><th>Webhook</th><th>Event</th><th>Status</th><th>When</th></tr></thead><tbody>
+      {% for d in failing %}<tr><td><a href="{{ url_for('integrations.delivery', webhook_id=d.webhook_id, delivery_id=d.id) }}">{{ d.webhook_name }}</a></td><td><code>{{ d.event }}</code></td><td>{{ d.status_code or '—' }}</td><td>{{ when(d.created_at) }}</td></tr>{% endfor %}
+      </tbody></table>
+      {% else %}<p class="muted">Every delivery in the last week succeeded.</p>{% endif %}
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Feed highlights</h2><a href="{{ url_for('feeds.index') }}" class="small">All feeds</a></div>
+      {% if items %}<ul class="link-list">{% for i in items %}<li><a href="{{ url_for('feeds.detail', feed_id=i.feed_id) }}">{{ i.title }}</a><span class="muted small">{{ i.feed_title }} · {{ when(i.published_at) }}</span></li>{% endfor %}</ul>
+      {% else %}<p class="muted">Follow a feed to see highlights here.</p>{% endif %}
+    </section>
+  </div>
+  <aside class="stack">
+    <section class="card">
+      <h2>Monitors</h2>
+      {% if monitors %}<ul class="status-list">{% for m in monitors %}<li><a href="{{ url_for('monitors.detail', monitor_id=m.id) }}">{{ m.name }}</a>{{ status(m.status) }}</li>{% endfor %}</ul>
+      {% else %}<p class="muted">No monitors yet.</p>{% endif %}
+    </section>
+    <section class="card">
+      <h2>Usage this month</h2>
+      {% for u in usage %}
+      <div class="meter"><div class="meter-label"><span>{{ u.name }}</span><span class="muted">{{ u.used }} of {{ u.limit }}</span></div><progress class="meter-bar" value="{{ u.used }}" max="{{ u.limit }}">{{ u.pct }}%</progress></div>
+      {% endfor %}
+    </section>
+    {{ panels('home.side') }}
+  </aside>
+</div>
+{% endblock %}

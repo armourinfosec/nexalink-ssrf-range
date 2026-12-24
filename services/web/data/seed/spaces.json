@@ -1,0 +1,262 @@
+{
+ "spaces": [
+  {
+   "id": 1,
+   "workspace_id": 2,
+   "name": "general",
+   "slug": "general",
+   "topic": "Team news and anything else",
+   "created_at": "2025-12-19T09:00:00Z"
+  },
+  {
+   "id": 2,
+   "workspace_id": 2,
+   "name": "research",
+   "slug": "research",
+   "topic": "Sources, papers and datasets",
+   "created_at": "2025-12-29T09:00:00Z"
+  },
+  {
+   "id": 3,
+   "workspace_id": 2,
+   "name": "client-work",
+   "slug": "client-work",
+   "topic": "Deliverables in flight",
+   "created_at": "2026-01-28T09:00:00Z"
+  }
+ ],
+ "messages": [
+  {
+   "id": 1,
+   "space_id": 2,
+   "user_id": 11,
+   "body": "Reminder: timesheets by Friday.",
+   "unfurl": "",
+   "created_at": "2026-11-25T04:18:30Z"
+  },
+  {
+   "id": 2,
+   "space_id": 3,
+   "user_id": 11,
+   "body": "Has anyone got the latest survey export?",
+   "unfurl": "",
+   "created_at": "2026-11-26T08:52:34Z"
+  },
+  {
+   "id": 3,
+   "space_id": 1,
+   "user_id": 6,
+   "body": "Adding this to the market sizing deck: http://files.partnerdrive.example/2026/11/market-sizing",
+   "unfurl": {
+    "url": "http://files.partnerdrive.example/2026/11/market-sizing",
+    "site_name": "PartnerDrive",
+    "title": "Independent market sizing notes",
+    "description": "Notes on market sizing with fewer people."
+   },
+   "created_at": "2026-11-27T05:46:24Z"
+  },
+  {
+   "id": 4,
+   "space_id": 2,
+   "user_id": 11,
+   "body": "Good background on the topic: http://www.northwind-news.example/2026/01/client-onboarding",
+   "unfurl": {
+    "url": "http://www.northwind-news.example/2026/01/client-onboarding",
+    "site_name": "Northwind News",
+    "title": "Revised client onboarding forecast",
+    "description": "What changed in client onboarding with fewer people."
+   },
+   "created_at": "2026-11-28T04:23:45Z"
+  },
+  {
+   "id": 5,
+   "space_id": 3,
+   "user_id": 10,
+   "body": "Reminder: timesheets by Friday.",
+   "unfurl": "",
+   "created_at": "2026-11-29T06:24:59Z"
+  },
+  {
+   "id": 6,
+   "space_id": 1,
+   "user_id": 6,
+   "body": "Good background on the topic: http://www.northwind-news.example/2026/04/survey-design",
+   "unfurl": {
+    "url": "http://www.northwind-news.example/2026/04/survey-design",
+    "site_name": "Northwind News",
+    "title": "Northern survey design forecast",
+    "description": "Notes on survey design after the winter peak."
+   },
+   "created_at": "2026-11-30T06:34:16Z"
+  },
+  {
+   "id": 7,
+   "space_id": 2,
+   "user_id": 10,
+   "body": "Nice write-up here: http://files.partnerdrive.example/2026/03/carrier-contracts",
+   "unfurl": {
+    "url": "http://files.partnerdrive.example/2026/03/carrier-contracts",
+    "site_name": "PartnerDrive",
+    "title": "Updated carrier contracts survey",
+    "description": "What changed in carrier contracts this quarter."
+   },
+   "created_at": "2026-12-01T07:03:33Z"
+  },
+  {
+   "id": 8,
+   "space_id": 3,
+   "user_id": 11,
+   "body": "I'll take the first draft of the brief.",
+   "unfurl": "",
+   "created_at": "2026-12-02T08:11:17Z"
+  },
+  {
+   "id": 9,
+   "space_id": 1,
+   "user_id": 11,
+   "body": "Nice write-up here: http://www.northwind-news.example/2026/03/brand-refresh",
+   "unfurl": {
+    "url": "http://www.northwind-news.example/2026/03/brand-refresh",
+    "site_name": "Northwind News",
+    "title": "Annual brand refresh survey",
+    "description": "The state of brand refresh in 2027."
+   },
+   "created_at": "2026-12-03T04:36:40Z"
+  },
+  {
+   "id": 10,
+   "space_id": 2,
+   "user_id": 10,
+   "body": "Morning all, the client review moved to Thursday.",
+   "unfurl": "",
+   "created_at": "2026-12-04T06:03:47Z"
+  },
+  {
+   "id": 11,
+   "space_id": 3,
+   "user_id": 5,
+   "body": "Dashboard refresh is done for the retail account.",
+   "unfurl": "",
+   "created_at": "2026-12-05T04:53:51Z"
+  },
+  {
+   "id": 12,
+   "space_id": 1,
+   "user_id": 11,
+   "body": "Has anyone got the latest survey export?",
+   "unfurl": "",
+   "created_at": "2026-12-06T05:21:46Z"
+  },
+  {
+   "id": 13,
+   "space_id": 2,
+   "user_id": 5,
+   "body": "Dashboard refresh is done for the retail account.",
+   "unfurl": "",
+   "created_at": "2026-12-07T08:52:03Z"
+  },
+  {
+   "id": 14,
+   "space_id": 3,
+   "user_id": 6,
+   "body": "Nice write-up here: http://cdn.brightpixel.example/2026/12/cross-dock-planning",
+   "unfurl": {
+    "url": "http://cdn.brightpixel.example/2026/12/cross-dock-planning",
+    "site_name": "BrightPixel",
+    "title": "Revised cross-dock planning briefing",
+    "description": "What changed in cross-dock planning for mid-sized firms."
+   },
+   "created_at": "2026-12-08T05:25:04Z"
+  },
+  {
+   "id": 15,
+   "space_id": 1,
+   "user_id": 6,
+   "body": "Adding this to the market sizing deck: http://cdn.brightpixel.example/2026/01/typography",
+   "unfurl": {
+    "url": "http://cdn.brightpixel.example/2026/01/typography",
+    "site_name": "BrightPixel",
+    "title": "Practical typography survey",
+    "description": "What changed in typography for mid-sized firms."
+   },
+   "created_at": "2026-12-09T04:56:45Z"
+  },
+  {
+   "id": 16,
+   "space_id": 2,
+   "user_id": 6,
+   "body": "Has anyone got the latest survey export?",
+   "unfurl": "",
+   "created_at": "2026-12-10T07:40:45Z"
+  },
+  {
+   "id": 17,
+   "space_id": 3,
+   "user_id": 11,
+   "body": "Dashboard refresh is done for the retail account.",
+   "unfurl": "",
+   "created_at": "2026-12-11T04:50:24Z"
+  },
+  {
+   "id": 18,
+   "space_id": 1,
+   "user_id": 11,
+   "body": "I'll take the first draft of the brief.",
+   "unfurl": "",
+   "created_at": "2026-12-12T03:48:25Z"
+  },
+  {
+   "id": 19,
+   "space_id": 2,
+   "user_id": 10,
+   "body": "Good background on the topic: http://www.northwind-news.example/2026/11/typography",
+   "unfurl": {
+    "url": "http://www.northwind-news.example/2026/11/typography",
+    "site_name": "Northwind News",
+    "title": "Practical typography guide",
+    "description": "Planning for typography across the UK."
+   },
+   "created_at": "2026-12-13T04:27:30Z"
+  },
+  {
+   "id": 20,
+   "space_id": 3,
+   "user_id": 11,
+   "body": "Has anyone got the latest survey export?",
+   "unfurl": "",
+   "created_at": "2026-12-14T07:16:06Z"
+  },
+  {
+   "id": 21,
+   "space_id": 1,
+   "user_id": 5,
+   "body": "Morning all, the client review moved to Thursday.",
+   "unfurl": "",
+   "created_at": "2026-12-15T05:51:44Z"
+  },
+  {
+   "id": 22,
+   "space_id": 2,
+   "user_id": 10,
+   "body": "Morning all, the client review moved to Thursday.",
+   "unfurl": "",
+   "created_at": "2026-12-16T08:19:41Z"
+  },
+  {
+   "id": 23,
+   "space_id": 3,
+   "user_id": 6,
+   "body": "Dashboard refresh is done for the retail account.",
+   "unfurl": "",
+   "created_at": "2026-12-17T08:41:35Z"
+  },
+  {
+   "id": 24,
+   "space_id": 1,
+   "user_id": 5,
+   "body": "Reminder: timesheets by Friday.",
+   "unfurl": "",
+   "created_at": "2026-12-18T05:27:24Z"
+  }
+ ]
+}

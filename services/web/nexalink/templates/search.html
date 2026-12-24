@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, empty, host with context %}
+{% block title %}Search{% endblock %}
+{% block content %}
+{{ page_header('Search', 'Results for “' ~ q ~ '”' if q else 'Search links, collections and feeds') }}
+{% if q and not (results.links or results.collections or results.feeds) %}{{ empty('Nothing found', 'Try another word.') }}{% endif %}
+{% if results.collections %}<section class="card"><h2>Collections</h2><ul class="link-list">{% for c in results.collections %}<li><a href="{{ url_for('links.collection', collection_id=c.id) }}">{{ c.name }}</a></li>{% endfor %}</ul></section>{% endif %}
+{% if results.links %}<section class="card"><h2>Links</h2><ul class="link-list">{% for l in results.links %}<li><a href="{{ url_for('links.detail', link_id=l.id) }}">{{ l.title or l.url }}</a><span class="muted small">{{ host(l.url) }}</span></li>{% endfor %}</ul></section>{% endif %}
+{% if results.feeds %}<section class="card"><h2>Feeds</h2><ul class="link-list">{% for f in results.feeds %}<li><a href="{{ url_for('feeds.detail', feed_id=f.id) }}">{{ f.title }}</a></li>{% endfor %}</ul></section>{% endif %}
+{% endblock %}

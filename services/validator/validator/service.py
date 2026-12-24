@@ -249,10 +249,10 @@ class LabService:
     def environment(self) -> dict:
         def probe(item):
             name, client = item
-            entry = {"online": False, "info": None, "error": None}
+            entry = {"online": False, "error": None}
             try:
                 info = client.get("/v1/control/info")
-                entry.update(online=True, info={k: v for k, v in info.items() if k != "slots"})
+                entry.update({k: v for k, v in info.items() if k not in ("slots", "process")}, online=True)
             except ServiceError as exc:
                 entry["error"] = str(exc)
             return name, entry
@@ -262,7 +262,7 @@ class LabService:
             services = dict(pool.map(probe, clients))
         web = {"online": False}
         try:
-            web = {"online": True, "info": self.web.get("/internal/info")}
+            web = dict(self.web.get("/internal/info"), online=True)
         except ServiceError as exc:
             web["error"] = str(exc)
         services["web"] = web

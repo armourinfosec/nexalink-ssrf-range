@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, when with context %}
+{% block title %}{{ imp.name }}{% endblock %}
+{% block content %}
+{{ page_header(imp.name, imp.kind|upper ~ ' · ' ~ imp.row_count ~ ' rows · ' ~ (imp.source_url or 'upload')) }}
+<section class="card scroll-x">
+  {% if rows %}<table class="table"><thead><tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr></thead><tbody>
+  {% for r in rows %}<tr>{% for c in columns %}<td>{{ r.get(c, '') }}</td>{% endfor %}</tr>{% endfor %}
+  </tbody></table>{% else %}<p class="muted">No rows.</p>{% endif %}
+</section>
+<p><a href="{{ url_for('data.imports') }}">← All imports</a></p>
+{% endblock %}

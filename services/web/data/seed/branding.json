@@ -1,0 +1,30 @@
+{
+ "branding": [
+  {
+   "workspace_id": 1,
+   "report_title": "Larkspur Logistics",
+   "accent": "#1f8f3a",
+   "header_html": "<div class=\"brand\">Larkspur Logistics · Network planning</div>",
+   "footer_html": "<p>Larkspur Logistics Ltd · Avonmouth, Bristol · Internal use</p>",
+   "updated_at": "2026-11-14T09:00:00Z"
+  },
+  {
+   "workspace_id": 2,
+   "report_title": "Bluefin Analytics",
+   "accent": "#1f6f8f",
+   "header_html": "<div class=\"brand\">Bluefin Analytics</div>",
+   "footer_html": "<p>Bluefin Analytics · Client confidential</p>",
+   "updated_at": "2026-10-05T09:00:00Z"
+  },
+  {
+   "workspace_id": 3,
+   "report_title": "Fernhill Studio",
+   "accent": "#8f5a1f",
+   "header_html": "",
+   "footer_html": "<p>Fernhill Studio</p>",
+   "updated_at": "2026-11-24T09:00:00Z"
+  }
+ ],
+ "avatars": [],
+ "logos": []
+}

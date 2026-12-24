@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, when, empty with context %}
+{% block title %}Exports{% endblock %}
+{% block content %}
+{% set acts %}{% if current_role != 'viewer' %}<a class="btn btn-primary" href="{{ url_for('exports.screenshot') }}">Capture screenshot</a>{% endif %}{% endset %}
+{{ page_header('Exports', 'PDFs of collections and screenshots of pages', acts) }}
+{{ panels('exports.index', collections=collections) }}
+<section class="card">
+  {% if exports %}<table class="table"><thead><tr><th>Export</th><th>Type</th><th>Size</th><th>Status</th><th>By</th><th>When</th></tr></thead><tbody>
+  {% for e in exports %}<tr><td>{{ e.title }}</td><td>{{ {'pdf': 'PDF', 'screenshot': 'Screenshot', 'report': 'Report'}.get(e.kind, e.kind) }}</td><td>{{ (e.size_bytes // 1024) ~ ' KB' if e.size_bytes else '—' }}</td><td>{{ status(e.status) }}</td><td>{{ people.get(e.created_by, {}).get('name', '—') }}</td><td>{{ when(e.created_at) }}</td></tr>{% endfor %}
+  </tbody></table>{% else %}{{ empty('No exports yet', 'Export a collection as PDF from its page.') }}{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, when with context %}
+{% block title %}Delivery {{ d.id }}{% endblock %}
+{% block content %}
+{{ page_header('Delivery ' ~ d.id, hook.name ~ ' · ' ~ d.event) }}
+<div class="grid grid-two">
+  <section class="card"><h2>Request</h2><dl class="dl"><dt>Result</dt><dd>{{ status(d.outcome) }}</dd><dt>Sent</dt><dd>{{ when(d.created_at) }}</dd><dt>Time</dt><dd>{{ d.duration_ms or '—' }} ms</dd></dl><pre class="code">{{ d.request_excerpt }}</pre></section>
+  <section class="card"><h2>Response {{ d.status_code or '' }}</h2><pre class="code">{{ d.response_excerpt or 'No response body' }}</pre></section>
+</div>
+<p><a href="{{ url_for('integrations.webhook', webhook_id=hook.id, tab='deliveries') }}">← All deliveries</a></p>
+{% endblock %}

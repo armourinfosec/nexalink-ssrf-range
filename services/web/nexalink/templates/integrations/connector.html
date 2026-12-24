@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, tabs, csrf, status with context %}
+{% block title %}{{ c.name }}{% endblock %}
+{% block content %}
+{{ page_header(c.name, ('JSON API connector' if c.kind == 'json' else 'OAuth app') ~ ' · ' ~ (c.status|replace('_', ' '))) }}
+{{ tabs([('connection', 'Connection', url_for('integrations.connector', connector_id=c.id)), ('schema', 'Schema', url_for('integrations.connector', connector_id=c.id, tab='schema')), ('auth', 'Auth', url_for('integrations.connector', connector_id=c.id, tab='auth'))], tab) }}
+{% set base = url_for('integrations.connector', connector_id=c.id) %}
+{% if tab == 'connection' %}
+<section class="card narrow"><h2>Test connection</h2><p class="muted small">NexaLink calls the API's base address and reports what it answered.</p>
+<form method="post" action="{{ base }}/test" class="form-stack">{{ csrf() }}<label>Base URL<input name="base_url" value="{{ c.base_url }}" required></label><button class="btn btn-primary" type="submit">Test connection</button></form></section>
+{% elif tab == 'schema' %}
+<section class="card narrow"><h2>Import schema from URL</h2><p class="muted small">Load a JSON Schema describing the records this connector sends.</p>
+<form method="post" action="{{ base }}/schema" class="form-stack">{{ csrf() }}<label>Schema URL<input name="schema_url" value="{{ c.schema_url }}" required></label><button class="btn btn-primary" type="submit">Import schema</button></form></section>
+{% else %}
+<section class="card narrow"><h2>OAuth provider</h2><p class="muted small">NexaLink reads the provider's metadata from <code>/.well-known/openid-configuration</code>.</p>
+<dl class="dl"><dt>Client ID</dt><dd><code>{{ c.client_id or '—' }}</code></dd></dl>
+<form method="post" action="{{ base }}/discover" class="form-stack">{{ csrf() }}<label>Issuer URL<input name="issuer_url" value="{{ c.issuer_url }}" required></label><button class="btn btn-primary" type="submit">Discover provider</button></form></section>
+{% endif %}
+{{ panels('connectors.detail', c=c, tab=tab) }}
+{% endblock %}

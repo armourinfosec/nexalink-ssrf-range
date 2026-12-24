@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, status, when, empty, tabs with context %}
+{% block title %}Monitors{% endblock %}
+{% block content %}
+{% set acts %}{% if current_role != 'viewer' %}<a class="btn" href="{{ url_for('monitors.new', kind='keyword') }}">Keyword monitor</a> <a class="btn btn-primary" href="{{ url_for('monitors.new') }}">New monitor</a>{% endif %}{% endset %}
+{{ page_header('Monitors', 'Uptime, response time and keyword checks', acts) }}
+{{ tabs([('monitors', 'Monitors', url_for('monitors.index')), ('bulk', 'Bulk check', url_for('monitors.index', tab='bulk')), ('status', 'Status pages', url_for('monitors.index', tab='status'))], tab) }}
+{% if tab == 'bulk' %}
+<section class="card narrow"><h2>Bulk check</h2><p class="muted small">Check up to 50 addresses at once (10 at a time). Each result shows Up or Down, the response time and why a check failed.</p>
+<form method="post" action="{{ url_for('monitors.index') }}/check" class="form-stack" id="bulk-check">{{ csrf() }}<label>Addresses <span class="muted">(one per line)</span><textarea name="urls" rows="8" required placeholder="https://www.northwind-news.example/&#10;https://status.statusbeam.example/"></textarea></label><button class="btn btn-primary" type="submit">Check now</button></form></section>
+{% elif tab == 'status' %}
+<div class="cards">{% for p in pages %}<section class="card"><div class="card-head"><h3>{{ p.name }}</h3><span class="small muted">every {{ p.poll_interval_s }} s</span></div><ul class="status-list">{% for c in p.component_list %}<li>{{ c.name }}{{ status(c.status) }}</li>{% endfor %}</ul><p class="small muted break">{{ p.source_url }}</p></section>{% else %}{{ empty('No status pages yet') }}{% endfor %}</div>
+{% else %}
+{% if monitors %}<section class="card"><table class="table"><thead><tr><th>Monitor</th><th>Type</th><th>Status</th><th>Response</th><th>Checked</th><th></th></tr></thead><tbody>
+{% for m in monitors %}<tr><td><a href="{{ url_for('monitors.detail', monitor_id=m.id) }}">{{ m.name }}</a><br><span class="small muted break">{{ m.url }}</span></td><td>{{ 'Keyword' if m.kind == 'keyword' else 'HTTP' }}</td><td>{{ status(m.status) }}{% if m.error_class %} <span class="small muted">{{ m.error_class|replace('_', ' ') }}</span>{% endif %}</td><td>{{ m.response_ms ~ ' ms' if m.response_ms else '—' }}</td><td>{{ when(m.last_checked_at) if m.last_checked_at else '—' }}</td><td>{% if current_role != 'viewer' %}<button class="btn btn-small" type="button" data-quick-check data-url="{{ m.url }}" data-keyword="{{ m.keyword }}" data-target="qc-{{ m.id }}">Check now</button><span class="small muted" id="qc-{{ m.id }}"></span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></section>{% else %}{{ empty('No monitors yet') }}{% endif %}
+{% endif %}
+{{ panels('monitors.index', monitors=monitors, tab=tab) }}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/monitors.js') }}" defer></script>{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}DNS{% endblock %}
+{% block content %}
+<h1>DNS</h1>
+<p class="muted">The range's DNS server answers only <code>oast.test</code> and the partner zones, never recurses and
+  has no forwarders, so none of these names exist on the internet. Create your own records under
+  <code>zone.oast.test</code> here; the names below need no setup at all.</p>
+
+{% if error %}<div class="result err page-block" role="status"><span class="result-title">DNS unavailable</span>The outside service did not answer ({{ error }}). Is the range running (<code>./nexalink status</code>)?</div>{% endif %}
+
+<div class="grid halves page-block">
+  <section class="card card-pad">
+    <h2>Names that resolve by themselves</h2>
+    <dl class="facts stacked">
+      <dt><code>&lt;a.b.c.d&gt;.ip.oast.test</code></dt>
+      <dd>Resolves to the address it contains: the last four labels, or one dashed label, before <code>ip.oast.test</code>. <code>169.254.169.254.ip.oast.test</code>, <code>app.172-31-93-20.ip.oast.test</code>.</dd>
+      <dt><code>&lt;label&gt;[-&lt;k&gt;].&lt;a-b-c-d&gt;.&lt;w-x-y-z&gt;.rebind.oast.test</code></dt>
+      <dd>Deterministic rebinding: the first <em>k</em> A queries for that exact name (default 1) get <code>a.b.c.d</code>, every later one gets <code>w.x.y.z</code>, all with TTL 0. A fresh label starts a fresh counter: <code>try1-2.203-0-113-10.127-0-0-1.rebind.oast.test</code>.</dd>
+      <dt><code>&lt;anything&gt;.cb.oast.test</code></dt>
+      <dd>Your callback listener; every query is logged on <a href="{{ url_for('academy.callbacks_page') }}">Callbacks</a>.</dd>
+      <dt><code>exploit.oast.test</code></dt>
+      <dd>Your <a href="{{ url_for('academy.exploit_page') }}">exploit server</a>.</dd>
+    </dl>
+  </section>
+
+  <section class="card card-pad">
+    <h2>Add a record</h2>
+    <form method="post" action="{{ url_for('academy.dns_add') }}" class="stack" id="dns-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="form-row">
+        <label for="d-name">Name</label>
+        <div class="input-suffix"><input class="input" id="d-name" name="name" value="{{ form.name }}" maxlength="200" required placeholder="app1" spellcheck="false" autocomplete="off"><span class="muted small">{{ zone_suffix }}</span></div>
+      </div>
+      <div class="form-cols">
+        <div class="form-row">
+          <label for="d-type">Type</label>
+          <select class="input" id="d-type" name="type">
+            {% for t in record_types %}<option value="{{ t }}" {{ 'selected' if t == form.type }}>{{ t }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="d-ttl">TTL (seconds)</label>
+          <input class="input" id="d-ttl" name="ttl" value="{{ form.ttl }}" inputmode="numeric" maxlength="5">
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="d-value">Value <span class="small muted">(an IPv4 address, an IPv6 address or a name)</span></label>
+        <input class="input" id="d-value" name="value" value="{{ form.value }}" maxlength="255" required placeholder="203.0.113.10" spellcheck="false" autocomplete="off">
+      </div>
+      <label class="small check"><input type="checkbox" name="keep_existing" value="1"> Keep this name's other records of the same type (round-robin)</label>
+      <div class="row"><button class="btn btn-primary" type="submit">Save record</button></div>
+    </form>
+  </section>
+</div>
+
+<section class="card card-pad page-block">
+  <div class="row between">
+    <h2>Your records <span class="small muted">({{ records | length }})</span></h2>
+    {% if records %}
+    <form method="post" action="{{ url_for('academy.dns_clear') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn btn-danger" type="submit" data-confirm="Remove every record in zone.oast.test and clear the query log?">Clear zone</button>
+    </form>
+    {% endif %}
+  </div>
+  {% if records %}
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Name</th><th>Type</th><th>Value</th><th>TTL</th><th></th></tr></thead>
+    <tbody>
+      {% for r in records %}
+        <tr>
+          <td><code>{{ r.name }}</code></td><td>{{ r.type }}</td><td><code>{{ r.value }}</code></td><td class="num">{{ r.ttl }}</td>
+          <td>
+            <form method="post" action="{{ url_for('academy.dns_delete') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <input type="hidden" name="name" value="{{ r.name }}">
+              <button class="link-btn" type="submit" data-confirm="Delete every record of {{ r.name }}?">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">No records yet. Change a record's value while a lab waits between two lookups to rebind a name by
+    hand, or give a name only an AAAA record to test a check that resolves IPv4 only.</p>
+  {% endif %}
+</section>
+
+<section class="card card-pad">
+  <div class="row between">
+    <h2>Query log</h2>
+    <a class="btn btn-secondary" href="{{ url_for('academy.dns_page') }}">Refresh</a>
+  </div>
+  <p class="muted small">Queries for your zone, the rebinding names and the callback names, newest first.</p>
+  {% if log %}
+  <div class="tbl-wrap">
+  <table class="tbl cb-tbl">
+    <thead><tr><th>Time (UTC)</th><th>From</th><th>Query</th><th>Answer</th></tr></thead>
+    <tbody>
+      {% for q in log %}
+        <tr><td class="num" title="{{ q.at | when }}">{{ q.at | clock }}</td><td><code>{{ q.source }}</code></td><td><code>{{ q.type }} {{ q.name }}</code></td><td>{% if q.answer %}<code>{{ q.answer }}</code>{% else %}<span class="muted">—</span>{% endif %}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="muted">No queries yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

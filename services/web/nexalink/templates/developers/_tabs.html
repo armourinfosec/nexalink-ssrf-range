@@ -1,0 +1,3 @@
+{% from "macros.html" import page_header, tabs with context %}
+{{ page_header('Developers', 'Build on NexaLink with REST, SOAP and GraphQL') }}
+{{ tabs([('/developers', 'Reference', url_for('developers.index')), ('/developers/graphql', 'GraphQL explorer', url_for('developers.graphql')), ('/developers/sdk/changelog', 'SDK changelog', url_for('developers.changelog'))], request.path) }}

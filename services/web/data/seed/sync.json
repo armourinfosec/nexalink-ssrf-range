@@ -1,0 +1,37 @@
+{
+ "sync_sources": [
+  {
+   "id": 1,
+   "workspace_id": 1,
+   "name": "Acme CRM accounts",
+   "source_url": "http://hooks.acmecrm.example/api/v3/accounts.json",
+   "schedule": "daily",
+   "last_run_at": "2026-12-23T21:00:00Z",
+   "last_status": "ok",
+   "preview": "{\"accounts\": 214, \"updated\": 6}",
+   "created_at": "2026-07-27T09:00:00Z"
+  },
+  {
+   "id": 2,
+   "workspace_id": 1,
+   "name": "Partner price list",
+   "source_url": "http://files.partnerdrive.example/sync/prices.csv",
+   "schedule": "weekly",
+   "last_run_at": "2026-12-21T09:00:00Z",
+   "last_status": "ok",
+   "preview": "sku,price\nPAL-120,18.50\nPAL-080,12.90",
+   "created_at": "2026-08-26T09:00:00Z"
+  },
+  {
+   "id": 3,
+   "workspace_id": 2,
+   "name": "Survey responses",
+   "source_url": "http://files.partnerdrive.example/sync/survey.json",
+   "schedule": "hourly",
+   "last_run_at": "2026-12-24T07:48:00Z",
+   "last_status": "ok",
+   "preview": "{\"responses\": 1840}",
+   "created_at": "2026-09-25T09:00:00Z"
+  }
+ ]
+}

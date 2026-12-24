@@ -1,0 +1,45 @@
+# Test fixture for the academy (not a real lab): an API lab (REST, technique filter-bypass), Node worker.
+id: rest-01-import-url-filter
+number: 3
+code: REST-01
+title: Connector URL with a blocklist
+category: REST API
+difficulty: Advanced
+technique: filter-bypass
+techniques: [filter-bypass]
+api: rest
+summary: The connectors API refuses `localhost` by name but not by number.
+scenario: NexaLink's REST API lets a workspace register a connector by URL. A blocklist keeps out the obvious internal names.
+objective: Make the connectors worker read the admin service's status page.
+application:
+  feature: REST API → Create connector
+  route: POST /api/v1/connectors
+  entry: /developers
+  operations: [connectors.create]
+  vulnerable_parameter: endpoint_url
+  accounts: [priya.nair]
+api_entry: {endpoint: /api/v1/connectors, docs: /developers#connectors, description: JSON body}
+engine: {worker: connectors, client: "Node http", version: "22.21.1", language: JavaScript}
+cwe: {primary: CWE-918, related: []}
+learning_objectives: [Bypass a string blocklist with another spelling of the address.]
+prerequisites: [BAS-01]
+values:
+  - {name: token, kind: token, length: 16, seed: ["admin:admin.status.token"]}
+completion:
+  type: value-disclosure
+  value: token
+  condition: The status token appears in the connector's test result.
+  evidence: The per-reset token in the job output.
+reset:
+  web_datasets: [connectors]
+  procedure: [Remove connectors created since the last reset.]
+implementation:
+  vulnerable: services/connectors/worker/ops/fetch.js#rest-01-vulnerable
+  secure: services/connectors/worker/ops/fetch.js#rest-01-secure
+source_to_sink: ["`endpoint_url` reaches `http.get()`."]
+root_cause: A blocklist of strings, not of addresses.
+secure_implementation: {summary: The safe fetch checks the resolved address., rules: [R2, R3]}
+remediation: [Check addresses, never names.]
+hints: [Look at what the blocklist matches., Numbers are hosts too., "Try `http://2130706433/`."]
+regression_test: tests/e2e/test_labs.py::test_lab[rest-01-import-url-filter]
+walkthrough: walkthrough.md

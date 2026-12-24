@@ -1,0 +1,324 @@
+{
+ "workspaces": [
+  {
+   "id": 1,
+   "slug": "larkspur",
+   "name": "Larkspur Logistics",
+   "plan": "Team",
+   "policy": "",
+   "features": [],
+   "region": "eu-west-2",
+   "settings": {
+    "timezone": "Europe/London"
+   },
+   "created_at": "2025-11-09T09:00:00Z"
+  },
+  {
+   "id": 2,
+   "slug": "bluefin",
+   "name": "Bluefin Analytics",
+   "plan": "Enterprise",
+   "policy": "trusted_domains_only",
+   "features": [
+    "spaces",
+    "beta_api"
+   ],
+   "region": "eu-west-2",
+   "settings": {
+    "timezone": "Europe/London"
+   },
+   "created_at": "2025-12-09T09:00:00Z"
+  },
+  {
+   "id": 3,
+   "slug": "fernhill",
+   "name": "Fernhill Studio",
+   "plan": "Starter",
+   "policy": "",
+   "features": [],
+   "region": "eu-west-2",
+   "settings": {
+    "timezone": "Europe/London"
+   },
+   "created_at": "2026-07-27T09:00:00Z"
+  }
+ ],
+ "users": [
+  {
+   "id": 1,
+   "username": "maya.chen",
+   "name": "Maya Chen",
+   "email": "maya.chen@larkspur-logistics.example",
+   "password": "member",
+   "title": "Head of Operations",
+   "phone": "+44 117 496 0107",
+   "is_platform_admin": 0,
+   "created_at": "2025-11-28T09:00:00Z"
+  },
+  {
+   "id": 2,
+   "username": "leo.martins",
+   "name": "Leo Martins",
+   "email": "leo.martins@larkspur-logistics.example",
+   "password": "member",
+   "title": "IT Administrator",
+   "phone": "+44 117 496 0114",
+   "is_platform_admin": 0,
+   "created_at": "2025-12-07T09:00:00Z"
+  },
+  {
+   "id": 3,
+   "username": "omar.haddad",
+   "name": "Omar Haddad",
+   "email": "omar.haddad@larkspur-logistics.example",
+   "password": "member",
+   "title": "Account Manager",
+   "phone": "+44 117 496 0121",
+   "is_platform_admin": 0,
+   "created_at": "2025-12-16T09:00:00Z"
+  },
+  {
+   "id": 4,
+   "username": "jonas.weber",
+   "name": "Jonas Weber",
+   "email": "jonas.weber@larkspur-logistics.example",
+   "password": "member",
+   "title": "Logistics Coordinator",
+   "phone": "+44 117 496 0128",
+   "is_platform_admin": 0,
+   "created_at": "2025-12-25T09:00:00Z"
+  },
+  {
+   "id": 5,
+   "username": "priya.nair",
+   "name": "Priya Nair",
+   "email": "priya.nair@bluefin-analytics.example",
+   "password": "member",
+   "title": "Director of Analytics",
+   "phone": "+44 117 496 0135",
+   "is_platform_admin": 0,
+   "created_at": "2026-01-03T09:00:00Z"
+  },
+  {
+   "id": 6,
+   "username": "sam.okafor",
+   "name": "Sam Okafor",
+   "email": "sam.okafor@bluefin-analytics.example",
+   "password": "member",
+   "title": "Data Analyst",
+   "phone": "+44 117 496 0142",
+   "is_platform_admin": 0,
+   "created_at": "2026-01-12T09:00:00Z"
+  },
+  {
+   "id": 7,
+   "username": "ops.platform",
+   "name": "NexaLink Platform Operations",
+   "email": "ops.platform@nexalink.example",
+   "password": "platform",
+   "title": "Platform operations",
+   "phone": "+44 117 496 0149",
+   "is_platform_admin": 1,
+   "created_at": "2026-01-21T09:00:00Z"
+  },
+  {
+   "id": 8,
+   "username": "ana.ribeiro",
+   "name": "Ana Ribeiro",
+   "email": "ana.ribeiro@larkspur-logistics.example",
+   "password": "member",
+   "title": "Customer Success Lead",
+   "phone": "+44 117 496 0156",
+   "is_platform_admin": 0,
+   "created_at": "2026-01-30T09:00:00Z"
+  },
+  {
+   "id": 9,
+   "username": "tom.fisher",
+   "name": "Tom Fisher",
+   "email": "tom.fisher@larkspur-logistics.example",
+   "password": "member",
+   "title": "Finance Controller",
+   "phone": "+44 117 496 0163",
+   "is_platform_admin": 0,
+   "created_at": "2026-02-08T09:00:00Z"
+  },
+  {
+   "id": 10,
+   "username": "grace.liu",
+   "name": "Grace Liu",
+   "email": "grace.liu@bluefin-analytics.example",
+   "password": "member",
+   "title": "Analytics Engineer",
+   "phone": "+44 117 496 0170",
+   "is_platform_admin": 0,
+   "created_at": "2026-02-17T09:00:00Z"
+  },
+  {
+   "id": 11,
+   "username": "daniel.oyelaran",
+   "name": "Daniel Oyelaran",
+   "email": "daniel.oyelaran@bluefin-analytics.example",
+   "password": "member",
+   "title": "Research Analyst",
+   "phone": "+44 117 496 0177",
+   "is_platform_admin": 0,
+   "created_at": "2026-02-26T09:00:00Z"
+  },
+  {
+   "id": 12,
+   "username": "hana.kowalski",
+   "name": "Hana Kowalski",
+   "email": "hana.kowalski@fernhill-studio.example",
+   "password": "member",
+   "title": "Studio Director",
+   "phone": "+44 117 496 0184",
+   "is_platform_admin": 0,
+   "created_at": "2026-03-07T09:00:00Z"
+  },
+  {
+   "id": 13,
+   "username": "felix.brandt",
+   "name": "Felix Brandt",
+   "email": "felix.brandt@fernhill-studio.example",
+   "password": "member",
+   "title": "Designer",
+   "phone": "+44 117 496 0191",
+   "is_platform_admin": 0,
+   "created_at": "2026-03-16T09:00:00Z"
+  },
+  {
+   "id": 14,
+   "username": "rosa.delgado",
+   "name": "Rosa Delgado",
+   "email": "rosa.delgado@fernhill-studio.example",
+   "password": "member",
+   "title": "Producer",
+   "phone": "+44 117 496 0198",
+   "is_platform_admin": 0,
+   "created_at": "2026-03-25T09:00:00Z"
+  }
+ ],
+ "memberships": [
+  {
+   "user_id": 1,
+   "workspace_id": 1,
+   "role": "owner",
+   "joined_at": "2025-11-28T09:00:00Z"
+  },
+  {
+   "user_id": 2,
+   "workspace_id": 1,
+   "role": "admin",
+   "joined_at": "2025-12-07T09:00:00Z"
+  },
+  {
+   "user_id": 3,
+   "workspace_id": 1,
+   "role": "member",
+   "joined_at": "2025-12-16T09:00:00Z"
+  },
+  {
+   "user_id": 4,
+   "workspace_id": 1,
+   "role": "member",
+   "joined_at": "2025-12-25T09:00:00Z"
+  },
+  {
+   "user_id": 5,
+   "workspace_id": 2,
+   "role": "owner",
+   "joined_at": "2026-01-03T09:00:00Z"
+  },
+  {
+   "user_id": 6,
+   "workspace_id": 2,
+   "role": "viewer",
+   "joined_at": "2026-01-12T09:00:00Z"
+  },
+  {
+   "user_id": 8,
+   "workspace_id": 1,
+   "role": "member",
+   "joined_at": "2026-01-30T09:00:00Z"
+  },
+  {
+   "user_id": 9,
+   "workspace_id": 1,
+   "role": "viewer",
+   "joined_at": "2026-02-08T09:00:00Z"
+  },
+  {
+   "user_id": 10,
+   "workspace_id": 2,
+   "role": "admin",
+   "joined_at": "2026-02-17T09:00:00Z"
+  },
+  {
+   "user_id": 11,
+   "workspace_id": 2,
+   "role": "member",
+   "joined_at": "2026-02-26T09:00:00Z"
+  },
+  {
+   "user_id": 12,
+   "workspace_id": 3,
+   "role": "owner",
+   "joined_at": "2026-03-07T09:00:00Z"
+  },
+  {
+   "user_id": 13,
+   "workspace_id": 3,
+   "role": "member",
+   "joined_at": "2026-03-16T09:00:00Z"
+  },
+  {
+   "user_id": 14,
+   "workspace_id": 3,
+   "role": "member",
+   "joined_at": "2026-03-25T09:00:00Z"
+  },
+  {
+   "user_id": 1,
+   "workspace_id": 3,
+   "role": "member",
+   "joined_at": "2026-09-25T09:00:00Z"
+  },
+  {
+   "user_id": 7,
+   "workspace_id": 1,
+   "role": "admin",
+   "joined_at": "2025-11-09T09:00:00Z"
+  },
+  {
+   "user_id": 7,
+   "workspace_id": 2,
+   "role": "admin",
+   "joined_at": "2025-12-09T09:00:00Z"
+  },
+  {
+   "user_id": 7,
+   "workspace_id": 3,
+   "role": "admin",
+   "joined_at": "2026-07-27T09:00:00Z"
+  }
+ ],
+ "invitations": [
+  {
+   "token": "inv-larkspur-warehouse",
+   "workspace_id": 1,
+   "email": "kofi.mensah@larkspur-logistics.example",
+   "role": "member",
+   "invited_by": 1,
+   "created_at": "2026-12-21T09:00:00Z"
+  },
+  {
+   "token": "inv-bluefin-research",
+   "workspace_id": 2,
+   "email": "lena.fischer@bluefin-analytics.example",
+   "role": "viewer",
+   "invited_by": 5,
+   "created_at": "2026-12-18T09:00:00Z"
+  }
+ ]
+}

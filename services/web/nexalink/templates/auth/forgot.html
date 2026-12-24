@@ -1,0 +1,15 @@
+{% extends "auth/_layout.html" %}
+{% block title %}Reset password{% endblock %}
+{% block auth %}
+<h1>Reset your password</h1>
+{% if sent %}
+<div class="notice">If that address belongs to an account, we sent it instructions.</div>
+<p><a href="{{ url_for('auth.login') }}">Back to sign in</a></p>
+{% else %}
+<form method="post" class="form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Work e-mail<input name="email" type="email" required autofocus></label>
+  <button class="btn btn-primary btn-block" type="submit">Send instructions</button>
+</form>
+{% endif %}
+{% endblock %}

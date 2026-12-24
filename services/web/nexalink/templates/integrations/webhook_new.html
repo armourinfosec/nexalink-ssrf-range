@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf with context %}
+{% block title %}New webhook{% endblock %}
+{% block content %}
+{{ page_header('New webhook', 'NexaLink sends a signed JSON POST to your endpoint for each event') }}
+<section class="card narrow">
+  <form method="post" action="{{ url_for('integrations.webhooks') }}" class="form-stack">{{ csrf() }}
+    <label>Name<input name="name" required maxlength="80" placeholder="CRM sync"></label>
+    <label>Endpoint URL<input name="url" type="url" required placeholder="https://hooks.acmecrm.example/nexalink"></label>
+    <fieldset><legend>Events</legend>{% for e in events %}<label class="check"><input type="checkbox" name="events" value="{{ e }}" {% if loop.first %}checked{% endif %}> <code>{{ e }}</code></label>{% endfor %}</fieldset>
+    <button class="btn btn-primary" type="submit">Create webhook</button>
+  </form>
+</section>
+{% endblock %}

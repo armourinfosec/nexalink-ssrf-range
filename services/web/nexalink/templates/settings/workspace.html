@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, status, when with context %}
+{% block title %}Workspace settings{% endblock %}
+{% block content %}
+{% include "settings/_tabs.html" %}
+<div class="grid grid-main">
+  <section class="card">
+    <h2>{{ current_workspace.name }}</h2>
+    <dl class="dl"><dt>Plan</dt><dd>{{ current_workspace.plan }}</dd><dt>Address</dt><dd><code>{{ current_workspace.slug }}</code></dd><dt>Region</dt><dd>{{ current_workspace.region }}</dd><dt>Members</dt><dd>{{ members }}</dd>{% if current_workspace.policy %}<dt>Link policy</dt><dd>Trusted domains only</dd>{% endif %}</dl>
+    <h3>Plan features</h3>
+    <ul class="status-list">{% for f in flags %}<li><span><strong>{{ f.name }}</strong><br><span class="small muted">{{ f.text }}</span></span>{{ status('active' if f.on else 'off') }}</li>{% endfor %}</ul>
+  </section>
+  <section class="card">
+    <h2>Logo</h2>
+    <div class="logo-preview">{% if logo and logo.png_data_uri %}<img src="{{ logo.png_data_uri }}" alt="Workspace logo" height="64">{% else %}{% include "_logo.html" %}{% endif %}</div>
+    {% if has_role('owner', 'admin') %}
+    <form method="post" action="{{ url_for('settings.workspace') }}/logo-url" class="form-stack">{{ csrf() }}
+      <label>Logo from CDN<input name="logo_url" value="{{ logo.source_url if logo else '' }}" placeholder="http://cdn.brightpixel.example/brands/larkspur/logo.png"></label>
+      <button class="btn" type="submit">Use this logo</button>
+    </form>
+    <form method="post" action="{{ url_for('settings.workspace') }}/logo" enctype="multipart/form-data" class="form-stack">{{ csrf() }}
+      <label>Upload logo (SVG)<input name="logo" type="file" accept=".svg,image/svg+xml"></label>
+      <button class="btn" type="submit">Upload</button>
+    </form>
+    {% endif %}
+  </section>
+</div>
+{{ panels('settings.workspace', logo=logo, flags=flags) }}
+{% endblock %}

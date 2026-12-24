@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}NexaLink{% endblock %} · NexaLink</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}app{% endblock %}">
+{% block shell %}
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="topbar">
+  <label for="nav-toggle" class="nav-button" aria-label="Menu"><span></span><span></span><span></span></label>
+  <a class="brand" href="{{ url_for('core.home') }}">{% include "_logo.html" %}<span>NexaLink</span></a>
+  {% if current_user %}
+  <form class="ws-switch" method="post" action="{{ url_for('core.switch') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="sr-only" for="ws-select">Workspace</label>
+    <select id="ws-select" name="workspace_id" data-autosubmit>
+      {% for w in my_workspaces() %}
+      <option value="{{ w.id }}" {% if current_workspace and w.id == current_workspace.id %}selected{% endif %}>{{ w.name }}</option>
+      {% endfor %}
+    </select>
+    <noscript><button class="btn btn-small" type="submit">Switch</button></noscript>
+  </form>
+  <form class="search" method="get" action="{{ url_for('core.search') }}" role="search">
+    <input type="search" name="q" placeholder="Search links, collections, feeds" value="{{ request.args.get('q', '') if request.endpoint == 'core.search' else '' }}" aria-label="Search">
+  </form>
+  <div class="account">
+    <a class="avatar-chip" href="{{ url_for('settings.profile') }}"><span class="avatar">{{ current_user.name[:1] }}</span><span class="who">{{ current_user.name }}<small>{{ (current_role or '')|capitalize }}</small></span></a>
+    <form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-ghost btn-small" type="submit">Sign out</button></form>
+  </div>
+  {% endif %}
+</header>
+<div class="layout">
+  {% if current_user %}
+  <nav class="sidenav" aria-label="Main">
+    <a class="{{ nav_active('/') }}" href="{{ url_for('core.home') }}">Home</a>
+    <div class="nav-group">Links</div>
+    <a class="{{ nav_active('/links') }}" href="{{ url_for('links.index') }}">All links</a>
+    <a class="{{ nav_active('/collections') }}" href="{{ url_for('links.collections') }}">Collections</a>
+    {% if workspace_has('spaces') %}<a class="{{ nav_active('/spaces') }}" href="{{ url_for('spaces.index') }}">Spaces</a>{% endif %}
+    <div class="nav-group">Integrations</div>
+    <a class="{{ nav_active('/integrations/webhooks') }}" href="{{ url_for('integrations.webhooks') }}">Webhooks</a>
+    <a class="{{ nav_active('/integrations/connectors') }}" href="{{ url_for('integrations.connectors') }}">Connectors</a>
+    <a class="{{ nav_active('/automations') }}" href="{{ url_for('integrations.automations') }}">Automations</a>
+    <div class="nav-group">Data</div>
+    <a class="{{ nav_active('/data/imports') }}" href="{{ url_for('data.imports') }}">Imports</a>
+    <a class="{{ nav_active('/data/sync') }}" href="{{ url_for('data.sync') }}">Data sync</a>
+    <a class="{{ nav_active('/feeds') }}" href="{{ url_for('feeds.index') }}">Feeds</a>
+    <a class="{{ nav_active('/monitors') }}" href="{{ url_for('monitors.index') }}">Monitors</a>
+    <div class="nav-group">Exports</div>
+    <a class="{{ nav_active('/exports') }}" href="{{ url_for('exports.index') }}">Exports</a>
+    {% if has_role('owner') %}<a class="{{ nav_active('/reports') }}" href="{{ url_for('exports.reports') }}">Reports <span class="tag">Preview</span></a>{% endif %}
+    {% if has_role('owner', 'admin') %}
+    <div class="nav-group">Admin</div>
+    <a class="{{ nav_active('/admin/members') }}" href="{{ url_for('admin.members') }}">Members</a>
+    <a class="{{ nav_active('/admin/digest') }}" href="{{ url_for('admin.digest') }}">Weekly digest</a>
+    <a class="{{ nav_active('/admin/trusted-domains') }}" href="{{ url_for('admin.trusted_domains') }}">Trusted domains</a>
+    <a class="{{ nav_active('/admin/integrations') }}" href="{{ url_for('admin.ci') }}">Integrations</a>
+    <a class="{{ nav_active('/admin/audit') }}" href="{{ url_for('admin.audit_log') }}">Audit log</a>
+    {% endif %}
+    <div class="nav-group">Workspace</div>
+    <a class="{{ nav_active('/settings') }}" href="{{ url_for('settings.workspace') }}">Settings</a>
+    <a class="{{ nav_active('/developers') }}" href="{{ url_for('developers.index') }}">Developers</a>
+  </nav>
+  {% endif %}
+  <main class="content" id="main">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}<div class="toasts" role="status">{% for cat, msg in messages %}<div class="toast {{ 'toast-error' if cat == 'error' else '' }}">{{ msg }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

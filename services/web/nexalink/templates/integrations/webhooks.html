@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, empty, status, when with context %}
+{% block title %}Webhooks{% endblock %}
+{% block content %}
+{% set acts %}{% if has_role('owner', 'admin') %}<a class="btn btn-primary" href="{{ url_for('integrations.webhook_new') }}">New webhook</a>{% endif %}{% endset %}
+{{ page_header('Webhooks', 'Send NexaLink events to your own endpoints', acts) }}
+{% if webhooks %}
+<section class="card"><table class="table"><thead><tr><th>Name</th><th>Endpoint</th><th>Events</th><th>Deliveries</th><th>Status</th></tr></thead><tbody>
+{% for h in webhooks %}<tr><td><a href="{{ url_for('integrations.webhook', webhook_id=h.id) }}">{{ h.name }}</a></td><td class="break"><code>{{ h.url }}</code></td><td>{{ h.events|replace(',', ', ') }}</td><td>{{ h.delivery_count }}{% if h.failed %} <span class="pill pill-bad">{{ h.failed }} failed</span>{% endif %}</td><td>{{ status('active' if h.active else 'paused') }}</td></tr>{% endfor %}
+</tbody></table></section>
+{% else %}{{ empty('No webhooks yet', 'Subscribe an endpoint to link and import events.') }}{% endif %}
+{% endblock %}

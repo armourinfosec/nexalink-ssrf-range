@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, when with context %}
+{% block title %}{{ m.name }}{% endblock %}
+{% block content %}
+{{ page_header(m.name, m.url) }}
+<div class="grid grid-three">
+  <section class="card stat"><span class="muted small">Status</span>{{ status(m.status) }}</section>
+  <section class="card stat"><span class="muted small">Uptime, last 7 days</span><strong>{{ uptime }}%</strong></section>
+  <section class="card stat"><span class="muted small">Response time</span><strong>{{ m.response_ms ~ ' ms' if m.response_ms else '—' }}</strong></section>
+</div>
+<section class="card"><h2>Recent checks</h2>
+<table class="table"><thead><tr><th>When</th><th>Status</th><th>Response</th><th>Reason</th></tr></thead><tbody>
+{% for r in results[:30] %}<tr><td>{{ when(r.at) }}</td><td>{{ status(r.status) }}</td><td>{{ r.response_ms ~ ' ms' if r.response_ms else '—' }}</td><td>{{ (r.error_class or '')|replace('_', ' ') or '—' }}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

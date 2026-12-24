@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, empty with context %}
+{% block title %}Spaces{% endblock %}
+{% block content %}
+{{ page_header('Spaces', 'Team channels with link previews') }}
+{{ empty('Spaces are part of the Enterprise plan', 'Ask your workspace owner about upgrading.') }}
+{% endblock %}

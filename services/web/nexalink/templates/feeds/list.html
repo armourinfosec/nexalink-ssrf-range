@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, when, empty, host with context %}
+{% block title %}Feeds{% endblock %}
+{% block content %}
+{% set acts %}{% if current_role != 'viewer' %}<a class="btn" href="{{ url_for('feeds.discover') }}">Discover from a website</a> <a class="btn btn-primary" href="{{ url_for('feeds.new') }}">Add feed</a>{% endif %} <a class="btn btn-ghost" href="{{ url_for('feeds.opml') }}">Export OPML</a>{% endset %}
+{{ page_header('Feeds', 'News and updates from your publishers', acts) }}
+{{ panels('feeds.index') }}
+{% if feeds %}<section class="card"><table class="table"><thead><tr><th>Feed</th><th>Publisher</th><th>Items</th><th>Updated</th><th>Status</th></tr></thead><tbody>
+{% for f in feeds %}<tr><td><a href="{{ url_for('feeds.detail', feed_id=f.id) }}">{{ f.title }}</a><br><span class="small muted">{{ host(f.feed_url) }}</span></td><td>{{ f.publisher or '—' }}</td><td>{{ f.item_count }}</td><td>{{ when(f.last_fetched_at) if f.last_fetched_at else '—' }}</td><td>{{ status(f.status) }}</td></tr>{% endfor %}
+</tbody></table></section>{% else %}{{ empty('No feeds yet') }}{% endif %}
+{% endblock %}

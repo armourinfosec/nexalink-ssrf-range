@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, status, when with context %}
+{% block title %}Weekly digest{% endblock %}
+{% block content %}
+{% set acts %}<form method="post" action="{{ url_for('admin.digest') }}/preview">{{ csrf() }}<button class="btn btn-primary" type="submit">Weekly digest preview</button></form>{% endset %}
+{{ page_header('Weekly digest', 'A Monday e-mail with new links, members and what changed', acts) }}
+{{ panels('admin.digest', digests=digests) }}
+<section class="card">
+  {% if digests %}<table class="table"><thead><tr><th>Week</th><th>Recipients</th><th>Status</th><th>Sent</th></tr></thead><tbody>
+  {% for d in digests %}<tr><td>{{ d.week }}</td><td>{{ d.recipients }}</td><td>{{ status(d.status) }}</td><td>{{ when(d.created_at) }}</td></tr>{% endfor %}
+  </tbody></table>{% else %}<p class="muted">No digests sent yet.</p>{% endif %}
+</section>
+{% endblock %}

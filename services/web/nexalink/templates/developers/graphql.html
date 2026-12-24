@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}GraphQL explorer{% endblock %}
+{% block content %}
+{% include "developers/_tabs.html" %}
+<section class="card">
+  <form id="gql-form" class="form-stack" data-endpoint="/graphql">
+    <div class="row">
+      <label class="grow">Query<textarea name="query" rows="12" class="mono">query Recent {
+  viewer { name role }
+  workspace { name plan }
+  links(first: 5) { id title url }
+}</textarea></label>
+      <label class="grow">Variables<textarea name="variables" rows="12" class="mono">{}</textarea></label>
+    </div>
+    <div class="row"><button class="btn btn-primary" type="submit">Run</button><span class="small muted">Runs as you, in {{ current_workspace.name }}.</span></div>
+  </form>
+  <h3>Result</h3>
+  <pre class="code" id="gql-result">Run a query to see the result.</pre>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/explorer.js') }}" defer></script>{% endblock %}

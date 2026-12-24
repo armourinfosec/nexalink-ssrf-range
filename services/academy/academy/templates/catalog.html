@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Labs{% endblock %}
+{% macro bar_line(label, tally) -%}
+  <div class="bar-line"><span>{{ label }}</span><span class="bar"><span data-pct="{{ ((100 * tally.solved / tally.total) if tally.total else 0) | round(1) }}"></span></span><span class="muted">{{ tally.solved }}/{{ tally.total }}</span></div>
+{%- endmacro %}
+{% block content %}
+<section class="hero">
+  <div class="card card-pad">
+    <h1>Server-side request forgery labs</h1>
+    <p class="muted">Find, exploit, understand and fix server-side request forgery inside NexaLink, a realistic link and
+      integration platform whose link previews, webhooks, imports, feeds, connectors, media fetches and PDF exports
+      all make requests for you. Every lab is a real feature of NexaLink's pages, its REST API, its SOAP services or
+      its GraphQL API, on five levels from Beginner to Insane; switch it to the patched build to watch the same
+      request be refused while the feature keeps working.</p>
+    <div class="bars wide">
+      {% for slug, title, tally in category_stats %}{{ bar_line(title, tally) }}{% endfor %}
+    </div>
+  </div>
+  <div class="card card-pad">
+    <div class="stat-row">
+      <svg class="ring" viewBox="0 0 96 96" role="img" aria-label="{{ percent }}% of labs solved">
+        <circle class="ring-track" cx="48" cy="48" r="40" fill="none" stroke-width="8"/>
+        <circle class="ring-fill" cx="48" cy="48" r="40" fill="none" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ percent }} 100" transform="rotate(-90 48 48)"/>
+        <text x="48" y="55" text-anchor="middle">{{ percent }}%</text>
+      </svg>
+      <div class="stat-text">
+        <strong>{{ solved }} / {{ total }}</strong>
+        <span class="muted">labs solved</span><br>
+        <span class="muted small">{{ in_progress }} in progress</span>
+        {% if not validator_online %}<br><span class="muted small">Live status unavailable: is the range running?</span>{% endif %}
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="bars">
+      {% for d, tally in difficulty_stats %}{{ bar_line(d, tally) }}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<form class="filters-bar row between" method="get" action="{{ url_for('academy.catalog') }}" id="lab-filters">
+  <div class="filters" role="group" aria-label="Category">
+    <button class="chip {{ 'on' if not active_category }}" type="submit" name="category" value="">All categories</button>
+    {% for slug, title, tally in category_stats %}
+      <button class="chip {{ 'on' if active_category == slug }}" type="submit" name="category" value="{{ slug }}">{{ title }} ({{ tally.total }})</button>
+    {% endfor %}
+  </div>
+  <div class="controls">
+    <select class="input" name="difficulty" id="f-difficulty" aria-label="Level">
+      <option value="">All levels</option>
+      {% for d in difficulties %}<option value="{{ d }}" {{ 'selected' if d == active_difficulty }}>{{ d }}</option>{% endfor %}
+    </select>
+    <select class="input" name="status" id="f-status" aria-label="Status">
+      <option value="">Any status</option>
+      {% for value, label in status_labels.items() %}
+        <option value="{{ value }}" {{ 'selected' if value == active_status }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <select class="input" name="api" id="f-api" aria-label="API type">
+      <option value="">Any API type</option>
+      {% for slug, label in apis %}<option value="{{ slug }}" {{ 'selected' if slug == active_api }}>{{ label }}</option>{% endfor %}
+    </select>
+    <select class="input" name="engine" id="f-engine" aria-label="Engine (fetch worker)">
+      <option value="">All engines</option>
+      {% for slug, label in engines %}<option value="{{ slug }}" {{ 'selected' if slug == active_engine }}>{{ label }}</option>{% endfor %}
+    </select>
+    <input class="input" type="search" name="q" id="f-search" value="{{ query }}" placeholder="Search labs, routes, CWE…" aria-label="Search labs">
+    <noscript><button class="btn btn-secondary" type="submit">Apply</button></noscript>
+  </div>
+</form>
+
+<div class="grid labs" id="lab-grid">
+  {% for c in cards %}
+    {% set lab = c.lab %}
+    <a class="card lab-card" href="{{ url_for('academy.lab_detail', lab_id=lab.id) }}"
+       data-category="{{ lab.category_slug }}" data-difficulty="{{ lab.difficulty }}" data-status="{{ c.status }}"
+       data-engine="{{ lab.engine_slug }}" data-api="{{ lab.api }}" data-search="{{ c.search }}">
+      <div class="row between">
+        <span class="lab-num">{{ lab.lab_code }}</span>
+        <span class="row badges">
+          {% if c.mode == 'secure' %}<span class="badge b-active" title="This lab runs the patched build">Patched build</span>{% endif %}
+          <span class="badge b-{{ c.status }}">{{ status_labels[c.status] }}</span>
+        </span>
+      </div>
+      <h3>{{ lab.title }}</h3>
+      <p>{{ c.summary | inline }}</p>
+      <div class="meta">
+        <span class="badge b-cat">{{ lab.category }}</span>
+        {% if lab.technique %}<span class="badge b-cat b-technique">{{ lab.technique_title }}</span>{% endif %}
+        <span class="badge {{ lab.difficulty_class }}">{{ lab.difficulty }}</span>
+        <span class="badge b-cwe">{{ lab.cwe.primary }}</span>
+        <span class="badge b-cat">{{ lab.engine_label }}</span>
+      </div>
+    </a>
+  {% endfor %}
+</div>
+<div class="card empty-state {{ '' if not cards else 'hidden' }}" id="lab-empty">{% if total %}No labs match these filters.{% else %}No labs are installed in this build yet.{% endif %}</div>
+{% endblock %}

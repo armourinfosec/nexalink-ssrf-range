@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, status, when with context %}
+{% block title %}Integrations{% endblock %}
+{% block content %}
+{{ page_header('Integrations', 'Connect NexaLink to your build server and metrics agent') }}
+{% set admin_tab = 'ci' %}{% include "admin/_tabs.html" %}
+<div class="grid grid-two">
+{% for i in integrations %}
+  <section class="card">
+    <div class="card-head"><h2>{{ i.name }}</h2>{{ status(i.status) }}</div>
+    <p class="muted small">{{ i.endpoint }}{% if i.connected_at %} · connected {{ when(i.connected_at) }}{% endif %}</p>
+    {% if i.kind == 'ci' %}
+    <form method="post" action="{{ url_for('admin.ci') }}/connect" class="form-stack">{{ csrf() }}<label>Deploy token<input name="token" required autocomplete="off"></label><button class="btn btn-primary" type="submit">Connect</button></form>
+    {% elif i.kind == 'metrics' %}
+    <form method="post" action="{{ url_for('admin.ci')|replace('/ci', '/metrics') }}/connect" class="form-stack">{{ csrf() }}<label>Agent port<input name="port" type="number" min="1" max="65535" required></label><button class="btn btn-primary" type="submit">Connect</button></form>
+    <p class="small muted">Three connection attempts per day.</p>
+    {% endif %}
+  </section>
+{% endfor %}
+</div>
+{{ panels('admin.integrations', integrations=integrations) }}
+{% endblock %}

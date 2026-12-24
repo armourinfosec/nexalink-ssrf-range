@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, when with context %}
+{% block title %}API keys{% endblock %}
+{% block content %}
+{% include "settings/_tabs.html" %}
+{% if new_key %}<div class="notice"><strong>Copy your new key now.</strong> It will not be shown again.<pre class="code" id="new-key">{{ new_key }}</pre></div>{% endif %}
+<div class="grid grid-main">
+  <section class="card">
+    <h2>Your keys</h2>
+    {% if keys %}<table class="table"><thead><tr><th>Name</th><th>Key</th><th>Workspace</th><th>Last used</th><th></th></tr></thead><tbody>
+    {% for k in keys %}<tr><td>{{ k.name }}</td><td><code>{{ k.prefix }}…</code></td><td>{{ k.workspace_name }}</td><td>{{ when(k.last_used_at) if k.last_used_at else 'Never' }}</td><td><form method="post" action="{{ url_for('settings.revoke_key', key_id=k.id) }}">{{ csrf() }}<button class="btn btn-small btn-ghost" type="submit">Revoke</button></form></td></tr>{% endfor %}
+    </tbody></table>{% else %}<p class="muted">You have no API keys.</p>{% endif %}
+  </section>
+  {% if current_role != 'viewer' %}
+  <section class="card"><h2>Create a key</h2><p class="muted small">Keys act as you in {{ current_workspace.name }}. Send them as <code>Authorization: Bearer &lt;key&gt;</code>, or as the WS-Security password for SOAP.</p>
+    <form method="post" action="{{ url_for('settings.api_keys') }}" class="form-stack">{{ csrf() }}<label>Name<input name="name" placeholder="Reporting script" required></label><button class="btn btn-primary" type="submit">Create key</button></form></section>
+  {% endif %}
+</div>
+{% endblock %}

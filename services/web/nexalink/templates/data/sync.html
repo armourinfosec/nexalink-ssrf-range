@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, status, when, empty with context %}
+{% block title %}Data sync{% endblock %}
+{% block content %}
+{{ page_header('Data sync', 'Pull records from a remote source on a schedule') }}
+<div class="grid grid-main">
+  <section class="card">
+    {% if sources %}<table class="table"><thead><tr><th>Source</th><th>Schedule</th><th>Last run</th><th>Status</th></tr></thead><tbody>
+    {% for s in sources %}<tr><td><a href="{{ url_for('data.sync_source', source_id=s.id) }}">{{ s.name }}</a><br><span class="small muted break">{{ s.source_url }}</span></td><td>{{ s.schedule|capitalize }}</td><td>{{ when(s.last_run_at) if s.last_run_at else '—' }}</td><td>{{ status(s.last_status or 'scheduled') }}</td></tr>{% endfor %}
+    </tbody></table>{% else %}{{ empty('No sync sources yet') }}{% endif %}
+  </section>
+  {% if current_role != 'viewer' %}
+  <section class="card"><h2>Add a remote source</h2>
+    <form method="post" action="{{ url_for('data.sync') }}/sources" class="form-stack">{{ csrf() }}
+      <label>Name<input name="name" required placeholder="Partner contacts"></label>
+      <label>Source URL<input name="source_url" required placeholder="https://files.partnerdrive.example/sync/contacts.json"></label>
+      <label>Schedule<select name="schedule"><option value="hourly">Hourly</option><option value="daily" selected>Daily</option><option value="weekly">Weekly</option></select></label>
+      <button class="btn btn-primary" type="submit">Preview and save</button>
+    </form></section>
+  {% endif %}
+</div>
+{{ panels('data.sync', sources=sources) }}
+{% endblock %}

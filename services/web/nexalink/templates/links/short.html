@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="2;url={{ short.target_url }}">
+<title>Redirecting · NexaLink</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}"></head>
+<body class="auth"><main class="auth-shell"><div class="auth-card card">
+<a class="brand brand-large" href="{{ short.target_url }}">{% include "_logo.html" %}<span>NexaLink</span></a>
+<h1>Taking you to your link</h1>
+<p class="muted">Shared by {{ short.workspace_name }}.</p>
+<p><a class="btn btn-primary" href="{{ short.target_url }}">Continue</a></p>
+<p class="small muted break">{{ short.target_url }}</p>
+</div></main></body></html>

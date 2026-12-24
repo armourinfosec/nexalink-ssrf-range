@@ -1,0 +1,2171 @@
+{
+ "feeds": [
+  {
+   "id": 1,
+   "workspace_id": 1,
+   "title": "Northwind News · Latest",
+   "feed_url": "http://www.northwind-news.example/feeds/latest.xml",
+   "site_url": "http://www.northwind-news.example/",
+   "publisher": "Northwind News",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-24T03:00:00Z",
+   "created_at": "2026-06-13T09:00:00Z"
+  },
+  {
+   "id": 2,
+   "workspace_id": 1,
+   "title": "Northwind News · Freight",
+   "feed_url": "http://www.northwind-news.example/feeds/freight.xml",
+   "site_url": "http://www.northwind-news.example/freight",
+   "publisher": "Northwind News",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-24T01:48:00Z",
+   "created_at": "2026-06-19T09:00:00Z"
+  },
+  {
+   "id": 3,
+   "workspace_id": 1,
+   "title": "Harbor Weekly",
+   "feed_url": "http://www.harbor-weekly.example/rss.xml",
+   "site_url": "http://www.harbor-weekly.example/",
+   "publisher": "Harbor Weekly",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-24T00:36:00Z",
+   "created_at": "2026-06-25T09:00:00Z"
+  },
+  {
+   "id": 4,
+   "workspace_id": 1,
+   "title": "Vidcast · Supply Chain Hour",
+   "feed_url": "http://video.vidcast.example/shows/supply-chain-hour/feed.xml",
+   "site_url": "http://video.vidcast.example/shows/supply-chain-hour",
+   "publisher": "Vidcast",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-23T23:24:00Z",
+   "created_at": "2026-07-01T09:00:00Z"
+  },
+  {
+   "id": 5,
+   "workspace_id": 1,
+   "title": "Statusbeam incidents",
+   "feed_url": "http://status.statusbeam.example/history.atom",
+   "site_url": "http://status.statusbeam.example/",
+   "publisher": "Statusbeam",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-23T22:12:00Z",
+   "created_at": "2026-07-07T09:00:00Z"
+  },
+  {
+   "id": 6,
+   "workspace_id": 2,
+   "title": "Northwind News · Markets",
+   "feed_url": "http://www.northwind-news.example/feeds/markets.xml",
+   "site_url": "http://www.northwind-news.example/markets",
+   "publisher": "Northwind News",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-23T21:00:00Z",
+   "created_at": "2026-07-13T09:00:00Z"
+  },
+  {
+   "id": 7,
+   "workspace_id": 2,
+   "title": "Harbor Weekly · Data",
+   "feed_url": "http://www.harbor-weekly.example/data/rss.xml",
+   "site_url": "http://www.harbor-weekly.example/data",
+   "publisher": "Harbor Weekly",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-23T19:48:00Z",
+   "created_at": "2026-07-19T09:00:00Z"
+  },
+  {
+   "id": 8,
+   "workspace_id": 2,
+   "title": "Vidcast · The Numbers Show",
+   "feed_url": "http://video.vidcast.example/shows/the-numbers/feed.xml",
+   "site_url": "http://video.vidcast.example/shows/the-numbers",
+   "publisher": "Vidcast",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-23T18:36:00Z",
+   "created_at": "2026-07-25T09:00:00Z"
+  },
+  {
+   "id": 9,
+   "workspace_id": 2,
+   "title": "BrightPixel stories",
+   "feed_url": "http://cdn.brightpixel.example/stories/feed.atom",
+   "site_url": "http://cdn.brightpixel.example/stories",
+   "publisher": "BrightPixel",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-23T17:24:00Z",
+   "created_at": "2026-07-31T09:00:00Z"
+  },
+  {
+   "id": 10,
+   "workspace_id": 3,
+   "title": "BrightPixel stories",
+   "feed_url": "http://cdn.brightpixel.example/stories/feed.atom",
+   "site_url": "http://cdn.brightpixel.example/stories",
+   "publisher": "BrightPixel",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-23T16:12:00Z",
+   "created_at": "2026-08-06T09:00:00Z"
+  },
+  {
+   "id": 11,
+   "workspace_id": 3,
+   "title": "Harbor Weekly · Design",
+   "feed_url": "http://www.harbor-weekly.example/design/rss.xml",
+   "site_url": "http://www.harbor-weekly.example/design",
+   "publisher": "Harbor Weekly",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-23T15:00:00Z",
+   "created_at": "2026-08-12T09:00:00Z"
+  },
+  {
+   "id": 12,
+   "workspace_id": 3,
+   "title": "Vidcast · Studio Talk",
+   "feed_url": "http://video.vidcast.example/shows/studio-talk/feed.xml",
+   "site_url": "http://video.vidcast.example/shows/studio-talk",
+   "publisher": "Vidcast",
+   "mirror_url": "",
+   "status": "ok",
+   "last_fetched_at": "2026-12-23T13:48:00Z",
+   "created_at": "2026-08-18T09:00:00Z"
+  }
+ ],
+ "feed_items": [
+  {
+   "id": 1,
+   "feed_id": 1,
+   "title": "Annual studio pricing forecast",
+   "link": "http://www.northwind-news.example/studio-pricing-1",
+   "summary": "Planning for studio pricing across the UK.",
+   "guid": "http://www.northwind-news.example/studio-pricing-1",
+   "published_at": "2026-12-24T06:36:00Z"
+  },
+  {
+   "id": 2,
+   "feed_id": 1,
+   "title": "Weekly supplier audits checklist",
+   "link": "http://www.northwind-news.example/supplier-audits-2",
+   "summary": "A closer look at supplier audits with fewer people.",
+   "guid": "http://www.northwind-news.example/supplier-audits-2",
+   "published_at": "2026-12-22T13:48:00Z"
+  },
+  {
+   "id": 3,
+   "feed_id": 1,
+   "title": "Practical rail freight analysis",
+   "link": "http://www.northwind-news.example/rail-freight-3",
+   "summary": "How teams handle rail freight this quarter.",
+   "guid": "http://www.northwind-news.example/rail-freight-3",
+   "published_at": "2026-12-20T21:00:00Z"
+  },
+  {
+   "id": 4,
+   "feed_id": 1,
+   "title": "Northern port congestion review",
+   "link": "http://www.northwind-news.example/port-congestion-4",
+   "summary": "Five lessons on port congestion for mid-sized firms.",
+   "guid": "http://www.northwind-news.example/port-congestion-4",
+   "published_at": "2026-12-19T04:12:00Z"
+  },
+  {
+   "id": 5,
+   "feed_id": 1,
+   "title": "Annual rail freight forecast",
+   "link": "http://www.northwind-news.example/rail-freight-5",
+   "summary": "Planning for rail freight this quarter.",
+   "guid": "http://www.northwind-news.example/rail-freight-5",
+   "published_at": "2026-12-17T11:24:00Z"
+  },
+  {
+   "id": 6,
+   "feed_id": 1,
+   "title": "Independent freight rates forecast",
+   "link": "http://www.northwind-news.example/freight-rates-6",
+   "summary": "How teams handle freight rates across the UK.",
+   "guid": "http://www.northwind-news.example/freight-rates-6",
+   "published_at": "2026-12-15T18:36:00Z"
+  },
+  {
+   "id": 7,
+   "feed_id": 1,
+   "title": "Annual data pipelines notes",
+   "link": "http://www.northwind-news.example/data-pipelines-7",
+   "summary": "What changed in data pipelines in 2027.",
+   "guid": "http://www.northwind-news.example/data-pipelines-7",
+   "published_at": "2026-12-14T01:48:00Z"
+  },
+  {
+   "id": 8,
+   "feed_id": 1,
+   "title": "Northern last-mile delivery checklist",
+   "link": "http://www.northwind-news.example/last-mile-delivery-8",
+   "summary": "The state of last-mile delivery this quarter.",
+   "guid": "http://www.northwind-news.example/last-mile-delivery-8",
+   "published_at": "2026-12-12T09:00:00Z"
+  },
+  {
+   "id": 9,
+   "feed_id": 1,
+   "title": "Regional last-mile delivery notes",
+   "link": "http://www.northwind-news.example/last-mile-delivery-9",
+   "summary": "Five lessons on last-mile delivery for regional hubs.",
+   "guid": "http://www.northwind-news.example/last-mile-delivery-9",
+   "published_at": "2026-12-10T16:12:00Z"
+  },
+  {
+   "id": 10,
+   "feed_id": 1,
+   "title": "Northern studio pricing forecast",
+   "link": "http://www.northwind-news.example/studio-pricing-10",
+   "summary": "Planning for studio pricing across the UK.",
+   "guid": "http://www.northwind-news.example/studio-pricing-10",
+   "published_at": "2026-12-08T23:24:00Z"
+  },
+  {
+   "id": 11,
+   "feed_id": 1,
+   "title": "Practical fleet electrification briefing",
+   "link": "http://www.northwind-news.example/fleet-electrification-11",
+   "summary": "Five lessons on fleet electrification across the UK.",
+   "guid": "http://www.northwind-news.example/fleet-electrification-11",
+   "published_at": "2026-12-07T06:36:00Z"
+  },
+  {
+   "id": 12,
+   "feed_id": 1,
+   "title": "Updated fleet electrification outlook",
+   "link": "http://www.northwind-news.example/fleet-electrification-12",
+   "summary": "Notes on fleet electrification for regional hubs.",
+   "guid": "http://www.northwind-news.example/fleet-electrification-12",
+   "published_at": "2026-12-05T13:48:00Z"
+  },
+  {
+   "id": 13,
+   "feed_id": 1,
+   "title": "Revised supplier audits report",
+   "link": "http://www.northwind-news.example/supplier-audits-13",
+   "summary": "The state of supplier audits after the winter peak.",
+   "guid": "http://www.northwind-news.example/supplier-audits-13",
+   "published_at": "2026-12-03T21:00:00Z"
+  },
+  {
+   "id": 14,
+   "feed_id": 1,
+   "title": "Annual fuel surcharges checklist",
+   "link": "http://www.northwind-news.example/fuel-surcharges-14",
+   "summary": "Notes on fuel surcharges across the UK.",
+   "guid": "http://www.northwind-news.example/fuel-surcharges-14",
+   "published_at": "2026-12-02T04:12:00Z"
+  },
+  {
+   "id": 15,
+   "feed_id": 1,
+   "title": "Independent client onboarding outlook",
+   "link": "http://www.northwind-news.example/client-onboarding-15",
+   "summary": "What changed in client onboarding this quarter.",
+   "guid": "http://www.northwind-news.example/client-onboarding-15",
+   "published_at": "2026-11-30T11:24:00Z"
+  },
+  {
+   "id": 16,
+   "feed_id": 2,
+   "title": "Weekly studio pricing survey",
+   "link": "http://www.northwind-news.example/freight/studio-pricing-16",
+   "summary": "Notes on studio pricing after the winter peak.",
+   "guid": "http://www.northwind-news.example/freight/studio-pricing-16",
+   "published_at": "2026-12-24T04:12:00Z"
+  },
+  {
+   "id": 17,
+   "feed_id": 2,
+   "title": "Midland brand refresh notes",
+   "link": "http://www.northwind-news.example/freight/brand-refresh-17",
+   "summary": "How teams handle brand refresh with fewer people.",
+   "guid": "http://www.northwind-news.example/freight/brand-refresh-17",
+   "published_at": "2026-12-22T11:24:00Z"
+  },
+  {
+   "id": 18,
+   "feed_id": 2,
+   "title": "Early freight rates briefing",
+   "link": "http://www.northwind-news.example/freight/freight-rates-18",
+   "summary": "The state of freight rates this quarter.",
+   "guid": "http://www.northwind-news.example/freight/freight-rates-18",
+   "published_at": "2026-12-20T18:36:00Z"
+  },
+  {
+   "id": 19,
+   "feed_id": 2,
+   "title": "Updated pricing models analysis",
+   "link": "http://www.northwind-news.example/freight/pricing-models-19",
+   "summary": "The state of pricing models across the UK.",
+   "guid": "http://www.northwind-news.example/freight/pricing-models-19",
+   "published_at": "2026-12-19T01:48:00Z"
+  },
+  {
+   "id": 20,
+   "feed_id": 2,
+   "title": "Practical supplier audits guide",
+   "link": "http://www.northwind-news.example/freight/supplier-audits-20",
+   "summary": "How teams handle supplier audits this quarter.",
+   "guid": "http://www.northwind-news.example/freight/supplier-audits-20",
+   "published_at": "2026-12-17T09:00:00Z"
+  },
+  {
+   "id": 21,
+   "feed_id": 2,
+   "title": "Midland data pipelines notes",
+   "link": "http://www.northwind-news.example/freight/data-pipelines-21",
+   "summary": "The state of data pipelines in 2027.",
+   "guid": "http://www.northwind-news.example/freight/data-pipelines-21",
+   "published_at": "2026-12-15T16:12:00Z"
+  },
+  {
+   "id": 22,
+   "feed_id": 2,
+   "title": "Revised data pipelines report",
+   "link": "http://www.northwind-news.example/freight/data-pipelines-22",
+   "summary": "Costs and trade-offs of data pipelines for regional hubs.",
+   "guid": "http://www.northwind-news.example/freight/data-pipelines-22",
+   "published_at": "2026-12-13T23:24:00Z"
+  },
+  {
+   "id": 23,
+   "feed_id": 2,
+   "title": "Annual customer churn outlook",
+   "link": "http://www.northwind-news.example/freight/customer-churn-23",
+   "summary": "A closer look at customer churn for regional hubs.",
+   "guid": "http://www.northwind-news.example/freight/customer-churn-23",
+   "published_at": "2026-12-12T06:36:00Z"
+  },
+  {
+   "id": 24,
+   "feed_id": 2,
+   "title": "Updated cross-dock planning analysis",
+   "link": "http://www.northwind-news.example/freight/cross-dock-planning-24",
+   "summary": "Costs and trade-offs of cross-dock planning for mid-sized firms.",
+   "guid": "http://www.northwind-news.example/freight/cross-dock-planning-24",
+   "published_at": "2026-12-10T13:48:00Z"
+  },
+  {
+   "id": 25,
+   "feed_id": 2,
+   "title": "Northern returns handling review",
+   "link": "http://www.northwind-news.example/freight/returns-handling-25",
+   "summary": "A closer look at returns handling this quarter.",
+   "guid": "http://www.northwind-news.example/freight/returns-handling-25",
+   "published_at": "2026-12-08T21:00:00Z"
+  },
+  {
+   "id": 26,
+   "feed_id": 2,
+   "title": "Northern studio pricing guide",
+   "link": "http://www.northwind-news.example/freight/studio-pricing-26",
+   "summary": "The state of studio pricing this quarter.",
+   "guid": "http://www.northwind-news.example/freight/studio-pricing-26",
+   "published_at": "2026-12-07T04:12:00Z"
+  },
+  {
+   "id": 27,
+   "feed_id": 2,
+   "title": "Weekly survey design report",
+   "link": "http://www.northwind-news.example/freight/survey-design-27",
+   "summary": "Notes on survey design with fewer people.",
+   "guid": "http://www.northwind-news.example/freight/survey-design-27",
+   "published_at": "2026-12-05T11:24:00Z"
+  },
+  {
+   "id": 28,
+   "feed_id": 2,
+   "title": "Quarterly studio pricing survey",
+   "link": "http://www.northwind-news.example/freight/studio-pricing-28",
+   "summary": "A closer look at studio pricing with fewer people.",
+   "guid": "http://www.northwind-news.example/freight/studio-pricing-28",
+   "published_at": "2026-12-03T18:36:00Z"
+  },
+  {
+   "id": 29,
+   "feed_id": 2,
+   "title": "Early data pipelines survey",
+   "link": "http://www.northwind-news.example/freight/data-pipelines-29",
+   "summary": "The state of data pipelines for regional hubs.",
+   "guid": "http://www.northwind-news.example/freight/data-pipelines-29",
+   "published_at": "2026-12-02T01:48:00Z"
+  },
+  {
+   "id": 30,
+   "feed_id": 2,
+   "title": "Quarterly customs filings analysis",
+   "link": "http://www.northwind-news.example/freight/customs-filings-30",
+   "summary": "Notes on customs filings in 2027.",
+   "guid": "http://www.northwind-news.example/freight/customs-filings-30",
+   "published_at": "2026-11-30T09:00:00Z"
+  },
+  {
+   "id": 31,
+   "feed_id": 3,
+   "title": "Coastal fleet electrification notes",
+   "link": "http://www.harbor-weekly.example/fleet-electrification-31",
+   "summary": "Notes on fleet electrification after the winter peak.",
+   "guid": "http://www.harbor-weekly.example/fleet-electrification-31",
+   "published_at": "2026-12-24T01:48:00Z"
+  },
+  {
+   "id": 32,
+   "feed_id": 3,
+   "title": "Early last-mile delivery forecast",
+   "link": "http://www.harbor-weekly.example/last-mile-delivery-32",
+   "summary": "Five lessons on last-mile delivery this quarter.",
+   "guid": "http://www.harbor-weekly.example/last-mile-delivery-32",
+   "published_at": "2026-12-22T09:00:00Z"
+  },
+  {
+   "id": 33,
+   "feed_id": 3,
+   "title": "Early customs filings checklist",
+   "link": "http://www.harbor-weekly.example/customs-filings-33",
+   "summary": "Five lessons on customs filings after the winter peak.",
+   "guid": "http://www.harbor-weekly.example/customs-filings-33",
+   "published_at": "2026-12-20T16:12:00Z"
+  },
+  {
+   "id": 34,
+   "feed_id": 3,
+   "title": "Independent warehouse automation review",
+   "link": "http://www.harbor-weekly.example/warehouse-automation-34",
+   "summary": "The state of warehouse automation for regional hubs.",
+   "guid": "http://www.harbor-weekly.example/warehouse-automation-34",
+   "published_at": "2026-12-18T23:24:00Z"
+  },
+  {
+   "id": 35,
+   "feed_id": 3,
+   "title": "Weekly port congestion report",
+   "link": "http://www.harbor-weekly.example/port-congestion-35",
+   "summary": "Planning for port congestion with fewer people.",
+   "guid": "http://www.harbor-weekly.example/port-congestion-35",
+   "published_at": "2026-12-17T06:36:00Z"
+  },
+  {
+   "id": 36,
+   "feed_id": 3,
+   "title": "Independent market sizing notes",
+   "link": "http://www.harbor-weekly.example/market-sizing-36",
+   "summary": "How teams handle market sizing this quarter.",
+   "guid": "http://www.harbor-weekly.example/market-sizing-36",
+   "published_at": "2026-12-15T13:48:00Z"
+  },
+  {
+   "id": 37,
+   "feed_id": 3,
+   "title": "Regional survey design survey",
+   "link": "http://www.harbor-weekly.example/survey-design-37",
+   "summary": "The state of survey design with fewer people.",
+   "guid": "http://www.harbor-weekly.example/survey-design-37",
+   "published_at": "2026-12-13T21:00:00Z"
+  },
+  {
+   "id": 38,
+   "feed_id": 3,
+   "title": "Independent warehouse automation notes",
+   "link": "http://www.harbor-weekly.example/warehouse-automation-38",
+   "summary": "A closer look at warehouse automation for regional hubs.",
+   "guid": "http://www.harbor-weekly.example/warehouse-automation-38",
+   "published_at": "2026-12-12T04:12:00Z"
+  },
+  {
+   "id": 39,
+   "feed_id": 3,
+   "title": "Annual cross-dock planning report",
+   "link": "http://www.harbor-weekly.example/cross-dock-planning-39",
+   "summary": "The state of cross-dock planning after the winter peak.",
+   "guid": "http://www.harbor-weekly.example/cross-dock-planning-39",
+   "published_at": "2026-12-10T11:24:00Z"
+  },
+  {
+   "id": 40,
+   "feed_id": 3,
+   "title": "Quarterly customs filings forecast",
+   "link": "http://www.harbor-weekly.example/customs-filings-40",
+   "summary": "Planning for customs filings in 2027.",
+   "guid": "http://www.harbor-weekly.example/customs-filings-40",
+   "published_at": "2026-12-08T18:36:00Z"
+  },
+  {
+   "id": 41,
+   "feed_id": 3,
+   "title": "Midland survey design review",
+   "link": "http://www.harbor-weekly.example/survey-design-41",
+   "summary": "What changed in survey design after the winter peak.",
+   "guid": "http://www.harbor-weekly.example/survey-design-41",
+   "published_at": "2026-12-07T01:48:00Z"
+  },
+  {
+   "id": 42,
+   "feed_id": 3,
+   "title": "Northern carrier contracts briefing",
+   "link": "http://www.harbor-weekly.example/carrier-contracts-42",
+   "summary": "Five lessons on carrier contracts this quarter.",
+   "guid": "http://www.harbor-weekly.example/carrier-contracts-42",
+   "published_at": "2026-12-05T09:00:00Z"
+  },
+  {
+   "id": 43,
+   "feed_id": 3,
+   "title": "Updated returns handling notes",
+   "link": "http://www.harbor-weekly.example/returns-handling-43",
+   "summary": "How teams handle returns handling across the UK.",
+   "guid": "http://www.harbor-weekly.example/returns-handling-43",
+   "published_at": "2026-12-03T16:12:00Z"
+  },
+  {
+   "id": 44,
+   "feed_id": 3,
+   "title": "Midland inventory turns survey",
+   "link": "http://www.harbor-weekly.example/inventory-turns-44",
+   "summary": "Planning for inventory turns for mid-sized firms.",
+   "guid": "http://www.harbor-weekly.example/inventory-turns-44",
+   "published_at": "2026-12-01T23:24:00Z"
+  },
+  {
+   "id": 45,
+   "feed_id": 3,
+   "title": "Updated studio pricing briefing",
+   "link": "http://www.harbor-weekly.example/studio-pricing-45",
+   "summary": "Notes on studio pricing after the winter peak.",
+   "guid": "http://www.harbor-weekly.example/studio-pricing-45",
+   "published_at": "2026-11-30T06:36:00Z"
+  },
+  {
+   "id": 46,
+   "feed_id": 4,
+   "title": "Updated data pipelines notes",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/data-pipelines-46",
+   "summary": "Five lessons on data pipelines with fewer people.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/data-pipelines-46",
+   "published_at": "2026-12-23T23:24:00Z"
+  },
+  {
+   "id": 47,
+   "feed_id": 4,
+   "title": "Independent typography survey",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/typography-47",
+   "summary": "Costs and trade-offs of typography for regional hubs.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/typography-47",
+   "published_at": "2026-12-22T06:36:00Z"
+  },
+  {
+   "id": 48,
+   "feed_id": 4,
+   "title": "Regional port congestion outlook",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/port-congestion-48",
+   "summary": "Notes on port congestion after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/port-congestion-48",
+   "published_at": "2026-12-20T13:48:00Z"
+  },
+  {
+   "id": 49,
+   "feed_id": 4,
+   "title": "Northern typography forecast",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/typography-49",
+   "summary": "What changed in typography across the UK.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/typography-49",
+   "published_at": "2026-12-18T21:00:00Z"
+  },
+  {
+   "id": 50,
+   "feed_id": 4,
+   "title": "Regional studio pricing analysis",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/studio-pricing-50",
+   "summary": "What changed in studio pricing for mid-sized firms.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/studio-pricing-50",
+   "published_at": "2026-12-17T04:12:00Z"
+  },
+  {
+   "id": 51,
+   "feed_id": 4,
+   "title": "Weekly demand planning survey",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/demand-planning-51",
+   "summary": "Planning for demand planning for regional hubs.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/demand-planning-51",
+   "published_at": "2026-12-15T11:24:00Z"
+  },
+  {
+   "id": 52,
+   "feed_id": 4,
+   "title": "Midland market sizing forecast",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/market-sizing-52",
+   "summary": "Costs and trade-offs of market sizing in 2027.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/market-sizing-52",
+   "published_at": "2026-12-13T18:36:00Z"
+  },
+  {
+   "id": 53,
+   "feed_id": 4,
+   "title": "Weekly port congestion checklist",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/port-congestion-53",
+   "summary": "Planning for port congestion with fewer people.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/port-congestion-53",
+   "published_at": "2026-12-12T01:48:00Z"
+  },
+  {
+   "id": 54,
+   "feed_id": 4,
+   "title": "Midland market sizing analysis",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/market-sizing-54",
+   "summary": "A closer look at market sizing for mid-sized firms.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/market-sizing-54",
+   "published_at": "2026-12-10T09:00:00Z"
+  },
+  {
+   "id": 55,
+   "feed_id": 4,
+   "title": "Updated freight rates review",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/freight-rates-55",
+   "summary": "Notes on freight rates across the UK.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/freight-rates-55",
+   "published_at": "2026-12-08T16:12:00Z"
+  },
+  {
+   "id": 56,
+   "feed_id": 4,
+   "title": "Practical typography analysis",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/typography-56",
+   "summary": "Notes on typography after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/typography-56",
+   "published_at": "2026-12-06T23:24:00Z"
+  },
+  {
+   "id": 57,
+   "feed_id": 4,
+   "title": "Midland rail freight review",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/rail-freight-57",
+   "summary": "The state of rail freight this quarter.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/rail-freight-57",
+   "published_at": "2026-12-05T06:36:00Z"
+  },
+  {
+   "id": 58,
+   "feed_id": 4,
+   "title": "Revised cross-dock planning checklist",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/cross-dock-planning-58",
+   "summary": "How teams handle cross-dock planning across the UK.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/cross-dock-planning-58",
+   "published_at": "2026-12-03T13:48:00Z"
+  },
+  {
+   "id": 59,
+   "feed_id": 4,
+   "title": "Updated cross-dock planning report",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/cross-dock-planning-59",
+   "summary": "A closer look at cross-dock planning in 2027.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/cross-dock-planning-59",
+   "published_at": "2026-12-01T21:00:00Z"
+  },
+  {
+   "id": 60,
+   "feed_id": 4,
+   "title": "Quarterly cold chain capacity analysis",
+   "link": "http://video.vidcast.example/shows/supply-chain-hour/cold-chain-capacity-60",
+   "summary": "The state of cold chain capacity after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/supply-chain-hour/cold-chain-capacity-60",
+   "published_at": "2026-11-30T04:12:00Z"
+  },
+  {
+   "id": 61,
+   "feed_id": 5,
+   "title": "Midland warehouse automation notes",
+   "link": "http://status.statusbeam.example/warehouse-automation-61",
+   "summary": "Five lessons on warehouse automation with fewer people.",
+   "guid": "http://status.statusbeam.example/warehouse-automation-61",
+   "published_at": "2026-12-23T21:00:00Z"
+  },
+  {
+   "id": 62,
+   "feed_id": 5,
+   "title": "Practical fuel surcharges briefing",
+   "link": "http://status.statusbeam.example/fuel-surcharges-62",
+   "summary": "Five lessons on fuel surcharges for regional hubs.",
+   "guid": "http://status.statusbeam.example/fuel-surcharges-62",
+   "published_at": "2026-12-22T04:12:00Z"
+  },
+  {
+   "id": 63,
+   "feed_id": 5,
+   "title": "Weekly market sizing checklist",
+   "link": "http://status.statusbeam.example/market-sizing-63",
+   "summary": "How teams handle market sizing this quarter.",
+   "guid": "http://status.statusbeam.example/market-sizing-63",
+   "published_at": "2026-12-20T11:24:00Z"
+  },
+  {
+   "id": 64,
+   "feed_id": 5,
+   "title": "Midland pricing models checklist",
+   "link": "http://status.statusbeam.example/pricing-models-64",
+   "summary": "A closer look at pricing models across the UK.",
+   "guid": "http://status.statusbeam.example/pricing-models-64",
+   "published_at": "2026-12-18T18:36:00Z"
+  },
+  {
+   "id": 65,
+   "feed_id": 5,
+   "title": "Revised survey design analysis",
+   "link": "http://status.statusbeam.example/survey-design-65",
+   "summary": "What changed in survey design in 2027.",
+   "guid": "http://status.statusbeam.example/survey-design-65",
+   "published_at": "2026-12-17T01:48:00Z"
+  },
+  {
+   "id": 66,
+   "feed_id": 5,
+   "title": "Regional port congestion briefing",
+   "link": "http://status.statusbeam.example/port-congestion-66",
+   "summary": "The state of port congestion with fewer people.",
+   "guid": "http://status.statusbeam.example/port-congestion-66",
+   "published_at": "2026-12-15T09:00:00Z"
+  },
+  {
+   "id": 67,
+   "feed_id": 5,
+   "title": "Regional rail freight review",
+   "link": "http://status.statusbeam.example/rail-freight-67",
+   "summary": "How teams handle rail freight with fewer people.",
+   "guid": "http://status.statusbeam.example/rail-freight-67",
+   "published_at": "2026-12-13T16:12:00Z"
+  },
+  {
+   "id": 68,
+   "feed_id": 5,
+   "title": "Weekly fuel surcharges analysis",
+   "link": "http://status.statusbeam.example/fuel-surcharges-68",
+   "summary": "Five lessons on fuel surcharges for mid-sized firms.",
+   "guid": "http://status.statusbeam.example/fuel-surcharges-68",
+   "published_at": "2026-12-11T23:24:00Z"
+  },
+  {
+   "id": 69,
+   "feed_id": 5,
+   "title": "Quarterly inventory turns review",
+   "link": "http://status.statusbeam.example/inventory-turns-69",
+   "summary": "How teams handle inventory turns with fewer people.",
+   "guid": "http://status.statusbeam.example/inventory-turns-69",
+   "published_at": "2026-12-10T06:36:00Z"
+  },
+  {
+   "id": 70,
+   "feed_id": 5,
+   "title": "Regional customer churn briefing",
+   "link": "http://status.statusbeam.example/customer-churn-70",
+   "summary": "What changed in customer churn this quarter.",
+   "guid": "http://status.statusbeam.example/customer-churn-70",
+   "published_at": "2026-12-08T13:48:00Z"
+  },
+  {
+   "id": 71,
+   "feed_id": 5,
+   "title": "Quarterly rail freight notes",
+   "link": "http://status.statusbeam.example/rail-freight-71",
+   "summary": "A closer look at rail freight with fewer people.",
+   "guid": "http://status.statusbeam.example/rail-freight-71",
+   "published_at": "2026-12-06T21:00:00Z"
+  },
+  {
+   "id": 72,
+   "feed_id": 5,
+   "title": "Practical customs filings report",
+   "link": "http://status.statusbeam.example/customs-filings-72",
+   "summary": "What changed in customs filings in 2027.",
+   "guid": "http://status.statusbeam.example/customs-filings-72",
+   "published_at": "2026-12-05T04:12:00Z"
+  },
+  {
+   "id": 73,
+   "feed_id": 5,
+   "title": "Midland returns handling guide",
+   "link": "http://status.statusbeam.example/returns-handling-73",
+   "summary": "The state of returns handling this quarter.",
+   "guid": "http://status.statusbeam.example/returns-handling-73",
+   "published_at": "2026-12-03T11:24:00Z"
+  },
+  {
+   "id": 74,
+   "feed_id": 5,
+   "title": "Annual brand refresh report",
+   "link": "http://status.statusbeam.example/brand-refresh-74",
+   "summary": "A closer look at brand refresh after the winter peak.",
+   "guid": "http://status.statusbeam.example/brand-refresh-74",
+   "published_at": "2026-12-01T18:36:00Z"
+  },
+  {
+   "id": 75,
+   "feed_id": 5,
+   "title": "Midland inventory turns forecast",
+   "link": "http://status.statusbeam.example/inventory-turns-75",
+   "summary": "Notes on inventory turns in 2027.",
+   "guid": "http://status.statusbeam.example/inventory-turns-75",
+   "published_at": "2026-11-30T01:48:00Z"
+  },
+  {
+   "id": 76,
+   "feed_id": 6,
+   "title": "Updated freight rates outlook",
+   "link": "http://www.northwind-news.example/markets/freight-rates-76",
+   "summary": "Planning for freight rates after the winter peak.",
+   "guid": "http://www.northwind-news.example/markets/freight-rates-76",
+   "published_at": "2026-12-23T18:36:00Z"
+  },
+  {
+   "id": 77,
+   "feed_id": 6,
+   "title": "Practical fleet electrification checklist",
+   "link": "http://www.northwind-news.example/markets/fleet-electrification-77",
+   "summary": "Planning for fleet electrification in 2027.",
+   "guid": "http://www.northwind-news.example/markets/fleet-electrification-77",
+   "published_at": "2026-12-22T01:48:00Z"
+  },
+  {
+   "id": 78,
+   "feed_id": 6,
+   "title": "Revised supplier audits forecast",
+   "link": "http://www.northwind-news.example/markets/supplier-audits-78",
+   "summary": "Planning for supplier audits after the winter peak.",
+   "guid": "http://www.northwind-news.example/markets/supplier-audits-78",
+   "published_at": "2026-12-20T09:00:00Z"
+  },
+  {
+   "id": 79,
+   "feed_id": 6,
+   "title": "Annual carrier contracts guide",
+   "link": "http://www.northwind-news.example/markets/carrier-contracts-79",
+   "summary": "How teams handle carrier contracts in 2027.",
+   "guid": "http://www.northwind-news.example/markets/carrier-contracts-79",
+   "published_at": "2026-12-18T16:12:00Z"
+  },
+  {
+   "id": 80,
+   "feed_id": 6,
+   "title": "Northern fleet electrification briefing",
+   "link": "http://www.northwind-news.example/markets/fleet-electrification-80",
+   "summary": "What changed in fleet electrification this quarter.",
+   "guid": "http://www.northwind-news.example/markets/fleet-electrification-80",
+   "published_at": "2026-12-16T23:24:00Z"
+  },
+  {
+   "id": 81,
+   "feed_id": 6,
+   "title": "Coastal cross-dock planning survey",
+   "link": "http://www.northwind-news.example/markets/cross-dock-planning-81",
+   "summary": "Costs and trade-offs of cross-dock planning for regional hubs.",
+   "guid": "http://www.northwind-news.example/markets/cross-dock-planning-81",
+   "published_at": "2026-12-15T06:36:00Z"
+  },
+  {
+   "id": 82,
+   "feed_id": 6,
+   "title": "Regional brand refresh analysis",
+   "link": "http://www.northwind-news.example/markets/brand-refresh-82",
+   "summary": "Notes on brand refresh this quarter.",
+   "guid": "http://www.northwind-news.example/markets/brand-refresh-82",
+   "published_at": "2026-12-13T13:48:00Z"
+  },
+  {
+   "id": 83,
+   "feed_id": 6,
+   "title": "Weekly customs filings survey",
+   "link": "http://www.northwind-news.example/markets/customs-filings-83",
+   "summary": "What changed in customs filings with fewer people.",
+   "guid": "http://www.northwind-news.example/markets/customs-filings-83",
+   "published_at": "2026-12-11T21:00:00Z"
+  },
+  {
+   "id": 84,
+   "feed_id": 6,
+   "title": "Revised returns handling report",
+   "link": "http://www.northwind-news.example/markets/returns-handling-84",
+   "summary": "Costs and trade-offs of returns handling after the winter peak.",
+   "guid": "http://www.northwind-news.example/markets/returns-handling-84",
+   "published_at": "2026-12-10T04:12:00Z"
+  },
+  {
+   "id": 85,
+   "feed_id": 6,
+   "title": "Northern cross-dock planning survey",
+   "link": "http://www.northwind-news.example/markets/cross-dock-planning-85",
+   "summary": "Notes on cross-dock planning for regional hubs.",
+   "guid": "http://www.northwind-news.example/markets/cross-dock-planning-85",
+   "published_at": "2026-12-08T11:24:00Z"
+  },
+  {
+   "id": 86,
+   "feed_id": 6,
+   "title": "Revised pricing models forecast",
+   "link": "http://www.northwind-news.example/markets/pricing-models-86",
+   "summary": "What changed in pricing models across the UK.",
+   "guid": "http://www.northwind-news.example/markets/pricing-models-86",
+   "published_at": "2026-12-06T18:36:00Z"
+  },
+  {
+   "id": 87,
+   "feed_id": 6,
+   "title": "Independent survey design survey",
+   "link": "http://www.northwind-news.example/markets/survey-design-87",
+   "summary": "Five lessons on survey design across the UK.",
+   "guid": "http://www.northwind-news.example/markets/survey-design-87",
+   "published_at": "2026-12-05T01:48:00Z"
+  },
+  {
+   "id": 88,
+   "feed_id": 6,
+   "title": "Midland cross-dock planning briefing",
+   "link": "http://www.northwind-news.example/markets/cross-dock-planning-88",
+   "summary": "A closer look at cross-dock planning in 2027.",
+   "guid": "http://www.northwind-news.example/markets/cross-dock-planning-88",
+   "published_at": "2026-12-03T09:00:00Z"
+  },
+  {
+   "id": 89,
+   "feed_id": 6,
+   "title": "Weekly customer churn checklist",
+   "link": "http://www.northwind-news.example/markets/customer-churn-89",
+   "summary": "Notes on customer churn in 2027.",
+   "guid": "http://www.northwind-news.example/markets/customer-churn-89",
+   "published_at": "2026-12-01T16:12:00Z"
+  },
+  {
+   "id": 90,
+   "feed_id": 6,
+   "title": "Weekly last-mile delivery checklist",
+   "link": "http://www.northwind-news.example/markets/last-mile-delivery-90",
+   "summary": "Planning for last-mile delivery with fewer people.",
+   "guid": "http://www.northwind-news.example/markets/last-mile-delivery-90",
+   "published_at": "2026-11-29T23:24:00Z"
+  },
+  {
+   "id": 91,
+   "feed_id": 7,
+   "title": "Weekly returns handling report",
+   "link": "http://www.harbor-weekly.example/data/returns-handling-91",
+   "summary": "The state of returns handling with fewer people.",
+   "guid": "http://www.harbor-weekly.example/data/returns-handling-91",
+   "published_at": "2026-12-23T16:12:00Z"
+  },
+  {
+   "id": 92,
+   "feed_id": 7,
+   "title": "Independent supplier audits notes",
+   "link": "http://www.harbor-weekly.example/data/supplier-audits-92",
+   "summary": "Costs and trade-offs of supplier audits for regional hubs.",
+   "guid": "http://www.harbor-weekly.example/data/supplier-audits-92",
+   "published_at": "2026-12-21T23:24:00Z"
+  },
+  {
+   "id": 93,
+   "feed_id": 7,
+   "title": "Revised last-mile delivery briefing",
+   "link": "http://www.harbor-weekly.example/data/last-mile-delivery-93",
+   "summary": "A closer look at last-mile delivery for regional hubs.",
+   "guid": "http://www.harbor-weekly.example/data/last-mile-delivery-93",
+   "published_at": "2026-12-20T06:36:00Z"
+  },
+  {
+   "id": 94,
+   "feed_id": 7,
+   "title": "Midland port congestion checklist",
+   "link": "http://www.harbor-weekly.example/data/port-congestion-94",
+   "summary": "The state of port congestion for regional hubs.",
+   "guid": "http://www.harbor-weekly.example/data/port-congestion-94",
+   "published_at": "2026-12-18T13:48:00Z"
+  },
+  {
+   "id": 95,
+   "feed_id": 7,
+   "title": "Revised cold chain capacity checklist",
+   "link": "http://www.harbor-weekly.example/data/cold-chain-capacity-95",
+   "summary": "Five lessons on cold chain capacity across the UK.",
+   "guid": "http://www.harbor-weekly.example/data/cold-chain-capacity-95",
+   "published_at": "2026-12-16T21:00:00Z"
+  },
+  {
+   "id": 96,
+   "feed_id": 7,
+   "title": "Revised data pipelines checklist",
+   "link": "http://www.harbor-weekly.example/data/data-pipelines-96",
+   "summary": "What changed in data pipelines in 2027.",
+   "guid": "http://www.harbor-weekly.example/data/data-pipelines-96",
+   "published_at": "2026-12-15T04:12:00Z"
+  },
+  {
+   "id": 97,
+   "feed_id": 7,
+   "title": "Independent cold chain capacity notes",
+   "link": "http://www.harbor-weekly.example/data/cold-chain-capacity-97",
+   "summary": "Planning for cold chain capacity in 2027.",
+   "guid": "http://www.harbor-weekly.example/data/cold-chain-capacity-97",
+   "published_at": "2026-12-13T11:24:00Z"
+  },
+  {
+   "id": 98,
+   "feed_id": 7,
+   "title": "Northern last-mile delivery analysis",
+   "link": "http://www.harbor-weekly.example/data/last-mile-delivery-98",
+   "summary": "Planning for last-mile delivery in 2027.",
+   "guid": "http://www.harbor-weekly.example/data/last-mile-delivery-98",
+   "published_at": "2026-12-11T18:36:00Z"
+  },
+  {
+   "id": 99,
+   "feed_id": 7,
+   "title": "Coastal brand refresh checklist",
+   "link": "http://www.harbor-weekly.example/data/brand-refresh-99",
+   "summary": "Five lessons on brand refresh this quarter.",
+   "guid": "http://www.harbor-weekly.example/data/brand-refresh-99",
+   "published_at": "2026-12-10T01:48:00Z"
+  },
+  {
+   "id": 100,
+   "feed_id": 7,
+   "title": "Annual pricing models analysis",
+   "link": "http://www.harbor-weekly.example/data/pricing-models-100",
+   "summary": "How teams handle pricing models across the UK.",
+   "guid": "http://www.harbor-weekly.example/data/pricing-models-100",
+   "published_at": "2026-12-08T09:00:00Z"
+  },
+  {
+   "id": 101,
+   "feed_id": 7,
+   "title": "Early studio pricing briefing",
+   "link": "http://www.harbor-weekly.example/data/studio-pricing-101",
+   "summary": "Planning for studio pricing after the winter peak.",
+   "guid": "http://www.harbor-weekly.example/data/studio-pricing-101",
+   "published_at": "2026-12-06T16:12:00Z"
+  },
+  {
+   "id": 102,
+   "feed_id": 7,
+   "title": "Annual freight rates forecast",
+   "link": "http://www.harbor-weekly.example/data/freight-rates-102",
+   "summary": "Costs and trade-offs of freight rates for regional hubs.",
+   "guid": "http://www.harbor-weekly.example/data/freight-rates-102",
+   "published_at": "2026-12-04T23:24:00Z"
+  },
+  {
+   "id": 103,
+   "feed_id": 7,
+   "title": "Independent market sizing report",
+   "link": "http://www.harbor-weekly.example/data/market-sizing-103",
+   "summary": "What changed in market sizing for regional hubs.",
+   "guid": "http://www.harbor-weekly.example/data/market-sizing-103",
+   "published_at": "2026-12-03T06:36:00Z"
+  },
+  {
+   "id": 104,
+   "feed_id": 7,
+   "title": "Northern cross-dock planning notes",
+   "link": "http://www.harbor-weekly.example/data/cross-dock-planning-104",
+   "summary": "Notes on cross-dock planning with fewer people.",
+   "guid": "http://www.harbor-weekly.example/data/cross-dock-planning-104",
+   "published_at": "2026-12-01T13:48:00Z"
+  },
+  {
+   "id": 105,
+   "feed_id": 7,
+   "title": "Updated pricing models analysis",
+   "link": "http://www.harbor-weekly.example/data/pricing-models-105",
+   "summary": "How teams handle pricing models this quarter.",
+   "guid": "http://www.harbor-weekly.example/data/pricing-models-105",
+   "published_at": "2026-11-29T21:00:00Z"
+  },
+  {
+   "id": 106,
+   "feed_id": 8,
+   "title": "Annual customer churn analysis",
+   "link": "http://video.vidcast.example/shows/the-numbers/customer-churn-106",
+   "summary": "Planning for customer churn this quarter.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/customer-churn-106",
+   "published_at": "2026-12-23T13:48:00Z"
+  },
+  {
+   "id": 107,
+   "feed_id": 8,
+   "title": "Midland customer churn outlook",
+   "link": "http://video.vidcast.example/shows/the-numbers/customer-churn-107",
+   "summary": "Planning for customer churn after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/customer-churn-107",
+   "published_at": "2026-12-21T21:00:00Z"
+  },
+  {
+   "id": 108,
+   "feed_id": 8,
+   "title": "Northern cold chain capacity report",
+   "link": "http://video.vidcast.example/shows/the-numbers/cold-chain-capacity-108",
+   "summary": "How teams handle cold chain capacity after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/cold-chain-capacity-108",
+   "published_at": "2026-12-20T04:12:00Z"
+  },
+  {
+   "id": 109,
+   "feed_id": 8,
+   "title": "Midland fuel surcharges report",
+   "link": "http://video.vidcast.example/shows/the-numbers/fuel-surcharges-109",
+   "summary": "Planning for fuel surcharges across the UK.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/fuel-surcharges-109",
+   "published_at": "2026-12-18T11:24:00Z"
+  },
+  {
+   "id": 110,
+   "feed_id": 8,
+   "title": "Updated cold chain capacity review",
+   "link": "http://video.vidcast.example/shows/the-numbers/cold-chain-capacity-110",
+   "summary": "Planning for cold chain capacity this quarter.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/cold-chain-capacity-110",
+   "published_at": "2026-12-16T18:36:00Z"
+  },
+  {
+   "id": 111,
+   "feed_id": 8,
+   "title": "Northern fuel surcharges briefing",
+   "link": "http://video.vidcast.example/shows/the-numbers/fuel-surcharges-111",
+   "summary": "Five lessons on fuel surcharges after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/fuel-surcharges-111",
+   "published_at": "2026-12-15T01:48:00Z"
+  },
+  {
+   "id": 112,
+   "feed_id": 8,
+   "title": "Independent returns handling checklist",
+   "link": "http://video.vidcast.example/shows/the-numbers/returns-handling-112",
+   "summary": "What changed in returns handling after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/returns-handling-112",
+   "published_at": "2026-12-13T09:00:00Z"
+  },
+  {
+   "id": 113,
+   "feed_id": 8,
+   "title": "Regional fuel surcharges checklist",
+   "link": "http://video.vidcast.example/shows/the-numbers/fuel-surcharges-113",
+   "summary": "Planning for fuel surcharges in 2027.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/fuel-surcharges-113",
+   "published_at": "2026-12-11T16:12:00Z"
+  },
+  {
+   "id": 114,
+   "feed_id": 8,
+   "title": "Weekly freight rates analysis",
+   "link": "http://video.vidcast.example/shows/the-numbers/freight-rates-114",
+   "summary": "Costs and trade-offs of freight rates with fewer people.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/freight-rates-114",
+   "published_at": "2026-12-09T23:24:00Z"
+  },
+  {
+   "id": 115,
+   "feed_id": 8,
+   "title": "Regional rail freight report",
+   "link": "http://video.vidcast.example/shows/the-numbers/rail-freight-115",
+   "summary": "What changed in rail freight for mid-sized firms.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/rail-freight-115",
+   "published_at": "2026-12-08T06:36:00Z"
+  },
+  {
+   "id": 116,
+   "feed_id": 8,
+   "title": "Midland fleet electrification guide",
+   "link": "http://video.vidcast.example/shows/the-numbers/fleet-electrification-116",
+   "summary": "Costs and trade-offs of fleet electrification for mid-sized firms.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/fleet-electrification-116",
+   "published_at": "2026-12-06T13:48:00Z"
+  },
+  {
+   "id": 117,
+   "feed_id": 8,
+   "title": "Updated supplier audits briefing",
+   "link": "http://video.vidcast.example/shows/the-numbers/supplier-audits-117",
+   "summary": "Notes on supplier audits for regional hubs.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/supplier-audits-117",
+   "published_at": "2026-12-04T21:00:00Z"
+  },
+  {
+   "id": 118,
+   "feed_id": 8,
+   "title": "Coastal port congestion survey",
+   "link": "http://video.vidcast.example/shows/the-numbers/port-congestion-118",
+   "summary": "Notes on port congestion with fewer people.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/port-congestion-118",
+   "published_at": "2026-12-03T04:12:00Z"
+  },
+  {
+   "id": 119,
+   "feed_id": 8,
+   "title": "Weekly fleet electrification forecast",
+   "link": "http://video.vidcast.example/shows/the-numbers/fleet-electrification-119",
+   "summary": "What changed in fleet electrification with fewer people.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/fleet-electrification-119",
+   "published_at": "2026-12-01T11:24:00Z"
+  },
+  {
+   "id": 120,
+   "feed_id": 8,
+   "title": "Early demand planning notes",
+   "link": "http://video.vidcast.example/shows/the-numbers/demand-planning-120",
+   "summary": "Planning for demand planning after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/the-numbers/demand-planning-120",
+   "published_at": "2026-11-29T18:36:00Z"
+  },
+  {
+   "id": 121,
+   "feed_id": 9,
+   "title": "Early freight rates checklist",
+   "link": "http://cdn.brightpixel.example/stories/freight-rates-121",
+   "summary": "What changed in freight rates with fewer people.",
+   "guid": "http://cdn.brightpixel.example/stories/freight-rates-121",
+   "published_at": "2026-12-23T11:24:00Z"
+  },
+  {
+   "id": 122,
+   "feed_id": 9,
+   "title": "Midland cold chain capacity forecast",
+   "link": "http://cdn.brightpixel.example/stories/cold-chain-capacity-122",
+   "summary": "Costs and trade-offs of cold chain capacity with fewer people.",
+   "guid": "http://cdn.brightpixel.example/stories/cold-chain-capacity-122",
+   "published_at": "2026-12-21T18:36:00Z"
+  },
+  {
+   "id": 123,
+   "feed_id": 9,
+   "title": "Regional data pipelines forecast",
+   "link": "http://cdn.brightpixel.example/stories/data-pipelines-123",
+   "summary": "How teams handle data pipelines after the winter peak.",
+   "guid": "http://cdn.brightpixel.example/stories/data-pipelines-123",
+   "published_at": "2026-12-20T01:48:00Z"
+  },
+  {
+   "id": 124,
+   "feed_id": 9,
+   "title": "Revised fleet electrification guide",
+   "link": "http://cdn.brightpixel.example/stories/fleet-electrification-124",
+   "summary": "A closer look at fleet electrification for regional hubs.",
+   "guid": "http://cdn.brightpixel.example/stories/fleet-electrification-124",
+   "published_at": "2026-12-18T09:00:00Z"
+  },
+  {
+   "id": 125,
+   "feed_id": 9,
+   "title": "Coastal port congestion review",
+   "link": "http://cdn.brightpixel.example/stories/port-congestion-125",
+   "summary": "Five lessons on port congestion after the winter peak.",
+   "guid": "http://cdn.brightpixel.example/stories/port-congestion-125",
+   "published_at": "2026-12-16T16:12:00Z"
+  },
+  {
+   "id": 126,
+   "feed_id": 9,
+   "title": "Independent client onboarding guide",
+   "link": "http://cdn.brightpixel.example/stories/client-onboarding-126",
+   "summary": "How teams handle client onboarding with fewer people.",
+   "guid": "http://cdn.brightpixel.example/stories/client-onboarding-126",
+   "published_at": "2026-12-14T23:24:00Z"
+  },
+  {
+   "id": 127,
+   "feed_id": 9,
+   "title": "Coastal cross-dock planning outlook",
+   "link": "http://cdn.brightpixel.example/stories/cross-dock-planning-127",
+   "summary": "What changed in cross-dock planning for mid-sized firms.",
+   "guid": "http://cdn.brightpixel.example/stories/cross-dock-planning-127",
+   "published_at": "2026-12-13T06:36:00Z"
+  },
+  {
+   "id": 128,
+   "feed_id": 9,
+   "title": "Midland typography survey",
+   "link": "http://cdn.brightpixel.example/stories/typography-128",
+   "summary": "Notes on typography for regional hubs.",
+   "guid": "http://cdn.brightpixel.example/stories/typography-128",
+   "published_at": "2026-12-11T13:48:00Z"
+  },
+  {
+   "id": 129,
+   "feed_id": 9,
+   "title": "Early carrier contracts guide",
+   "link": "http://cdn.brightpixel.example/stories/carrier-contracts-129",
+   "summary": "Costs and trade-offs of carrier contracts for regional hubs.",
+   "guid": "http://cdn.brightpixel.example/stories/carrier-contracts-129",
+   "published_at": "2026-12-09T21:00:00Z"
+  },
+  {
+   "id": 130,
+   "feed_id": 9,
+   "title": "Midland supplier audits review",
+   "link": "http://cdn.brightpixel.example/stories/supplier-audits-130",
+   "summary": "Notes on supplier audits with fewer people.",
+   "guid": "http://cdn.brightpixel.example/stories/supplier-audits-130",
+   "published_at": "2026-12-08T04:12:00Z"
+  },
+  {
+   "id": 131,
+   "feed_id": 9,
+   "title": "Quarterly studio pricing guide",
+   "link": "http://cdn.brightpixel.example/stories/studio-pricing-131",
+   "summary": "Notes on studio pricing after the winter peak.",
+   "guid": "http://cdn.brightpixel.example/stories/studio-pricing-131",
+   "published_at": "2026-12-06T11:24:00Z"
+  },
+  {
+   "id": 132,
+   "feed_id": 9,
+   "title": "Northern supplier audits survey",
+   "link": "http://cdn.brightpixel.example/stories/supplier-audits-132",
+   "summary": "Five lessons on supplier audits with fewer people.",
+   "guid": "http://cdn.brightpixel.example/stories/supplier-audits-132",
+   "published_at": "2026-12-04T18:36:00Z"
+  },
+  {
+   "id": 133,
+   "feed_id": 9,
+   "title": "Regional inventory turns notes",
+   "link": "http://cdn.brightpixel.example/stories/inventory-turns-133",
+   "summary": "Planning for inventory turns across the UK.",
+   "guid": "http://cdn.brightpixel.example/stories/inventory-turns-133",
+   "published_at": "2026-12-03T01:48:00Z"
+  },
+  {
+   "id": 134,
+   "feed_id": 9,
+   "title": "Midland cold chain capacity forecast",
+   "link": "http://cdn.brightpixel.example/stories/cold-chain-capacity-134",
+   "summary": "Costs and trade-offs of cold chain capacity across the UK.",
+   "guid": "http://cdn.brightpixel.example/stories/cold-chain-capacity-134",
+   "published_at": "2026-12-01T09:00:00Z"
+  },
+  {
+   "id": 135,
+   "feed_id": 9,
+   "title": "Quarterly pricing models checklist",
+   "link": "http://cdn.brightpixel.example/stories/pricing-models-135",
+   "summary": "Five lessons on pricing models after the winter peak.",
+   "guid": "http://cdn.brightpixel.example/stories/pricing-models-135",
+   "published_at": "2026-11-29T16:12:00Z"
+  },
+  {
+   "id": 136,
+   "feed_id": 10,
+   "title": "Coastal typography review",
+   "link": "http://cdn.brightpixel.example/stories/typography-136",
+   "summary": "What changed in typography in 2027.",
+   "guid": "http://cdn.brightpixel.example/stories/typography-136",
+   "published_at": "2026-12-23T09:00:00Z"
+  },
+  {
+   "id": 137,
+   "feed_id": 10,
+   "title": "Updated fuel surcharges notes",
+   "link": "http://cdn.brightpixel.example/stories/fuel-surcharges-137",
+   "summary": "The state of fuel surcharges with fewer people.",
+   "guid": "http://cdn.brightpixel.example/stories/fuel-surcharges-137",
+   "published_at": "2026-12-21T16:12:00Z"
+  },
+  {
+   "id": 138,
+   "feed_id": 10,
+   "title": "Independent freight rates report",
+   "link": "http://cdn.brightpixel.example/stories/freight-rates-138",
+   "summary": "How teams handle freight rates after the winter peak.",
+   "guid": "http://cdn.brightpixel.example/stories/freight-rates-138",
+   "published_at": "2026-12-19T23:24:00Z"
+  },
+  {
+   "id": 139,
+   "feed_id": 10,
+   "title": "Northern demand planning notes",
+   "link": "http://cdn.brightpixel.example/stories/demand-planning-139",
+   "summary": "How teams handle demand planning with fewer people.",
+   "guid": "http://cdn.brightpixel.example/stories/demand-planning-139",
+   "published_at": "2026-12-18T06:36:00Z"
+  },
+  {
+   "id": 140,
+   "feed_id": 10,
+   "title": "Updated supplier audits briefing",
+   "link": "http://cdn.brightpixel.example/stories/supplier-audits-140",
+   "summary": "Notes on supplier audits for mid-sized firms.",
+   "guid": "http://cdn.brightpixel.example/stories/supplier-audits-140",
+   "published_at": "2026-12-16T13:48:00Z"
+  },
+  {
+   "id": 141,
+   "feed_id": 10,
+   "title": "Annual customs filings analysis",
+   "link": "http://cdn.brightpixel.example/stories/customs-filings-141",
+   "summary": "Five lessons on customs filings after the winter peak.",
+   "guid": "http://cdn.brightpixel.example/stories/customs-filings-141",
+   "published_at": "2026-12-14T21:00:00Z"
+  },
+  {
+   "id": 142,
+   "feed_id": 10,
+   "title": "Weekly cold chain capacity report",
+   "link": "http://cdn.brightpixel.example/stories/cold-chain-capacity-142",
+   "summary": "The state of cold chain capacity in 2027.",
+   "guid": "http://cdn.brightpixel.example/stories/cold-chain-capacity-142",
+   "published_at": "2026-12-13T04:12:00Z"
+  },
+  {
+   "id": 143,
+   "feed_id": 10,
+   "title": "Revised fleet electrification review",
+   "link": "http://cdn.brightpixel.example/stories/fleet-electrification-143",
+   "summary": "A closer look at fleet electrification for mid-sized firms.",
+   "guid": "http://cdn.brightpixel.example/stories/fleet-electrification-143",
+   "published_at": "2026-12-11T11:24:00Z"
+  },
+  {
+   "id": 144,
+   "feed_id": 10,
+   "title": "Updated fleet electrification report",
+   "link": "http://cdn.brightpixel.example/stories/fleet-electrification-144",
+   "summary": "The state of fleet electrification after the winter peak.",
+   "guid": "http://cdn.brightpixel.example/stories/fleet-electrification-144",
+   "published_at": "2026-12-09T18:36:00Z"
+  },
+  {
+   "id": 145,
+   "feed_id": 10,
+   "title": "Revised fuel surcharges notes",
+   "link": "http://cdn.brightpixel.example/stories/fuel-surcharges-145",
+   "summary": "A closer look at fuel surcharges across the UK.",
+   "guid": "http://cdn.brightpixel.example/stories/fuel-surcharges-145",
+   "published_at": "2026-12-08T01:48:00Z"
+  },
+  {
+   "id": 146,
+   "feed_id": 10,
+   "title": "Updated client onboarding guide",
+   "link": "http://cdn.brightpixel.example/stories/client-onboarding-146",
+   "summary": "What changed in client onboarding with fewer people.",
+   "guid": "http://cdn.brightpixel.example/stories/client-onboarding-146",
+   "published_at": "2026-12-06T09:00:00Z"
+  },
+  {
+   "id": 147,
+   "feed_id": 10,
+   "title": "Annual inventory turns notes",
+   "link": "http://cdn.brightpixel.example/stories/inventory-turns-147",
+   "summary": "Costs and trade-offs of inventory turns across the UK.",
+   "guid": "http://cdn.brightpixel.example/stories/inventory-turns-147",
+   "published_at": "2026-12-04T16:12:00Z"
+  },
+  {
+   "id": 148,
+   "feed_id": 10,
+   "title": "Coastal customer churn notes",
+   "link": "http://cdn.brightpixel.example/stories/customer-churn-148",
+   "summary": "Planning for customer churn across the UK.",
+   "guid": "http://cdn.brightpixel.example/stories/customer-churn-148",
+   "published_at": "2026-12-02T23:24:00Z"
+  },
+  {
+   "id": 149,
+   "feed_id": 10,
+   "title": "Weekly survey design notes",
+   "link": "http://cdn.brightpixel.example/stories/survey-design-149",
+   "summary": "A closer look at survey design with fewer people.",
+   "guid": "http://cdn.brightpixel.example/stories/survey-design-149",
+   "published_at": "2026-12-01T06:36:00Z"
+  },
+  {
+   "id": 150,
+   "feed_id": 10,
+   "title": "Updated market sizing analysis",
+   "link": "http://cdn.brightpixel.example/stories/market-sizing-150",
+   "summary": "The state of market sizing in 2027.",
+   "guid": "http://cdn.brightpixel.example/stories/market-sizing-150",
+   "published_at": "2026-11-29T13:48:00Z"
+  },
+  {
+   "id": 151,
+   "feed_id": 11,
+   "title": "Practical cold chain capacity survey",
+   "link": "http://www.harbor-weekly.example/design/cold-chain-capacity-151",
+   "summary": "The state of cold chain capacity this quarter.",
+   "guid": "http://www.harbor-weekly.example/design/cold-chain-capacity-151",
+   "published_at": "2026-12-23T06:36:00Z"
+  },
+  {
+   "id": 152,
+   "feed_id": 11,
+   "title": "Early inventory turns review",
+   "link": "http://www.harbor-weekly.example/design/inventory-turns-152",
+   "summary": "Costs and trade-offs of inventory turns for mid-sized firms.",
+   "guid": "http://www.harbor-weekly.example/design/inventory-turns-152",
+   "published_at": "2026-12-21T13:48:00Z"
+  },
+  {
+   "id": 153,
+   "feed_id": 11,
+   "title": "Quarterly customs filings briefing",
+   "link": "http://www.harbor-weekly.example/design/customs-filings-153",
+   "summary": "How teams handle customs filings in 2027.",
+   "guid": "http://www.harbor-weekly.example/design/customs-filings-153",
+   "published_at": "2026-12-19T21:00:00Z"
+  },
+  {
+   "id": 154,
+   "feed_id": 11,
+   "title": "Annual market sizing outlook",
+   "link": "http://www.harbor-weekly.example/design/market-sizing-154",
+   "summary": "How teams handle market sizing for mid-sized firms.",
+   "guid": "http://www.harbor-weekly.example/design/market-sizing-154",
+   "published_at": "2026-12-18T04:12:00Z"
+  },
+  {
+   "id": 155,
+   "feed_id": 11,
+   "title": "Annual data pipelines outlook",
+   "link": "http://www.harbor-weekly.example/design/data-pipelines-155",
+   "summary": "Notes on data pipelines across the UK.",
+   "guid": "http://www.harbor-weekly.example/design/data-pipelines-155",
+   "published_at": "2026-12-16T11:24:00Z"
+  },
+  {
+   "id": 156,
+   "feed_id": 11,
+   "title": "Coastal fleet electrification review",
+   "link": "http://www.harbor-weekly.example/design/fleet-electrification-156",
+   "summary": "Costs and trade-offs of fleet electrification across the UK.",
+   "guid": "http://www.harbor-weekly.example/design/fleet-electrification-156",
+   "published_at": "2026-12-14T18:36:00Z"
+  },
+  {
+   "id": 157,
+   "feed_id": 11,
+   "title": "Coastal cold chain capacity briefing",
+   "link": "http://www.harbor-weekly.example/design/cold-chain-capacity-157",
+   "summary": "A closer look at cold chain capacity with fewer people.",
+   "guid": "http://www.harbor-weekly.example/design/cold-chain-capacity-157",
+   "published_at": "2026-12-13T01:48:00Z"
+  },
+  {
+   "id": 158,
+   "feed_id": 11,
+   "title": "Northern survey design report",
+   "link": "http://www.harbor-weekly.example/design/survey-design-158",
+   "summary": "The state of survey design for regional hubs.",
+   "guid": "http://www.harbor-weekly.example/design/survey-design-158",
+   "published_at": "2026-12-11T09:00:00Z"
+  },
+  {
+   "id": 159,
+   "feed_id": 11,
+   "title": "Regional fuel surcharges outlook",
+   "link": "http://www.harbor-weekly.example/design/fuel-surcharges-159",
+   "summary": "What changed in fuel surcharges in 2027.",
+   "guid": "http://www.harbor-weekly.example/design/fuel-surcharges-159",
+   "published_at": "2026-12-09T16:12:00Z"
+  },
+  {
+   "id": 160,
+   "feed_id": 11,
+   "title": "Northern last-mile delivery outlook",
+   "link": "http://www.harbor-weekly.example/design/last-mile-delivery-160",
+   "summary": "Planning for last-mile delivery with fewer people.",
+   "guid": "http://www.harbor-weekly.example/design/last-mile-delivery-160",
+   "published_at": "2026-12-07T23:24:00Z"
+  },
+  {
+   "id": 161,
+   "feed_id": 11,
+   "title": "Midland port congestion briefing",
+   "link": "http://www.harbor-weekly.example/design/port-congestion-161",
+   "summary": "A closer look at port congestion in 2027.",
+   "guid": "http://www.harbor-weekly.example/design/port-congestion-161",
+   "published_at": "2026-12-06T06:36:00Z"
+  },
+  {
+   "id": 162,
+   "feed_id": 11,
+   "title": "Practical last-mile delivery review",
+   "link": "http://www.harbor-weekly.example/design/last-mile-delivery-162",
+   "summary": "The state of last-mile delivery across the UK.",
+   "guid": "http://www.harbor-weekly.example/design/last-mile-delivery-162",
+   "published_at": "2026-12-04T13:48:00Z"
+  },
+  {
+   "id": 163,
+   "feed_id": 11,
+   "title": "Regional market sizing review",
+   "link": "http://www.harbor-weekly.example/design/market-sizing-163",
+   "summary": "Planning for market sizing for mid-sized firms.",
+   "guid": "http://www.harbor-weekly.example/design/market-sizing-163",
+   "published_at": "2026-12-02T21:00:00Z"
+  },
+  {
+   "id": 164,
+   "feed_id": 11,
+   "title": "Annual customs filings outlook",
+   "link": "http://www.harbor-weekly.example/design/customs-filings-164",
+   "summary": "Five lessons on customs filings with fewer people.",
+   "guid": "http://www.harbor-weekly.example/design/customs-filings-164",
+   "published_at": "2026-12-01T04:12:00Z"
+  },
+  {
+   "id": 165,
+   "feed_id": 11,
+   "title": "Regional warehouse automation review",
+   "link": "http://www.harbor-weekly.example/design/warehouse-automation-165",
+   "summary": "Five lessons on warehouse automation for mid-sized firms.",
+   "guid": "http://www.harbor-weekly.example/design/warehouse-automation-165",
+   "published_at": "2026-11-29T11:24:00Z"
+  },
+  {
+   "id": 166,
+   "feed_id": 12,
+   "title": "Revised demand planning survey",
+   "link": "http://video.vidcast.example/shows/studio-talk/demand-planning-166",
+   "summary": "How teams handle demand planning with fewer people.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/demand-planning-166",
+   "published_at": "2026-12-23T04:12:00Z"
+  },
+  {
+   "id": 167,
+   "feed_id": 12,
+   "title": "Independent client onboarding checklist",
+   "link": "http://video.vidcast.example/shows/studio-talk/client-onboarding-167",
+   "summary": "What changed in client onboarding after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/client-onboarding-167",
+   "published_at": "2026-12-21T11:24:00Z"
+  },
+  {
+   "id": 168,
+   "feed_id": 12,
+   "title": "Coastal demand planning review",
+   "link": "http://video.vidcast.example/shows/studio-talk/demand-planning-168",
+   "summary": "Costs and trade-offs of demand planning for regional hubs.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/demand-planning-168",
+   "published_at": "2026-12-19T18:36:00Z"
+  },
+  {
+   "id": 169,
+   "feed_id": 12,
+   "title": "Practical supplier audits briefing",
+   "link": "http://video.vidcast.example/shows/studio-talk/supplier-audits-169",
+   "summary": "Notes on supplier audits in 2027.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/supplier-audits-169",
+   "published_at": "2026-12-18T01:48:00Z"
+  },
+  {
+   "id": 170,
+   "feed_id": 12,
+   "title": "Weekly carrier contracts outlook",
+   "link": "http://video.vidcast.example/shows/studio-talk/carrier-contracts-170",
+   "summary": "A closer look at carrier contracts in 2027.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/carrier-contracts-170",
+   "published_at": "2026-12-16T09:00:00Z"
+  },
+  {
+   "id": 171,
+   "feed_id": 12,
+   "title": "Quarterly demand planning report",
+   "link": "http://video.vidcast.example/shows/studio-talk/demand-planning-171",
+   "summary": "What changed in demand planning across the UK.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/demand-planning-171",
+   "published_at": "2026-12-14T16:12:00Z"
+  },
+  {
+   "id": 172,
+   "feed_id": 12,
+   "title": "Independent fuel surcharges outlook",
+   "link": "http://video.vidcast.example/shows/studio-talk/fuel-surcharges-172",
+   "summary": "Five lessons on fuel surcharges with fewer people.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/fuel-surcharges-172",
+   "published_at": "2026-12-12T23:24:00Z"
+  },
+  {
+   "id": 173,
+   "feed_id": 12,
+   "title": "Updated warehouse automation outlook",
+   "link": "http://video.vidcast.example/shows/studio-talk/warehouse-automation-173",
+   "summary": "How teams handle warehouse automation with fewer people.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/warehouse-automation-173",
+   "published_at": "2026-12-11T06:36:00Z"
+  },
+  {
+   "id": 174,
+   "feed_id": 12,
+   "title": "Early warehouse automation analysis",
+   "link": "http://video.vidcast.example/shows/studio-talk/warehouse-automation-174",
+   "summary": "Five lessons on warehouse automation for regional hubs.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/warehouse-automation-174",
+   "published_at": "2026-12-09T13:48:00Z"
+  },
+  {
+   "id": 175,
+   "feed_id": 12,
+   "title": "Annual client onboarding report",
+   "link": "http://video.vidcast.example/shows/studio-talk/client-onboarding-175",
+   "summary": "Five lessons on client onboarding across the UK.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/client-onboarding-175",
+   "published_at": "2026-12-07T21:00:00Z"
+  },
+  {
+   "id": 176,
+   "feed_id": 12,
+   "title": "Early fleet electrification analysis",
+   "link": "http://video.vidcast.example/shows/studio-talk/fleet-electrification-176",
+   "summary": "Planning for fleet electrification with fewer people.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/fleet-electrification-176",
+   "published_at": "2026-12-06T04:12:00Z"
+  },
+  {
+   "id": 177,
+   "feed_id": 12,
+   "title": "Midland demand planning report",
+   "link": "http://video.vidcast.example/shows/studio-talk/demand-planning-177",
+   "summary": "Costs and trade-offs of demand planning for mid-sized firms.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/demand-planning-177",
+   "published_at": "2026-12-04T11:24:00Z"
+  },
+  {
+   "id": 178,
+   "feed_id": 12,
+   "title": "Practical demand planning analysis",
+   "link": "http://video.vidcast.example/shows/studio-talk/demand-planning-178",
+   "summary": "Five lessons on demand planning for regional hubs.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/demand-planning-178",
+   "published_at": "2026-12-02T18:36:00Z"
+  },
+  {
+   "id": 179,
+   "feed_id": 12,
+   "title": "Early client onboarding report",
+   "link": "http://video.vidcast.example/shows/studio-talk/client-onboarding-179",
+   "summary": "What changed in client onboarding in 2027.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/client-onboarding-179",
+   "published_at": "2026-12-01T01:48:00Z"
+  },
+  {
+   "id": 180,
+   "feed_id": 12,
+   "title": "Coastal carrier contracts report",
+   "link": "http://video.vidcast.example/shows/studio-talk/carrier-contracts-180",
+   "summary": "What changed in carrier contracts after the winter peak.",
+   "guid": "http://video.vidcast.example/shows/studio-talk/carrier-contracts-180",
+   "published_at": "2026-11-29T09:00:00Z"
+  }
+ ],
+ "enclosures": [
+  {
+   "id": 1,
+   "item_id": 1,
+   "url": "http://cdn.brightpixel.example/images/nw-1.jpg",
+   "type": "image/jpeg",
+   "length": 254000
+  },
+  {
+   "id": 2,
+   "item_id": 5,
+   "url": "http://cdn.brightpixel.example/images/nw-5.jpg",
+   "type": "image/jpeg",
+   "length": 138000
+  },
+  {
+   "id": 3,
+   "item_id": 9,
+   "url": "http://cdn.brightpixel.example/images/nw-9.jpg",
+   "type": "image/jpeg",
+   "length": 218000
+  },
+  {
+   "id": 4,
+   "item_id": 13,
+   "url": "http://cdn.brightpixel.example/images/nw-13.jpg",
+   "type": "image/jpeg",
+   "length": 103000
+  },
+  {
+   "id": 5,
+   "item_id": 16,
+   "url": "http://cdn.brightpixel.example/images/nw-16.jpg",
+   "type": "image/jpeg",
+   "length": 163000
+  },
+  {
+   "id": 6,
+   "item_id": 20,
+   "url": "http://cdn.brightpixel.example/images/nw-20.jpg",
+   "type": "image/jpeg",
+   "length": 122000
+  },
+  {
+   "id": 7,
+   "item_id": 24,
+   "url": "http://cdn.brightpixel.example/images/nw-24.jpg",
+   "type": "image/jpeg",
+   "length": 253000
+  },
+  {
+   "id": 8,
+   "item_id": 28,
+   "url": "http://cdn.brightpixel.example/images/nw-28.jpg",
+   "type": "image/jpeg",
+   "length": 304000
+  },
+  {
+   "id": 9,
+   "item_id": 46,
+   "url": "http://video.vidcast.example/media/episode-46.mp3",
+   "type": "audio/mpeg",
+   "length": 41000000
+  },
+  {
+   "id": 10,
+   "item_id": 47,
+   "url": "http://video.vidcast.example/media/episode-47.mp3",
+   "type": "audio/mpeg",
+   "length": 51000000
+  },
+  {
+   "id": 11,
+   "item_id": 48,
+   "url": "http://video.vidcast.example/media/episode-48.mp3",
+   "type": "audio/mpeg",
+   "length": 54000000
+  },
+  {
+   "id": 12,
+   "item_id": 49,
+   "url": "http://video.vidcast.example/media/episode-49.mp3",
+   "type": "audio/mpeg",
+   "length": 52000000
+  },
+  {
+   "id": 13,
+   "item_id": 50,
+   "url": "http://video.vidcast.example/media/episode-50.mp3",
+   "type": "audio/mpeg",
+   "length": 35000000
+  },
+  {
+   "id": 14,
+   "item_id": 51,
+   "url": "http://video.vidcast.example/media/episode-51.mp3",
+   "type": "audio/mpeg",
+   "length": 44000000
+  },
+  {
+   "id": 15,
+   "item_id": 52,
+   "url": "http://video.vidcast.example/media/episode-52.mp3",
+   "type": "audio/mpeg",
+   "length": 45000000
+  },
+  {
+   "id": 16,
+   "item_id": 53,
+   "url": "http://video.vidcast.example/media/episode-53.mp3",
+   "type": "audio/mpeg",
+   "length": 37000000
+  },
+  {
+   "id": 17,
+   "item_id": 54,
+   "url": "http://video.vidcast.example/media/episode-54.mp3",
+   "type": "audio/mpeg",
+   "length": 26000000
+  },
+  {
+   "id": 18,
+   "item_id": 55,
+   "url": "http://video.vidcast.example/media/episode-55.mp3",
+   "type": "audio/mpeg",
+   "length": 37000000
+  },
+  {
+   "id": 19,
+   "item_id": 56,
+   "url": "http://video.vidcast.example/media/episode-56.mp3",
+   "type": "audio/mpeg",
+   "length": 58000000
+  },
+  {
+   "id": 20,
+   "item_id": 57,
+   "url": "http://video.vidcast.example/media/episode-57.mp3",
+   "type": "audio/mpeg",
+   "length": 37000000
+  },
+  {
+   "id": 21,
+   "item_id": 58,
+   "url": "http://video.vidcast.example/media/episode-58.mp3",
+   "type": "audio/mpeg",
+   "length": 20000000
+  },
+  {
+   "id": 22,
+   "item_id": 59,
+   "url": "http://video.vidcast.example/media/episode-59.mp3",
+   "type": "audio/mpeg",
+   "length": 49000000
+  },
+  {
+   "id": 23,
+   "item_id": 60,
+   "url": "http://video.vidcast.example/media/episode-60.mp3",
+   "type": "audio/mpeg",
+   "length": 19000000
+  },
+  {
+   "id": 24,
+   "item_id": 76,
+   "url": "http://cdn.brightpixel.example/images/nw-76.jpg",
+   "type": "image/jpeg",
+   "length": 166000
+  },
+  {
+   "id": 25,
+   "item_id": 80,
+   "url": "http://cdn.brightpixel.example/images/nw-80.jpg",
+   "type": "image/jpeg",
+   "length": 128000
+  },
+  {
+   "id": 26,
+   "item_id": 84,
+   "url": "http://cdn.brightpixel.example/images/nw-84.jpg",
+   "type": "image/jpeg",
+   "length": 260000
+  },
+  {
+   "id": 27,
+   "item_id": 88,
+   "url": "http://cdn.brightpixel.example/images/nw-88.jpg",
+   "type": "image/jpeg",
+   "length": 205000
+  },
+  {
+   "id": 28,
+   "item_id": 106,
+   "url": "http://video.vidcast.example/media/episode-106.mp3",
+   "type": "audio/mpeg",
+   "length": 40000000
+  },
+  {
+   "id": 29,
+   "item_id": 107,
+   "url": "http://video.vidcast.example/media/episode-107.mp3",
+   "type": "audio/mpeg",
+   "length": 26000000
+  },
+  {
+   "id": 30,
+   "item_id": 108,
+   "url": "http://video.vidcast.example/media/episode-108.mp3",
+   "type": "audio/mpeg",
+   "length": 37000000
+  },
+  {
+   "id": 31,
+   "item_id": 109,
+   "url": "http://video.vidcast.example/media/episode-109.mp3",
+   "type": "audio/mpeg",
+   "length": 34000000
+  },
+  {
+   "id": 32,
+   "item_id": 110,
+   "url": "http://video.vidcast.example/media/episode-110.mp3",
+   "type": "audio/mpeg",
+   "length": 52000000
+  },
+  {
+   "id": 33,
+   "item_id": 111,
+   "url": "http://video.vidcast.example/media/episode-111.mp3",
+   "type": "audio/mpeg",
+   "length": 19000000
+  },
+  {
+   "id": 34,
+   "item_id": 112,
+   "url": "http://video.vidcast.example/media/episode-112.mp3",
+   "type": "audio/mpeg",
+   "length": 18000000
+  },
+  {
+   "id": 35,
+   "item_id": 113,
+   "url": "http://video.vidcast.example/media/episode-113.mp3",
+   "type": "audio/mpeg",
+   "length": 32000000
+  },
+  {
+   "id": 36,
+   "item_id": 114,
+   "url": "http://video.vidcast.example/media/episode-114.mp3",
+   "type": "audio/mpeg",
+   "length": 43000000
+  },
+  {
+   "id": 37,
+   "item_id": 115,
+   "url": "http://video.vidcast.example/media/episode-115.mp3",
+   "type": "audio/mpeg",
+   "length": 45000000
+  },
+  {
+   "id": 38,
+   "item_id": 116,
+   "url": "http://video.vidcast.example/media/episode-116.mp3",
+   "type": "audio/mpeg",
+   "length": 41000000
+  },
+  {
+   "id": 39,
+   "item_id": 117,
+   "url": "http://video.vidcast.example/media/episode-117.mp3",
+   "type": "audio/mpeg",
+   "length": 45000000
+  },
+  {
+   "id": 40,
+   "item_id": 118,
+   "url": "http://video.vidcast.example/media/episode-118.mp3",
+   "type": "audio/mpeg",
+   "length": 44000000
+  },
+  {
+   "id": 41,
+   "item_id": 119,
+   "url": "http://video.vidcast.example/media/episode-119.mp3",
+   "type": "audio/mpeg",
+   "length": 56000000
+  },
+  {
+   "id": 42,
+   "item_id": 120,
+   "url": "http://video.vidcast.example/media/episode-120.mp3",
+   "type": "audio/mpeg",
+   "length": 52000000
+  },
+  {
+   "id": 43,
+   "item_id": 166,
+   "url": "http://video.vidcast.example/media/episode-166.mp3",
+   "type": "audio/mpeg",
+   "length": 56000000
+  },
+  {
+   "id": 44,
+   "item_id": 167,
+   "url": "http://video.vidcast.example/media/episode-167.mp3",
+   "type": "audio/mpeg",
+   "length": 58000000
+  },
+  {
+   "id": 45,
+   "item_id": 168,
+   "url": "http://video.vidcast.example/media/episode-168.mp3",
+   "type": "audio/mpeg",
+   "length": 49000000
+  },
+  {
+   "id": 46,
+   "item_id": 169,
+   "url": "http://video.vidcast.example/media/episode-169.mp3",
+   "type": "audio/mpeg",
+   "length": 50000000
+  },
+  {
+   "id": 47,
+   "item_id": 170,
+   "url": "http://video.vidcast.example/media/episode-170.mp3",
+   "type": "audio/mpeg",
+   "length": 38000000
+  },
+  {
+   "id": 48,
+   "item_id": 171,
+   "url": "http://video.vidcast.example/media/episode-171.mp3",
+   "type": "audio/mpeg",
+   "length": 18000000
+  },
+  {
+   "id": 49,
+   "item_id": 172,
+   "url": "http://video.vidcast.example/media/episode-172.mp3",
+   "type": "audio/mpeg",
+   "length": 27000000
+  },
+  {
+   "id": 50,
+   "item_id": 173,
+   "url": "http://video.vidcast.example/media/episode-173.mp3",
+   "type": "audio/mpeg",
+   "length": 29000000
+  },
+  {
+   "id": 51,
+   "item_id": 174,
+   "url": "http://video.vidcast.example/media/episode-174.mp3",
+   "type": "audio/mpeg",
+   "length": 53000000
+  },
+  {
+   "id": 52,
+   "item_id": 175,
+   "url": "http://video.vidcast.example/media/episode-175.mp3",
+   "type": "audio/mpeg",
+   "length": 27000000
+  },
+  {
+   "id": 53,
+   "item_id": 176,
+   "url": "http://video.vidcast.example/media/episode-176.mp3",
+   "type": "audio/mpeg",
+   "length": 49000000
+  },
+  {
+   "id": 54,
+   "item_id": 177,
+   "url": "http://video.vidcast.example/media/episode-177.mp3",
+   "type": "audio/mpeg",
+   "length": 30000000
+  },
+  {
+   "id": 55,
+   "item_id": 178,
+   "url": "http://video.vidcast.example/media/episode-178.mp3",
+   "type": "audio/mpeg",
+   "length": 45000000
+  },
+  {
+   "id": 56,
+   "item_id": 179,
+   "url": "http://video.vidcast.example/media/episode-179.mp3",
+   "type": "audio/mpeg",
+   "length": 21000000
+  },
+  {
+   "id": 57,
+   "item_id": 180,
+   "url": "http://video.vidcast.example/media/episode-180.mp3",
+   "type": "audio/mpeg",
+   "length": 36000000
+  }
+ ]
+}

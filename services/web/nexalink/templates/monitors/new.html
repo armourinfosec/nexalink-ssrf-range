@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf with context %}
+{% block title %}{{ 'Keyword monitor' if kind == 'keyword' else 'New monitor' }}{% endblock %}
+{% block content %}
+{% if kind == 'keyword' %}
+{{ page_header('Keyword monitor', 'Alert when a page stops (or starts) containing a word') }}
+<section class="card narrow"><form method="post" action="{{ url_for('monitors.index') }}/keyword" class="form-stack">{{ csrf() }}
+  <label>Page URL<input name="url" required placeholder="https://www.northwind-news.example/press"></label>
+  <label>Keyword<input name="keyword" required placeholder="Larkspur"></label>
+  <button class="btn btn-primary" type="submit">Check keyword</button></form></section>
+{% else %}
+{{ page_header('New monitor', 'NexaLink checks the address every five minutes') }}
+<section class="card narrow"><form method="post" action="{{ url_for('monitors.index') }}" class="form-stack">{{ csrf() }}
+  <label>Name<input name="name" required placeholder="Partner portal"></label>
+  <label>URL<input name="url" required placeholder="https://status.statusbeam.example/"></label>
+  <label>Interval<select name="interval_s"><option value="60">Every minute</option><option value="300" selected>Every 5 minutes</option><option value="900">Every 15 minutes</option></select></label>
+  <button class="btn btn-primary" type="submit">Create monitor</button></form></section>
+{% endif %}
+{% endblock %}

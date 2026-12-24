@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "macros.html" import csrf, when with context %}
+{% block title %}Report branding{% endblock %}
+{% block content %}
+{% include "settings/_tabs.html" %}
+<section class="card">
+  <h2>Report branding</h2>
+  <p class="muted small">Used on every PDF export: a title, an accent colour, and HTML for the page header and footer.{% if branding.updated_at %} Last changed {{ when(branding.updated_at) }}.{% endif %}</p>
+  <form method="post" action="{{ url_for('settings.branding') }}" class="form-stack">{{ csrf() }}
+    <div class="row"><label class="grow">Report title<input name="report_title" value="{{ branding.report_title or '' }}"></label><label class="w-small">Accent<input name="accent" value="{{ branding.accent or '#1f8f3a' }}"></label></div>
+    <label>Header HTML<textarea name="header_html" rows="4" class="mono">{{ branding.header_html or '' }}</textarea></label>
+    <label>Footer HTML<textarea name="footer_html" rows="4" class="mono">{{ branding.footer_html or '' }}</textarea></label>
+    <button class="btn btn-primary" type="submit">Save branding</button>
+  </form>
+</section>
+{{ panels('settings.branding', branding=branding) }}
+{% endblock %}

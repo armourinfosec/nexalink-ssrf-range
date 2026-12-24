@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, empty, status, when with context %}
+{% block title %}Automations{% endblock %}
+{% block content %}
+{{ page_header('Automations', 'Rules that call your systems when something happens in NexaLink') }}
+{% if actions %}<section class="card"><table class="table"><thead><tr><th>Rule</th><th>When</th><th>Action</th><th>Last run</th></tr></thead><tbody>
+{% for a in actions %}<tr><td><a href="{{ url_for('integrations.automation', action_id=a.id) }}">{{ a.name }}</a></td><td><code>{{ a.trigger }}</code></td><td><code>{{ a.method }}</code> <span class="break">{{ a.url }}</span></td><td>{{ when(a.last_run_at) if a.last_run_at else '—' }} {% if a.last_status %}{{ status(a.last_status) }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></section>
+{% else %}{{ empty('No automations yet') }}{% endif %}
+{% endblock %}

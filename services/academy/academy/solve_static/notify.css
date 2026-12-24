@@ -1,0 +1,174 @@
+/* Solve notification styles, shared by every lab. Copy this file unchanged. Loaded inside notify.js's two
+   shadow roots, so nothing here reaches the page and the page's own rules do not reach in. */
+
+/* The two host elements make no box of their own: with the banner hidden the page's layout is exactly what it
+   was (a grid or flex body included), and the toasts and pill are fixed. */
+:host {
+  all: initial;
+  display: contents;
+}
+
+.banner,
+.toast,
+.pill {
+  box-sizing: border-box;
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.tick {
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------ banner, across the top until closed */
+
+.banner {
+  position: relative;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 16px;
+  background: #146c43;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.banner .lab {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.banner .academy {
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.banner .close {
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.banner .close:hover,
+.banner .close:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+.banner.floating {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* ------------------------------------------------------------ toasts, bottom right, about 10 s each */
+
+.toasts {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: #1b1f23;
+  border-left: 4px solid #198754;
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  overflow-wrap: anywhere;
+}
+
+.toast .tick {
+  color: #198754;
+}
+
+.toast {
+  pointer-events: auto;
+}
+
+.toast a {
+  color: #146c43;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------ the in-app On | Off pill, bottom left */
+
+.pill {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px 3px 10px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #1b1f23;
+  border: 1px solid #c9ced6;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  font-size: 12px;
+}
+
+.pill-label {
+  color: #146c43;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pill-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #1b1f23;
+  font: inherit;
+  padding: 2px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pill-btn[aria-pressed="true"] {
+  background: #146c43;
+  color: #ffffff;
+}
+
+.pill-btn:focus-visible {
+  outline: 2px solid #198754;
+  outline-offset: 1px;
+}
+
+@media print {
+  .banner,
+  .toasts,
+  .pill {
+    display: none;
+  }
+}

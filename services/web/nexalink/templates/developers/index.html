@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Developers{% endblock %}
+{% block content %}
+{% include "developers/_tabs.html" %}
+<div class="grid grid-main">
+  <section class="card scroll-x">
+    <div class="card-head"><h2>REST API v2</h2><a class="small" href="/api/v2/openapi.json">OpenAPI document</a></div>
+    <p class="muted small">Base URL <code>{{ request.host_url.rstrip('/') }}/api/v2</code>. Authenticate with <code>Authorization: Bearer &lt;key&gt;</code> using a key from <a href="{{ url_for('settings.api_keys') }}">API keys</a>.</p>
+    <table class="table"><thead><tr><th>Method</th><th>Path</th><th>Description</th></tr></thead><tbody>
+    {% for e in endpoints %}<tr><td><span class="method method-{{ e.method|lower }}">{{ e.method }}</span></td><td><code>{{ e.path }}</code></td><td>{{ e.summary }}</td></tr>{% endfor %}
+    </tbody></table>
+    <p class="small muted">API v1 is deprecated and will be retired; new integrations should use v2.</p>
+  </section>
+  <aside class="stack">
+    <section class="card"><h2>SOAP services</h2><p class="muted small">For partner systems that speak SOAP 1.1 or 1.2. Authenticate with a WS-Security UsernameToken (your username and an API key).</p>
+      <ul class="link-list">{% for s in services %}<li><a href="/soap/{{ s.name }}?wsdl">{{ s.name }}</a><span class="small muted">{{ s.documentation[:90] }}</span></li>{% else %}<li class="muted">No services.</li>{% endfor %}</ul>
+      {{ panels('developers.soap', services=services) }}</section>
+    <section class="card"><h2>GraphQL</h2><p class="muted small">One endpoint, <code>/graphql</code>, with GET and POST and batched requests. Try it in the <a href="{{ url_for('developers.graphql') }}">explorer</a>.</p>{{ panels('developers.graphql') }}</section>
+  </aside>
+</div>
+{% endblock %}

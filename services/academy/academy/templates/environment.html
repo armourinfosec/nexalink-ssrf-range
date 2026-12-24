@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Environment{% endblock %}
+{% macro status(value) -%}
+  {%- if value is none -%}<span class="dot warn"></span> <span class="muted">Not reported</span>
+  {%- elif value -%}<span class="dot ok"></span> Running
+  {%- else -%}<span class="dot bad"></span> <span class="bad">Not answering</span>{%- endif -%}
+{%- endmacro %}
+{% block content %}
+<h1>Environment</h1>
+<p class="muted">NexaLink never fetches a URL in its web process: every outgoing request runs in one of seven fetch
+  workers, each with its own HTTP client. Health and versions below are reported by the services through the
+  validator; the clients each lab uses come from its manifest.</p>
+
+<div class="grid quarters page-block">
+  <div class="card card-pad kpi"><span class="dot {{ app_state.state }}"></span>
+    <div><strong>NexaLink</strong><span class="small muted">{{ app_state.text }}</span></div></div>
+  <div class="card card-pad kpi"><span class="dot {{ 'ok' if validator_online else 'bad' }}"></span>
+    <div><strong>Validator</strong><span class="small muted">{{ 'Running' if validator_online else 'Unreachable: is the range running?' }}</span></div></div>
+  <div class="card card-pad kpi"><span class="dot {{ 'ok' if online_workers == workers | length else ('warn' if online_workers else 'bad') }}"></span>
+    <div><strong>Fetch workers</strong><span class="small muted">{{ online_workers }} of {{ workers | length }} running</span></div></div>
+  <div class="card card-pad kpi"><span class="dot {{ 'ok' if outside and outside.ok else 'bad' }}"></span>
+    <div><strong>Attacker side</strong><span class="small muted">{{ 'Exploit server, callbacks and DNS ready' if outside and outside.ok else 'The outside service is not answering' }}</span></div></div>
+</div>
+
+<section class="card card-pad page-block">
+  <h2>Fetch workers and engines</h2>
+  <div class="tbl-wrap">
+  <table class="tbl env-tbl">
+    <thead><tr><th>Worker</th><th>Status</th><th>Engine</th><th>Clients in its labs</th><th>Reported</th><th>Labs</th></tr></thead>
+    <tbody>
+      {% for w in workers %}
+        <tr class="{{ 'row-off' if w.online is sameas false }}">
+          <td><code>{{ w.name }}</code></td>
+          <td>{{ status(w.online) }}</td>
+          <td>{{ w.label }}</td>
+          <td>{% for c in w.clients %}{{ c }}{{ '; ' if not loop.last }}{% else %}<span class="muted">—</span>{% endfor %}</td>
+          <td>{{ w.reported or '—' }}</td>
+          <td class="acct-labs">{% for lab in w.labs %}<a href="{{ url_for('academy.lab_detail', lab_id=lab.id) }}"><code>{{ lab.lab_code }}</code></a>{% endfor %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+{% if others %}
+<section class="card card-pad page-block">
+  <h2>Other services</h2>
+  <p class="muted small">NexaLink's web application, its internal systems (the simulated company network and cloud) and
+    the simulated internet.</p>
+  <div class="tbl-wrap">
+  <table class="tbl env-tbl">
+    <thead><tr><th>Service</th><th>Status</th><th>Reported</th></tr></thead>
+    <tbody>
+      {% for s in others %}
+        <tr class="{{ 'row-off' if s.online is sameas false }}"><td><code>{{ s.name }}</code></td><td>{{ status(s.online) }}</td><td>{{ s.reported or '—' }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endif %}
+
+<section class="card card-pad page-block">
+  <div class="row between">
+    <h2>Lab builds</h2>
+    <div class="row">
+      <form method="post" action="{{ url_for('academy.reset_all') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="environment">
+        <button class="btn btn-secondary" type="submit" data-confirm="Reset every lab? Each gets new per-reset values, NexaLink's data and the internal systems are restored and every NexaLink session is signed out. Progress is kept.">Reset all labs</button>
+      </form>
+      <form method="post" action="{{ url_for('academy.mode_all') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="environment">
+        <input type="hidden" name="mode" value="vulnerable">
+        <button class="btn btn-secondary" type="submit">All labs vulnerable</button>
+      </form>
+      <form method="post" action="{{ url_for('academy.mode_all') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="environment">
+        <input type="hidden" name="mode" value="secure">
+        <button class="btn btn-secondary" type="submit">All labs secure</button>
+      </form>
+    </div>
+  </div>
+  <div class="tbl-wrap">
+  <table class="tbl env-tbl">
+    <thead><tr><th>Lab</th><th>Title</th><th>Worker</th><th>Build</th><th>Seeded</th><th>Requests</th><th>Solved</th></tr></thead>
+    <tbody>
+      {% for lab in labs %}
+        {% set st = states.get(lab.id, {}) %}
+        {% set mode = st.mode or modes.get(lab.id) %}
+        <tr>
+          <td><a href="{{ url_for('academy.lab_detail', lab_id=lab.id) }}"><code>{{ lab.lab_code }}</code></a></td>
+          <td>{{ lab.title }}</td>
+          <td><code>{{ lab.worker }}</code></td>
+          <td>{% if mode == 'secure' %}<span class="badge b-active">Secure</span>{% elif mode %}<span class="badge b-advanced">Vulnerable</span>{% else %}—{% endif %}</td>
+          <td>{% if not st %}—{% elif st.seeded %}<span class="good">yes</span>{% else %}<span class="bad">no</span>{% endif %}</td>
+          <td class="num">{{ st.observations if st.observations is defined and st.observations is not none else '—' }}</td>
+          <td>{% if st.solved %}<span class="good">{{ st.solved_at | when }}</span>{% elif st %}no{% else %}—{% endif %}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="7" class="muted">No labs are installed in this build yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<div class="grid halves">
+  <section class="card card-pad">
+    <h2>Bound address and controls in place</h2>
+    <dl class="facts">
+      <dt>NexaLink</dt><dd><a href="{{ settings.public_app_url }}/" target="_blank" rel="noopener"><code>{{ settings.public_app_url }}</code></a></dd>
+      <dt>This academy</dt><dd><code>{{ bound_host }}:{{ dashboard_port }}</code></dd>
+    </dl>
+    <ul class="clean env-notes">
+      <li>Only the gateway publishes ports, on <code>{{ bound_host }}</code>: <code>{{ app_port }}</code> (NexaLink) and <code>{{ dashboard_port }}</code> (this academy).{% if bound_host != "127.0.0.1" %} <strong>This run is bound to a network address: every machine that can reach it can reach the range.</strong> <code>./nexalink up</code> (no address) returns it to 127.0.0.1.{% endif %}</li>
+      <li>The fetch workers reach only the range's own networks: no route to this machine, your network or the internet. The simulated internet (<code>*.oast.test</code>, the partner sites) runs inside the range.</li>
+      <li><code>169.254.169.254</code> inside a worker is the range's own metadata service, mapped by one rule set before the worker drops every privilege; the real address is unreachable from every container.</li>
+      <li>Every container: read-only root, no capabilities while serving, <code>no-new-privileges</code>, a non-root user, process and memory limits.</li>
+    </ul>
+  </section>
+  <section class="card card-pad">
+    <h2>Stop and remove everything</h2>
+    <p>From the project folder:</p>
+    <pre><code>./nexalink stop     # keeps your progress and lab data
+./nexalink down     # removes containers, networks, volumes and images</code></pre>
+  </section>
+</div>
+{% endblock %}

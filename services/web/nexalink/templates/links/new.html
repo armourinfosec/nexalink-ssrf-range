@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf with context %}
+{% block title %}Add link{% endblock %}
+{% block content %}
+{{ page_header('Add a link', 'Paste an address and NexaLink builds a preview card for your team') }}
+<section class="card narrow">
+  <form method="post" action="{{ url_for('links.index') }}" class="form-stack">
+    {{ csrf() }}
+    <label>Address<input name="url" type="url" value="{{ url }}" placeholder="https://www.northwind-news.example/2026/12/freight-outlook" required></label>
+    <label>Collection<select name="collection_id"><option value="">No collection</option>{% for c in collections %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select></label>
+    <label>Notes <span class="muted">(optional)</span><textarea name="notes" rows="3"></textarea></label>
+    <button class="btn btn-primary" type="submit">Save link</button>
+  </form>
+</section>
+{{ panels('links.new') }}
+{% endblock %}

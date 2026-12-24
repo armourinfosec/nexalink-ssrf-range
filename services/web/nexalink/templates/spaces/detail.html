@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, when, host with context %}
+{% block title %}# {{ space.name }}{% endblock %}
+{% block content %}
+{{ page_header('# ' ~ space.name, space.topic) }}
+<div class="grid grid-main">
+  <section class="card chat">
+    <ol class="messages">
+    {% for m in messages %}
+      <li><span class="avatar">{{ people.get(m.user_id, {}).get('name', '?')[:1] }}</span><div><p><strong>{{ people.get(m.user_id, {}).get('name', 'Former member') }}</strong> <span class="muted small">{{ when(m.created_at) }}</span></p><p class="break">{{ m.body }}</p>
+      {% if m.unfurl_data %}<div class="unfurl"><span class="muted small">{{ m.unfurl_data.site_name or host(m.unfurl_data.url) }}</span><strong>{{ m.unfurl_data.title }}</strong><p class="small">{{ m.unfurl_data.description }}</p></div>{% endif %}</div></li>
+    {% else %}<li class="muted">No messages yet.</li>{% endfor %}
+    </ol>
+    <form method="post" action="{{ url_for('spaces.detail', space_id=space.id) }}/messages" class="composer">{{ csrf() }}
+      <label class="sr-only" for="msg">Message</label>
+      <textarea id="msg" name="body" rows="2" placeholder="Message #{{ space.name }} — links unfurl automatically" required></textarea>
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+  </section>
+  <aside class="stack">
+    <section class="card"><h2>Spaces</h2><ul class="link-list">{% for s in spaces %}<li><a href="{{ url_for('spaces.detail', space_id=s.id) }}">#{{ s.name }}</a></li>{% endfor %}</ul></section>
+    <section class="card"><h2>Link previews</h2><p class="muted small">Your workspace policy unfurls links from trusted domains only.</p><ul class="tag-list">{% for t in trusted %}<li>{{ t.domain }}</li>{% endfor %}</ul></section>
+  </aside>
+</div>
+{{ panels('spaces.detail', space=space) }}
+{% endblock %}

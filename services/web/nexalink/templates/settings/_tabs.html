@@ -1,0 +1,4 @@
+{% from "macros.html" import page_header, tabs with context %}
+{{ page_header('Settings', current_workspace.name) }}
+{% set p = request.path %}
+{{ tabs([('/settings/workspace', 'Workspace', url_for('settings.workspace')), ('/settings/profile', 'Profile', url_for('settings.profile')), ('/settings/branding', 'Report branding', url_for('settings.branding')), ('/settings/notifications', 'Notifications', url_for('settings.notifications')), ('/settings/api-keys', 'API keys', url_for('settings.api_keys'))], p) }}

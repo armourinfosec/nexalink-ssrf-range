@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, empty with context %}
+{% block title %}Spaces{% endblock %}
+{% block content %}
+{{ page_header('Spaces', 'Channels where your team shares and discusses links') }}
+{% if spaces %}<div class="cards">{% for s in spaces %}<a class="card" href="{{ url_for('spaces.detail', space_id=s.id) }}"><h3># {{ s.name }}</h3><p class="muted small">{{ s.topic }}</p><span class="small">{{ s.message_count }} messages</span></a>{% endfor %}</div>
+{% else %}{{ empty('No spaces yet') }}{% endif %}
+{% endblock %}

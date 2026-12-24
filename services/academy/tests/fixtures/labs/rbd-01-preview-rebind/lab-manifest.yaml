@@ -1,0 +1,40 @@
+# Test fixture for the academy (not a real lab). Its source regions do not exist: the page must say so.
+id: rbd-01-preview-rebind
+number: 2
+code: RBD-01
+title: A preview that looks twice
+category: DNS rebinding
+difficulty: Intermediate
+summary: Link previews resolve the host to check it, then resolve it again to fetch.
+scenario: NexaLink unfurls links pasted into a board. The preview service checks that a host is public before it fetches the page.
+objective: Make the preview fetch the internal metrics page.
+application:
+  feature: Boards → Paste a link
+  route: POST /api/v1/previews
+  entry: /boards
+  operations: [previews.unfurl]
+  vulnerable_parameter: link
+  accounts: [maya.chen, leo.martins]
+engine: {worker: previews, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-367]}
+learning_objectives: [Exploit a time-of-check to time-of-use gap in DNS.]
+prerequisites: [BAS-01, Read the URL parsing reference]
+completion:
+  type: target-event
+  target: corpsim
+  event: metrics.connected
+  object: metrics
+  condition: The metrics agent records a handshake from the previews worker.
+  evidence: A `metrics.connected` event whose source is the previews worker.
+reset:
+  procedure: [Clear the preview cache.]
+implementation:
+  vulnerable: services/previews/worker/ops/unfurl.py#rbd-01-vulnerable
+  secure: services/previews/worker/ops/missing.py#rbd-01-secure
+source_to_sink: [The pasted link reaches `unfurl()`.]
+root_cause: The check and the fetch resolve the name separately.
+secure_implementation: {summary: Resolve once and connect to the checked address.}
+remediation: [Pin the resolved address.]
+hints: [Two lookups., A name can answer differently each time., rebind.oast.test counts queries.]
+regression_test: tests/e2e/test_labs.py::test_lab[rbd-01-preview-rebind]
+walkthrough: walkthrough.md

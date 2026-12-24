@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, when, host, empty, status with context %}
+{% block title %}{{ collection.name }}{% endblock %}
+{% block content %}
+{% set acts %}<form method="post" action="{{ url_for('links.collection', collection_id=collection.id) }}/export">{{ csrf() }}<button class="btn btn-primary" type="submit">Export PDF</button></form>{% endset %}
+{{ page_header(collection.name, collection.description, acts) }}
+<div class="grid grid-main">
+  <section class="card">
+    {% if links %}<table class="table"><thead><tr><th>Link</th><th>Site</th><th>Added</th></tr></thead><tbody>
+    {% for l in links %}<tr><td><a href="{{ url_for('links.detail', link_id=l.id) }}">{{ l.title or l.url }}</a></td><td>{{ l.site_name or host(l.url) }}</td><td>{{ when(l.created_at) }}</td></tr>{% endfor %}
+    </tbody></table>{% else %}{{ empty('This collection is empty') }}{% endif %}
+  </section>
+  <aside class="card">
+    <h2>Recent exports</h2>
+    {% if exports %}<ul class="status-list">{% for e in exports %}<li>{{ e.title }}{{ status(e.status) }}</li>{% endfor %}</ul>{% else %}<p class="muted">No exports yet. PDFs use your <a href="{{ url_for('settings.branding') }}">report branding</a>.</p>{% endif %}
+  </aside>
+</div>
+{{ panels('collections.detail', collection=collection, links=links) }}
+{% endblock %}

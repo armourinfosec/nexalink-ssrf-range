@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, status, when, host with context %}
+{% block title %}Integration health{% endblock %}
+{% block content %}
+{{ page_header('Integrations', 'Health of connectors, webhooks and service endpoints') }}
+{% set admin_tab = 'health' %}{% include "admin/_tabs.html" %}
+<div class="grid grid-two">
+  <section class="card"><h2>Connectors</h2><ul class="status-list">{% for c in connectors %}<li>{{ c.name }} <span class="small muted">{{ host(c.base_url or c.issuer_url) }}</span>{{ status(c.status) }}</li>{% endfor %}</ul></section>
+  <section class="card"><h2>Webhooks</h2><ul class="status-list">{% for h in hooks %}<li>{{ h.name }}{{ status('failed' if h.failed else 'ok') }}</li>{% endfor %}</ul></section>
+  <section class="card"><h2>Service endpoints</h2><p class="muted small">SOAP endpoints for partner systems.</p><ul class="link-list">{% for s in current %}<li><a href="/soap/{{ s.name }}?wsdl">{{ s.name }}</a><span class="small muted">{{ s.namespace }}</span></li>{% endfor %}</ul></section>
+  <section class="card"><h2>Legacy endpoints</h2><p class="muted small">Kept for older partner integrations. Plan their migration.</p><ul class="link-list">{% for s in legacy %}<li><a href="/soap/{{ s.name }}?wsdl">{{ s.name }}</a><span class="small muted">{{ s.namespace }}</span></li>{% else %}<li class="muted">None</li>{% endfor %}</ul></section>
+</div>
+{{ panels('admin.health', legacy=legacy) }}
+{% endblock %}

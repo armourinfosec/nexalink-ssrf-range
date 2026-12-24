@@ -1,0 +1,3915 @@
+{
+ "collections": [
+  {
+   "id": 1,
+   "workspace_id": 1,
+   "name": "Freight market",
+   "slug": "freight-market",
+   "description": "Rates, capacity and carrier news we track every week",
+   "visibility": "workspace",
+   "created_by": 1,
+   "created_at": "2026-03-10T09:00:00Z"
+  },
+  {
+   "id": 2,
+   "workspace_id": 1,
+   "name": "Customers",
+   "slug": "customers",
+   "description": "Customer sites, press and procurement portals",
+   "visibility": "workspace",
+   "created_by": 1,
+   "created_at": "2026-03-21T09:00:00Z"
+  },
+  {
+   "id": 3,
+   "workspace_id": 1,
+   "name": "Suppliers",
+   "slug": "suppliers",
+   "description": "Supplier documentation and audit material",
+   "visibility": "workspace",
+   "created_by": 1,
+   "created_at": "2026-04-01T09:00:00Z"
+  },
+  {
+   "id": 4,
+   "workspace_id": 1,
+   "name": "Q1 planning",
+   "slug": "q1-planning",
+   "description": "Reading for the Q1 2027 network plan",
+   "visibility": "workspace",
+   "created_by": 1,
+   "created_at": "2026-04-12T09:00:00Z"
+  },
+  {
+   "id": 5,
+   "workspace_id": 2,
+   "name": "Market research",
+   "slug": "market-research",
+   "description": "Sources for client market sizing work",
+   "visibility": "workspace",
+   "created_by": 5,
+   "created_at": "2026-04-23T09:00:00Z"
+  },
+  {
+   "id": 6,
+   "workspace_id": 2,
+   "name": "Client dashboards",
+   "slug": "client-dashboards",
+   "description": "Published dashboards and their briefs",
+   "visibility": "workspace",
+   "created_by": 5,
+   "created_at": "2026-05-04T09:00:00Z"
+  },
+  {
+   "id": 7,
+   "workspace_id": 2,
+   "name": "Data sources",
+   "slug": "data-sources",
+   "description": "Open data and partner datasets",
+   "visibility": "workspace",
+   "created_by": 5,
+   "created_at": "2026-05-15T09:00:00Z"
+  },
+  {
+   "id": 8,
+   "workspace_id": 3,
+   "name": "Inspiration",
+   "slug": "inspiration",
+   "description": "Typography, layout and identity references",
+   "visibility": "workspace",
+   "created_by": 12,
+   "created_at": "2026-05-26T09:00:00Z"
+  },
+  {
+   "id": 9,
+   "workspace_id": 3,
+   "name": "Clients",
+   "slug": "clients",
+   "description": "Client brand guidelines and briefs",
+   "visibility": "workspace",
+   "created_by": 12,
+   "created_at": "2026-06-06T09:00:00Z"
+  }
+ ],
+ "links": [
+  {
+   "id": 1,
+   "workspace_id": 1,
+   "collection_id": null,
+   "url": "http://cdn.brightpixel.example/stories/survey-design-review",
+   "title": "Coastal survey design outlook",
+   "description": "Five lessons on survey design this quarter.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 2,
+   "created_at": "2026-11-24T01:13:35Z"
+  },
+  {
+   "id": 2,
+   "workspace_id": 1,
+   "collection_id": 2,
+   "url": "http://files.partnerdrive.example/s/fuel-surcharges-checklist-163",
+   "title": "Revised fuel surcharges report",
+   "description": "Five lessons on fuel surcharges across the UK.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 1,
+   "created_at": "2026-11-04T13:38:45Z"
+  },
+  {
+   "id": 3,
+   "workspace_id": 1,
+   "collection_id": 3,
+   "url": "http://video.vidcast.example/watch/cross-dock-planning-forecast-237",
+   "title": "Coastal cross-dock planning briefing",
+   "description": "Notes on cross-dock planning after the winter peak.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 9,
+   "created_at": "2026-10-17T02:24:17Z"
+  },
+  {
+   "id": 4,
+   "workspace_id": 1,
+   "collection_id": 4,
+   "url": "http://files.partnerdrive.example/s/demand-planning-survey-447",
+   "title": "Independent demand planning guide",
+   "description": "Notes on demand planning this quarter.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 2,
+   "created_at": "2026-11-23T16:50:39Z"
+  },
+  {
+   "id": 5,
+   "workspace_id": 1,
+   "collection_id": 1,
+   "url": "http://cdn.brightpixel.example/stories/port-congestion-report",
+   "title": "Midland port congestion analysis",
+   "description": "Notes on port congestion after the winter peak.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 2,
+   "created_at": "2026-11-20T09:42:31Z"
+  },
+  {
+   "id": 6,
+   "workspace_id": 1,
+   "collection_id": null,
+   "url": "http://files.partnerdrive.example/s/cold-chain-capacity-review-142",
+   "title": "Revised cold chain capacity forecast",
+   "description": "What changed in cold chain capacity for mid-sized firms.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 2,
+   "created_at": "2026-12-19T01:04:36Z"
+  },
+  {
+   "id": 7,
+   "workspace_id": 1,
+   "collection_id": 3,
+   "url": "http://www.northwind-news.example/2026/10/brand-refresh-forecast",
+   "title": "Northern brand refresh survey",
+   "description": "Notes on brand refresh for mid-sized firms.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 2,
+   "created_at": "2026-12-16T01:24:54Z"
+  },
+  {
+   "id": 8,
+   "workspace_id": 1,
+   "collection_id": 4,
+   "url": "http://www.harbor-weekly.example/issues/322/pricing-models-report",
+   "title": "Early pricing models briefing",
+   "description": "Five lessons on pricing models for regional hubs.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "stale",
+   "added_by": 1,
+   "created_at": "2026-09-18T19:47:33Z"
+  },
+  {
+   "id": 9,
+   "workspace_id": 1,
+   "collection_id": 1,
+   "url": "http://cdn.brightpixel.example/stories/rail-freight-briefing",
+   "title": "Practical rail freight forecast",
+   "description": "Planning for rail freight with fewer people.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 4,
+   "created_at": "2026-12-13T13:38:44Z"
+  },
+  {
+   "id": 10,
+   "workspace_id": 1,
+   "collection_id": 2,
+   "url": "http://www.harbor-weekly.example/issues/166/cold-chain-capacity-analysis",
+   "title": "Northern cold chain capacity notes",
+   "description": "Planning for cold chain capacity for mid-sized firms.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 8,
+   "created_at": "2026-09-25T22:46:38Z"
+  },
+  {
+   "id": 11,
+   "workspace_id": 1,
+   "collection_id": null,
+   "url": "http://cdn.brightpixel.example/stories/fleet-electrification-notes",
+   "title": "Quarterly fleet electrification report",
+   "description": "A closer look at fleet electrification after the winter peak.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 8,
+   "created_at": "2026-11-05T20:45:27Z"
+  },
+  {
+   "id": 12,
+   "workspace_id": 1,
+   "collection_id": 4,
+   "url": "http://www.northwind-news.example/2026/08/survey-design-survey",
+   "title": "Weekly survey design review",
+   "description": "Planning for survey design after the winter peak.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 4,
+   "created_at": "2026-10-16T04:18:17Z"
+  },
+  {
+   "id": 13,
+   "workspace_id": 1,
+   "collection_id": 1,
+   "url": "http://files.partnerdrive.example/s/pricing-models-outlook-312",
+   "title": "Practical pricing models review",
+   "description": "Costs and trade-offs of pricing models for mid-sized firms.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 9,
+   "created_at": "2026-10-24T05:53:52Z"
+  },
+  {
+   "id": 14,
+   "workspace_id": 1,
+   "collection_id": 2,
+   "url": "http://video.vidcast.example/watch/fleet-electrification-forecast-333",
+   "title": "Regional fleet electrification survey",
+   "description": "Costs and trade-offs of fleet electrification after the winter peak.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 8,
+   "created_at": "2026-09-10T15:47:39Z"
+  },
+  {
+   "id": 15,
+   "workspace_id": 1,
+   "collection_id": 3,
+   "url": "http://cdn.brightpixel.example/stories/data-pipelines-outlook",
+   "title": "Regional data pipelines briefing",
+   "description": "Costs and trade-offs of data pipelines across the UK.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 1,
+   "created_at": "2026-12-08T09:40:07Z"
+  },
+  {
+   "id": 16,
+   "workspace_id": 1,
+   "collection_id": null,
+   "url": "http://files.partnerdrive.example/s/survey-design-report-313",
+   "title": "Independent survey design checklist",
+   "description": "Costs and trade-offs of survey design with fewer people.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 8,
+   "created_at": "2026-09-20T19:35:56Z"
+  },
+  {
+   "id": 17,
+   "workspace_id": 1,
+   "collection_id": 1,
+   "url": "http://www.harbor-weekly.example/issues/268/customs-filings-review",
+   "title": "Updated customs filings guide",
+   "description": "Costs and trade-offs of customs filings this quarter.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 9,
+   "created_at": "2026-09-18T06:40:33Z"
+  },
+  {
+   "id": 18,
+   "workspace_id": 1,
+   "collection_id": 2,
+   "url": "http://www.harbor-weekly.example/issues/336/cold-chain-capacity-outlook",
+   "title": "Independent cold chain capacity forecast",
+   "description": "Five lessons on cold chain capacity for mid-sized firms.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 4,
+   "created_at": "2026-12-01T21:59:10Z"
+  },
+  {
+   "id": 19,
+   "workspace_id": 1,
+   "collection_id": 3,
+   "url": "http://www.harbor-weekly.example/issues/466/customs-filings-analysis",
+   "title": "Early customs filings review",
+   "description": "Notes on customs filings this quarter.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 1,
+   "created_at": "2026-08-29T23:45:44Z"
+  },
+  {
+   "id": 20,
+   "workspace_id": 1,
+   "collection_id": 4,
+   "url": "http://www.harbor-weekly.example/issues/161/market-sizing-report",
+   "title": "Practical market sizing guide",
+   "description": "What changed in market sizing this quarter.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 9,
+   "created_at": "2026-12-18T08:47:24Z"
+  },
+  {
+   "id": 21,
+   "workspace_id": 1,
+   "collection_id": null,
+   "url": "http://cdn.brightpixel.example/stories/cross-dock-planning-report",
+   "title": "Quarterly cross-dock planning review",
+   "description": "Notes on cross-dock planning this quarter.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "stale",
+   "added_by": 9,
+   "created_at": "2026-10-18T22:58:09Z"
+  },
+  {
+   "id": 22,
+   "workspace_id": 1,
+   "collection_id": 2,
+   "url": "http://files.partnerdrive.example/s/customs-filings-notes-186",
+   "title": "Revised customs filings report",
+   "description": "Five lessons on customs filings across the UK.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 4,
+   "created_at": "2026-08-26T13:37:57Z"
+  },
+  {
+   "id": 23,
+   "workspace_id": 1,
+   "collection_id": 3,
+   "url": "http://www.northwind-news.example/2026/10/rail-freight-survey",
+   "title": "Practical rail freight outlook",
+   "description": "How teams handle rail freight with fewer people.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 9,
+   "created_at": "2026-09-01T11:40:55Z"
+  },
+  {
+   "id": 24,
+   "workspace_id": 1,
+   "collection_id": 4,
+   "url": "http://files.partnerdrive.example/s/studio-pricing-review-278",
+   "title": "Revised studio pricing briefing",
+   "description": "Costs and trade-offs of studio pricing for regional hubs.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 3,
+   "created_at": "2026-08-29T09:51:48Z"
+  },
+  {
+   "id": 25,
+   "workspace_id": 1,
+   "collection_id": 1,
+   "url": "http://video.vidcast.example/watch/cross-dock-planning-review-397",
+   "title": "Quarterly cross-dock planning forecast",
+   "description": "What changed in cross-dock planning for regional hubs.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 1,
+   "created_at": "2026-11-28T10:47:40Z"
+  },
+  {
+   "id": 26,
+   "workspace_id": 1,
+   "collection_id": null,
+   "url": "http://files.partnerdrive.example/s/demand-planning-report-160",
+   "title": "Regional demand planning survey",
+   "description": "Costs and trade-offs of demand planning this quarter.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 3,
+   "created_at": "2026-12-13T00:00:54Z"
+  },
+  {
+   "id": 27,
+   "workspace_id": 1,
+   "collection_id": 3,
+   "url": "http://www.harbor-weekly.example/issues/413/studio-pricing-forecast",
+   "title": "Practical studio pricing forecast",
+   "description": "Costs and trade-offs of studio pricing in 2027.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 1,
+   "created_at": "2026-10-30T01:09:17Z"
+  },
+  {
+   "id": 28,
+   "workspace_id": 1,
+   "collection_id": 4,
+   "url": "http://www.harbor-weekly.example/issues/317/inventory-turns-briefing",
+   "title": "Quarterly inventory turns outlook",
+   "description": "Planning for inventory turns for regional hubs.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 8,
+   "created_at": "2026-10-30T00:06:22Z"
+  },
+  {
+   "id": 29,
+   "workspace_id": 1,
+   "collection_id": 1,
+   "url": "http://www.harbor-weekly.example/issues/435/rail-freight-survey",
+   "title": "Updated rail freight guide",
+   "description": "What changed in rail freight this quarter.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 2,
+   "created_at": "2026-10-08T08:10:09Z"
+  },
+  {
+   "id": 30,
+   "workspace_id": 1,
+   "collection_id": 2,
+   "url": "http://www.harbor-weekly.example/issues/248/survey-design-notes",
+   "title": "Updated survey design forecast",
+   "description": "How teams handle survey design this quarter.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 3,
+   "created_at": "2026-10-22T22:11:38Z"
+  },
+  {
+   "id": 31,
+   "workspace_id": 2,
+   "collection_id": null,
+   "url": "http://cdn.brightpixel.example/stories/port-congestion-briefing",
+   "title": "Regional port congestion outlook",
+   "description": "The state of port congestion after the winter peak.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 11,
+   "created_at": "2026-12-14T18:14:21Z"
+  },
+  {
+   "id": 32,
+   "workspace_id": 2,
+   "collection_id": 6,
+   "url": "http://files.partnerdrive.example/s/freight-rates-survey-49",
+   "title": "Independent freight rates briefing",
+   "description": "The state of freight rates this quarter.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 6,
+   "created_at": "2026-12-04T10:29:43Z"
+  },
+  {
+   "id": 33,
+   "workspace_id": 2,
+   "collection_id": 7,
+   "url": "http://cdn.brightpixel.example/stories/data-pipelines-review",
+   "title": "Coastal data pipelines guide",
+   "description": "Notes on data pipelines after the winter peak.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 10,
+   "created_at": "2026-12-01T21:23:06Z"
+  },
+  {
+   "id": 34,
+   "workspace_id": 2,
+   "collection_id": 5,
+   "url": "http://www.northwind-news.example/2026/03/client-onboarding-checklist",
+   "title": "Revised client onboarding survey",
+   "description": "What changed in client onboarding with fewer people.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 6,
+   "created_at": "2026-09-24T16:22:22Z"
+  },
+  {
+   "id": 35,
+   "workspace_id": 2,
+   "collection_id": 6,
+   "url": "http://www.harbor-weekly.example/issues/67/studio-pricing-guide",
+   "title": "Independent studio pricing survey",
+   "description": "Planning for studio pricing for mid-sized firms.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 6,
+   "created_at": "2026-11-28T13:07:34Z"
+  },
+  {
+   "id": 36,
+   "workspace_id": 2,
+   "collection_id": null,
+   "url": "http://video.vidcast.example/watch/data-pipelines-outlook-161",
+   "title": "Early data pipelines outlook",
+   "description": "The state of data pipelines for mid-sized firms.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 10,
+   "created_at": "2026-09-12T00:25:47Z"
+  },
+  {
+   "id": 37,
+   "workspace_id": 2,
+   "collection_id": 5,
+   "url": "http://video.vidcast.example/watch/supplier-audits-analysis-73",
+   "title": "Coastal supplier audits guide",
+   "description": "Planning for supplier audits for regional hubs.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 6,
+   "created_at": "2026-12-11T01:59:12Z"
+  },
+  {
+   "id": 38,
+   "workspace_id": 2,
+   "collection_id": 6,
+   "url": "http://cdn.brightpixel.example/stories/carrier-contracts-notes",
+   "title": "Coastal carrier contracts briefing",
+   "description": "What changed in carrier contracts in 2027.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "stale",
+   "added_by": 5,
+   "created_at": "2026-09-17T15:49:21Z"
+  },
+  {
+   "id": 39,
+   "workspace_id": 2,
+   "collection_id": 7,
+   "url": "http://files.partnerdrive.example/s/studio-pricing-checklist-150",
+   "title": "Practical studio pricing analysis",
+   "description": "How teams handle studio pricing in 2027.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 5,
+   "created_at": "2026-10-25T19:39:05Z"
+  },
+  {
+   "id": 40,
+   "workspace_id": 2,
+   "collection_id": 5,
+   "url": "http://www.northwind-news.example/2026/04/customs-filings-briefing",
+   "title": "Revised customs filings survey",
+   "description": "A closer look at customs filings for regional hubs.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 11,
+   "created_at": "2026-11-13T19:30:24Z"
+  },
+  {
+   "id": 41,
+   "workspace_id": 2,
+   "collection_id": null,
+   "url": "http://video.vidcast.example/watch/typography-briefing-398",
+   "title": "Coastal typography briefing",
+   "description": "Planning for typography after the winter peak.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 11,
+   "created_at": "2026-12-17T20:39:09Z"
+  },
+  {
+   "id": 42,
+   "workspace_id": 2,
+   "collection_id": 7,
+   "url": "http://files.partnerdrive.example/s/customs-filings-briefing-413",
+   "title": "Northern customs filings briefing",
+   "description": "Five lessons on customs filings in 2027.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 11,
+   "created_at": "2026-10-24T23:27:16Z"
+  },
+  {
+   "id": 43,
+   "workspace_id": 2,
+   "collection_id": 5,
+   "url": "http://files.partnerdrive.example/s/brand-refresh-briefing-99",
+   "title": "Northern brand refresh outlook",
+   "description": "What changed in brand refresh with fewer people.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 6,
+   "created_at": "2026-11-06T21:40:34Z"
+  },
+  {
+   "id": 44,
+   "workspace_id": 2,
+   "collection_id": 6,
+   "url": "http://www.harbor-weekly.example/issues/88/returns-handling-outlook",
+   "title": "Early returns handling notes",
+   "description": "Planning for returns handling in 2027.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 6,
+   "created_at": "2026-11-04T00:39:50Z"
+  },
+  {
+   "id": 45,
+   "workspace_id": 2,
+   "collection_id": 7,
+   "url": "http://www.harbor-weekly.example/issues/41/fleet-electrification-forecast",
+   "title": "Updated fleet electrification forecast",
+   "description": "What changed in fleet electrification after the winter peak.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 5,
+   "created_at": "2026-11-11T01:18:24Z"
+  },
+  {
+   "id": 46,
+   "workspace_id": 2,
+   "collection_id": null,
+   "url": "http://video.vidcast.example/watch/returns-handling-guide-84",
+   "title": "Revised returns handling survey",
+   "description": "How teams handle returns handling after the winter peak.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 11,
+   "created_at": "2026-09-08T07:45:27Z"
+  },
+  {
+   "id": 47,
+   "workspace_id": 2,
+   "collection_id": 6,
+   "url": "http://video.vidcast.example/watch/brand-refresh-guide-228",
+   "title": "Coastal brand refresh survey",
+   "description": "Planning for brand refresh across the UK.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 6,
+   "created_at": "2026-10-05T06:23:15Z"
+  },
+  {
+   "id": 48,
+   "workspace_id": 2,
+   "collection_id": 7,
+   "url": "http://www.northwind-news.example/2026/01/cold-chain-capacity-briefing",
+   "title": "Midland cold chain capacity forecast",
+   "description": "Notes on cold chain capacity across the UK.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 6,
+   "created_at": "2026-11-06T22:06:47Z"
+  },
+  {
+   "id": 49,
+   "workspace_id": 2,
+   "collection_id": 5,
+   "url": "http://video.vidcast.example/watch/market-sizing-briefing-292",
+   "title": "Updated market sizing survey",
+   "description": "A closer look at market sizing with fewer people.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 11,
+   "created_at": "2026-08-29T22:12:20Z"
+  },
+  {
+   "id": 50,
+   "workspace_id": 2,
+   "collection_id": 6,
+   "url": "http://video.vidcast.example/watch/client-onboarding-report-49",
+   "title": "Early client onboarding report",
+   "description": "Planning for client onboarding after the winter peak.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 6,
+   "created_at": "2026-12-21T10:02:57Z"
+  },
+  {
+   "id": 51,
+   "workspace_id": 2,
+   "collection_id": null,
+   "url": "http://files.partnerdrive.example/s/last-mile-delivery-forecast-39",
+   "title": "Independent last-mile delivery report",
+   "description": "Costs and trade-offs of last-mile delivery this quarter.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "stale",
+   "added_by": 6,
+   "created_at": "2026-10-01T11:27:28Z"
+  },
+  {
+   "id": 52,
+   "workspace_id": 2,
+   "collection_id": 5,
+   "url": "http://cdn.brightpixel.example/stories/inventory-turns-notes",
+   "title": "Early inventory turns analysis",
+   "description": "How teams handle inventory turns for regional hubs.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 11,
+   "created_at": "2026-09-18T15:10:32Z"
+  },
+  {
+   "id": 53,
+   "workspace_id": 3,
+   "collection_id": null,
+   "url": "http://files.partnerdrive.example/s/port-congestion-briefing-436",
+   "title": "Midland port congestion notes",
+   "description": "Notes on port congestion for mid-sized firms.",
+   "site_name": "PartnerDrive",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 14,
+   "created_at": "2026-12-05T22:14:35Z"
+  },
+  {
+   "id": 54,
+   "workspace_id": 3,
+   "collection_id": 9,
+   "url": "http://www.harbor-weekly.example/issues/238/pricing-models-briefing",
+   "title": "Weekly pricing models analysis",
+   "description": "Planning for pricing models for regional hubs.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 13,
+   "created_at": "2026-10-27T12:17:55Z"
+  },
+  {
+   "id": 55,
+   "workspace_id": 3,
+   "collection_id": 8,
+   "url": "http://www.harbor-weekly.example/issues/132/studio-pricing-forecast",
+   "title": "Coastal studio pricing forecast",
+   "description": "Five lessons on studio pricing across the UK.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 13,
+   "created_at": "2026-10-02T08:27:21Z"
+  },
+  {
+   "id": 56,
+   "workspace_id": 3,
+   "collection_id": 9,
+   "url": "http://www.northwind-news.example/2026/01/supplier-audits-briefing",
+   "title": "Independent supplier audits checklist",
+   "description": "The state of supplier audits this quarter.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 12,
+   "created_at": "2026-09-21T12:43:29Z"
+  },
+  {
+   "id": 57,
+   "workspace_id": 3,
+   "collection_id": 8,
+   "url": "http://www.harbor-weekly.example/issues/247/studio-pricing-notes",
+   "title": "Annual studio pricing analysis",
+   "description": "Five lessons on studio pricing for regional hubs.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 14,
+   "created_at": "2026-08-31T22:41:48Z"
+  },
+  {
+   "id": 58,
+   "workspace_id": 3,
+   "collection_id": null,
+   "url": "http://www.northwind-news.example/2026/09/client-onboarding-forecast",
+   "title": "Northern client onboarding notes",
+   "description": "What changed in client onboarding for regional hubs.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 14,
+   "created_at": "2026-12-17T18:01:27Z"
+  },
+  {
+   "id": 59,
+   "workspace_id": 3,
+   "collection_id": 8,
+   "url": "http://www.northwind-news.example/2026/12/demand-planning-notes",
+   "title": "Quarterly demand planning report",
+   "description": "A closer look at demand planning across the UK.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 13,
+   "created_at": "2026-12-14T05:40:43Z"
+  },
+  {
+   "id": 60,
+   "workspace_id": 3,
+   "collection_id": 9,
+   "url": "http://www.harbor-weekly.example/issues/368/fleet-electrification-checklist",
+   "title": "Updated fleet electrification report",
+   "description": "Planning for fleet electrification across the UK.",
+   "site_name": "Harbor Weekly",
+   "image_url": "",
+   "notes": "",
+   "status": "stale",
+   "added_by": 13,
+   "created_at": "2026-11-15T01:08:13Z"
+  },
+  {
+   "id": 61,
+   "workspace_id": 3,
+   "collection_id": 8,
+   "url": "http://www.northwind-news.example/2026/08/studio-pricing-notes",
+   "title": "Independent studio pricing survey",
+   "description": "The state of studio pricing across the UK.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 13,
+   "created_at": "2026-09-02T08:56:19Z"
+  },
+  {
+   "id": 62,
+   "workspace_id": 3,
+   "collection_id": 9,
+   "url": "http://cdn.brightpixel.example/stories/carrier-contracts-briefing",
+   "title": "Practical carrier contracts review",
+   "description": "What changed in carrier contracts with fewer people.",
+   "site_name": "BrightPixel",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 14,
+   "created_at": "2026-10-27T05:24:42Z"
+  },
+  {
+   "id": 63,
+   "workspace_id": 3,
+   "collection_id": null,
+   "url": "http://video.vidcast.example/watch/cross-dock-planning-checklist-75",
+   "title": "Annual cross-dock planning survey",
+   "description": "The state of cross-dock planning this quarter.",
+   "site_name": "Vidcast",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 13,
+   "created_at": "2026-11-07T12:33:37Z"
+  },
+  {
+   "id": 64,
+   "workspace_id": 3,
+   "collection_id": 9,
+   "url": "http://www.northwind-news.example/2026/12/survey-design-outlook",
+   "title": "Northern survey design forecast",
+   "description": "Five lessons on survey design after the winter peak.",
+   "site_name": "Northwind News",
+   "image_url": "",
+   "notes": "",
+   "status": "ok",
+   "added_by": 12,
+   "created_at": "2026-10-19T09:24:24Z"
+  }
+ ],
+ "link_previews": [
+  {
+   "link_id": 1,
+   "title": "Coastal survey design outlook",
+   "description": "Five lessons on survey design this quarter.",
+   "description_html": "<p>Five lessons on survey design this quarter. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 5 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-24T01:13:35Z"
+  },
+  {
+   "link_id": 2,
+   "title": "Revised fuel surcharges report",
+   "description": "Five lessons on fuel surcharges across the UK.",
+   "description_html": "<p>Five lessons on fuel surcharges across the UK. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 4 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-04T13:38:45Z"
+  },
+  {
+   "link_id": 3,
+   "title": "Coastal cross-dock planning briefing",
+   "description": "Notes on cross-dock planning after the winter peak.",
+   "description_html": "<p>Notes on cross-dock planning after the winter peak. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 7 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-17T02:24:17Z"
+  },
+  {
+   "link_id": 4,
+   "title": "Independent demand planning guide",
+   "description": "Notes on demand planning this quarter.",
+   "description_html": "<p>Notes on demand planning this quarter. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 9 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-23T16:50:39Z"
+  },
+  {
+   "link_id": 5,
+   "title": "Midland port congestion analysis",
+   "description": "Notes on port congestion after the winter peak.",
+   "description_html": "<p>Notes on port congestion after the winter peak. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 7 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-20T09:42:31Z"
+  },
+  {
+   "link_id": 6,
+   "title": "Revised cold chain capacity forecast",
+   "description": "What changed in cold chain capacity for mid-sized firms.",
+   "description_html": "<p>What changed in cold chain capacity for mid-sized firms. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 7 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-19T01:04:36Z"
+  },
+  {
+   "link_id": 7,
+   "title": "Northern brand refresh survey",
+   "description": "Notes on brand refresh for mid-sized firms.",
+   "description_html": "<p>Notes on brand refresh for mid-sized firms. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 14 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-16T01:24:54Z"
+  },
+  {
+   "link_id": 8,
+   "title": "Early pricing models briefing",
+   "description": "Five lessons on pricing models for regional hubs.",
+   "description_html": "<p>Five lessons on pricing models for regional hubs. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 5 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "stale",
+   "fetched_at": "2026-09-18T19:47:33Z"
+  },
+  {
+   "link_id": 9,
+   "title": "Practical rail freight forecast",
+   "description": "Planning for rail freight with fewer people.",
+   "description_html": "<p>Planning for rail freight with fewer people. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 8 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-13T13:38:44Z"
+  },
+  {
+   "link_id": 10,
+   "title": "Northern cold chain capacity notes",
+   "description": "Planning for cold chain capacity for mid-sized firms.",
+   "description_html": "<p>Planning for cold chain capacity for mid-sized firms. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 12 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-25T22:46:38Z"
+  },
+  {
+   "link_id": 11,
+   "title": "Quarterly fleet electrification report",
+   "description": "A closer look at fleet electrification after the winter peak.",
+   "description_html": "<p>A closer look at fleet electrification after the winter peak. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 6 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-05T20:45:27Z"
+  },
+  {
+   "link_id": 12,
+   "title": "Weekly survey design review",
+   "description": "Planning for survey design after the winter peak.",
+   "description_html": "<p>Planning for survey design after the winter peak. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 12 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-16T04:18:17Z"
+  },
+  {
+   "link_id": 13,
+   "title": "Practical pricing models review",
+   "description": "Costs and trade-offs of pricing models for mid-sized firms.",
+   "description_html": "<p>Costs and trade-offs of pricing models for mid-sized firms. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 6 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-24T05:53:52Z"
+  },
+  {
+   "link_id": 14,
+   "title": "Regional fleet electrification survey",
+   "description": "Costs and trade-offs of fleet electrification after the winter peak.",
+   "description_html": "<p>Costs and trade-offs of fleet electrification after the winter peak. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 11 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-10T15:47:39Z"
+  },
+  {
+   "link_id": 15,
+   "title": "Regional data pipelines briefing",
+   "description": "Costs and trade-offs of data pipelines across the UK.",
+   "description_html": "<p>Costs and trade-offs of data pipelines across the UK. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 10 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-08T09:40:07Z"
+  },
+  {
+   "link_id": 16,
+   "title": "Independent survey design checklist",
+   "description": "Costs and trade-offs of survey design with fewer people.",
+   "description_html": "<p>Costs and trade-offs of survey design with fewer people. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 8 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-20T19:35:56Z"
+  },
+  {
+   "link_id": 17,
+   "title": "Updated customs filings guide",
+   "description": "Costs and trade-offs of customs filings this quarter.",
+   "description_html": "<p>Costs and trade-offs of customs filings this quarter. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 13 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-18T06:40:33Z"
+  },
+  {
+   "link_id": 18,
+   "title": "Independent cold chain capacity forecast",
+   "description": "Five lessons on cold chain capacity for mid-sized firms.",
+   "description_html": "<p>Five lessons on cold chain capacity for mid-sized firms. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 13 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-01T21:59:10Z"
+  },
+  {
+   "link_id": 19,
+   "title": "Early customs filings review",
+   "description": "Notes on customs filings this quarter.",
+   "description_html": "<p>Notes on customs filings this quarter. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 6 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-08-29T23:45:44Z"
+  },
+  {
+   "link_id": 20,
+   "title": "Practical market sizing guide",
+   "description": "What changed in market sizing this quarter.",
+   "description_html": "<p>What changed in market sizing this quarter. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 12 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-18T08:47:24Z"
+  },
+  {
+   "link_id": 21,
+   "title": "Quarterly cross-dock planning review",
+   "description": "Notes on cross-dock planning this quarter.",
+   "description_html": "<p>Notes on cross-dock planning this quarter. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 13 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "stale",
+   "fetched_at": "2026-10-18T22:58:09Z"
+  },
+  {
+   "link_id": 22,
+   "title": "Revised customs filings report",
+   "description": "Five lessons on customs filings across the UK.",
+   "description_html": "<p>Five lessons on customs filings across the UK. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 12 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-08-26T13:37:57Z"
+  },
+  {
+   "link_id": 23,
+   "title": "Practical rail freight outlook",
+   "description": "How teams handle rail freight with fewer people.",
+   "description_html": "<p>How teams handle rail freight with fewer people. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 13 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-01T11:40:55Z"
+  },
+  {
+   "link_id": 24,
+   "title": "Revised studio pricing briefing",
+   "description": "Costs and trade-offs of studio pricing for regional hubs.",
+   "description_html": "<p>Costs and trade-offs of studio pricing for regional hubs. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 8 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-08-29T09:51:48Z"
+  },
+  {
+   "link_id": 25,
+   "title": "Quarterly cross-dock planning forecast",
+   "description": "What changed in cross-dock planning for regional hubs.",
+   "description_html": "<p>What changed in cross-dock planning for regional hubs. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 10 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-28T10:47:40Z"
+  },
+  {
+   "link_id": 26,
+   "title": "Regional demand planning survey",
+   "description": "Costs and trade-offs of demand planning this quarter.",
+   "description_html": "<p>Costs and trade-offs of demand planning this quarter. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 13 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-13T00:00:54Z"
+  },
+  {
+   "link_id": 27,
+   "title": "Practical studio pricing forecast",
+   "description": "Costs and trade-offs of studio pricing in 2027.",
+   "description_html": "<p>Costs and trade-offs of studio pricing in 2027. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 9 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-30T01:09:17Z"
+  },
+  {
+   "link_id": 28,
+   "title": "Quarterly inventory turns outlook",
+   "description": "Planning for inventory turns for regional hubs.",
+   "description_html": "<p>Planning for inventory turns for regional hubs. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 7 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-30T00:06:22Z"
+  },
+  {
+   "link_id": 29,
+   "title": "Updated rail freight guide",
+   "description": "What changed in rail freight this quarter.",
+   "description_html": "<p>What changed in rail freight this quarter. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 4 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-08T08:10:09Z"
+  },
+  {
+   "link_id": 30,
+   "title": "Updated survey design forecast",
+   "description": "How teams handle survey design this quarter.",
+   "description_html": "<p>How teams handle survey design this quarter. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 11 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-22T22:11:38Z"
+  },
+  {
+   "link_id": 31,
+   "title": "Regional port congestion outlook",
+   "description": "The state of port congestion after the winter peak.",
+   "description_html": "<p>The state of port congestion after the winter peak. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 8 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-14T18:14:21Z"
+  },
+  {
+   "link_id": 32,
+   "title": "Independent freight rates briefing",
+   "description": "The state of freight rates this quarter.",
+   "description_html": "<p>The state of freight rates this quarter. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 9 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-04T10:29:43Z"
+  },
+  {
+   "link_id": 33,
+   "title": "Coastal data pipelines guide",
+   "description": "Notes on data pipelines after the winter peak.",
+   "description_html": "<p>Notes on data pipelines after the winter peak. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 14 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-01T21:23:06Z"
+  },
+  {
+   "link_id": 34,
+   "title": "Revised client onboarding survey",
+   "description": "What changed in client onboarding with fewer people.",
+   "description_html": "<p>What changed in client onboarding with fewer people. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 13 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-24T16:22:22Z"
+  },
+  {
+   "link_id": 35,
+   "title": "Independent studio pricing survey",
+   "description": "Planning for studio pricing for mid-sized firms.",
+   "description_html": "<p>Planning for studio pricing for mid-sized firms. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 6 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-28T13:07:34Z"
+  },
+  {
+   "link_id": 36,
+   "title": "Early data pipelines outlook",
+   "description": "The state of data pipelines for mid-sized firms.",
+   "description_html": "<p>The state of data pipelines for mid-sized firms. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 5 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-12T00:25:47Z"
+  },
+  {
+   "link_id": 37,
+   "title": "Coastal supplier audits guide",
+   "description": "Planning for supplier audits for regional hubs.",
+   "description_html": "<p>Planning for supplier audits for regional hubs. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 14 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-11T01:59:12Z"
+  },
+  {
+   "link_id": 38,
+   "title": "Coastal carrier contracts briefing",
+   "description": "What changed in carrier contracts in 2027.",
+   "description_html": "<p>What changed in carrier contracts in 2027. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 13 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "stale",
+   "fetched_at": "2026-09-17T15:49:21Z"
+  },
+  {
+   "link_id": 39,
+   "title": "Practical studio pricing analysis",
+   "description": "How teams handle studio pricing in 2027.",
+   "description_html": "<p>How teams handle studio pricing in 2027. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 11 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-25T19:39:05Z"
+  },
+  {
+   "link_id": 40,
+   "title": "Revised customs filings survey",
+   "description": "A closer look at customs filings for regional hubs.",
+   "description_html": "<p>A closer look at customs filings for regional hubs. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 12 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-13T19:30:24Z"
+  },
+  {
+   "link_id": 41,
+   "title": "Coastal typography briefing",
+   "description": "Planning for typography after the winter peak.",
+   "description_html": "<p>Planning for typography after the winter peak. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 8 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-17T20:39:09Z"
+  },
+  {
+   "link_id": 42,
+   "title": "Northern customs filings briefing",
+   "description": "Five lessons on customs filings in 2027.",
+   "description_html": "<p>Five lessons on customs filings in 2027. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 8 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-24T23:27:16Z"
+  },
+  {
+   "link_id": 43,
+   "title": "Northern brand refresh outlook",
+   "description": "What changed in brand refresh with fewer people.",
+   "description_html": "<p>What changed in brand refresh with fewer people. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 5 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-06T21:40:34Z"
+  },
+  {
+   "link_id": 44,
+   "title": "Early returns handling notes",
+   "description": "Planning for returns handling in 2027.",
+   "description_html": "<p>Planning for returns handling in 2027. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 3 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-04T00:39:50Z"
+  },
+  {
+   "link_id": 45,
+   "title": "Updated fleet electrification forecast",
+   "description": "What changed in fleet electrification after the winter peak.",
+   "description_html": "<p>What changed in fleet electrification after the winter peak. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 3 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-11T01:18:24Z"
+  },
+  {
+   "link_id": 46,
+   "title": "Revised returns handling survey",
+   "description": "How teams handle returns handling after the winter peak.",
+   "description_html": "<p>How teams handle returns handling after the winter peak. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 3 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-08T07:45:27Z"
+  },
+  {
+   "link_id": 47,
+   "title": "Coastal brand refresh survey",
+   "description": "Planning for brand refresh across the UK.",
+   "description_html": "<p>Planning for brand refresh across the UK. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 8 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-05T06:23:15Z"
+  },
+  {
+   "link_id": 48,
+   "title": "Midland cold chain capacity forecast",
+   "description": "Notes on cold chain capacity across the UK.",
+   "description_html": "<p>Notes on cold chain capacity across the UK. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 10 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-06T22:06:47Z"
+  },
+  {
+   "link_id": 49,
+   "title": "Updated market sizing survey",
+   "description": "A closer look at market sizing with fewer people.",
+   "description_html": "<p>A closer look at market sizing with fewer people. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 14 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-08-29T22:12:20Z"
+  },
+  {
+   "link_id": 50,
+   "title": "Early client onboarding report",
+   "description": "Planning for client onboarding after the winter peak.",
+   "description_html": "<p>Planning for client onboarding after the winter peak. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 13 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-21T10:02:57Z"
+  },
+  {
+   "link_id": 51,
+   "title": "Independent last-mile delivery report",
+   "description": "Costs and trade-offs of last-mile delivery this quarter.",
+   "description_html": "<p>Costs and trade-offs of last-mile delivery this quarter. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 4 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "stale",
+   "fetched_at": "2026-10-01T11:27:28Z"
+  },
+  {
+   "link_id": 52,
+   "title": "Early inventory turns analysis",
+   "description": "How teams handle inventory turns for regional hubs.",
+   "description_html": "<p>How teams handle inventory turns for regional hubs. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 7 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-18T15:10:32Z"
+  },
+  {
+   "link_id": 53,
+   "title": "Midland port congestion notes",
+   "description": "Notes on port congestion for mid-sized firms.",
+   "description_html": "<p>Notes on port congestion for mid-sized firms. <a href=\"http://files.partnerdrive.example/\">PartnerDrive</a> looks at what it means for operations teams.</p><p><em>Read time: 11 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "PartnerDrive",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-05T22:14:35Z"
+  },
+  {
+   "link_id": 54,
+   "title": "Weekly pricing models analysis",
+   "description": "Planning for pricing models for regional hubs.",
+   "description_html": "<p>Planning for pricing models for regional hubs. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 11 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-27T12:17:55Z"
+  },
+  {
+   "link_id": 55,
+   "title": "Coastal studio pricing forecast",
+   "description": "Five lessons on studio pricing across the UK.",
+   "description_html": "<p>Five lessons on studio pricing across the UK. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 3 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-02T08:27:21Z"
+  },
+  {
+   "link_id": 56,
+   "title": "Independent supplier audits checklist",
+   "description": "The state of supplier audits this quarter.",
+   "description_html": "<p>The state of supplier audits this quarter. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 3 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-21T12:43:29Z"
+  },
+  {
+   "link_id": 57,
+   "title": "Annual studio pricing analysis",
+   "description": "Five lessons on studio pricing for regional hubs.",
+   "description_html": "<p>Five lessons on studio pricing for regional hubs. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 11 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-08-31T22:41:48Z"
+  },
+  {
+   "link_id": 58,
+   "title": "Northern client onboarding notes",
+   "description": "What changed in client onboarding for regional hubs.",
+   "description_html": "<p>What changed in client onboarding for regional hubs. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 10 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-17T18:01:27Z"
+  },
+  {
+   "link_id": 59,
+   "title": "Quarterly demand planning report",
+   "description": "A closer look at demand planning across the UK.",
+   "description_html": "<p>A closer look at demand planning across the UK. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 3 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-12-14T05:40:43Z"
+  },
+  {
+   "link_id": 60,
+   "title": "Updated fleet electrification report",
+   "description": "Planning for fleet electrification across the UK.",
+   "description_html": "<p>Planning for fleet electrification across the UK. <a href=\"http://www.harbor-weekly.example/\">Harbor Weekly</a> looks at what it means for operations teams.</p><p><em>Read time: 11 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Harbor Weekly",
+   "content_type": "text/html; charset=utf-8",
+   "status": "stale",
+   "fetched_at": "2026-11-15T01:08:13Z"
+  },
+  {
+   "link_id": 61,
+   "title": "Independent studio pricing survey",
+   "description": "The state of studio pricing across the UK.",
+   "description_html": "<p>The state of studio pricing across the UK. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 3 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-09-02T08:56:19Z"
+  },
+  {
+   "link_id": 62,
+   "title": "Practical carrier contracts review",
+   "description": "What changed in carrier contracts with fewer people.",
+   "description_html": "<p>What changed in carrier contracts with fewer people. <a href=\"http://cdn.brightpixel.example/\">BrightPixel</a> looks at what it means for operations teams.</p><p><em>Read time: 8 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "BrightPixel",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-27T05:24:42Z"
+  },
+  {
+   "link_id": 63,
+   "title": "Annual cross-dock planning survey",
+   "description": "The state of cross-dock planning this quarter.",
+   "description_html": "<p>The state of cross-dock planning this quarter. <a href=\"http://video.vidcast.example/\">Vidcast</a> looks at what it means for operations teams.</p><p><em>Read time: 11 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Vidcast",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-11-07T12:33:37Z"
+  },
+  {
+   "link_id": 64,
+   "title": "Northern survey design forecast",
+   "description": "Five lessons on survey design after the winter peak.",
+   "description_html": "<p>Five lessons on survey design after the winter peak. <a href=\"http://www.northwind-news.example/\">Northwind News</a> looks at what it means for operations teams.</p><p><em>Read time: 9 minutes.</em></p>",
+   "image_url": "",
+   "site_name": "Northwind News",
+   "content_type": "text/html; charset=utf-8",
+   "status": "ok",
+   "fetched_at": "2026-10-19T09:24:24Z"
+  }
+ ],
+ "short_links": [
+  {
+   "code": "98q6qt",
+   "workspace_id": 1,
+   "link_id": 1,
+   "target_url": "http://cdn.brightpixel.example/stories/survey-design-review",
+   "created_by": 2,
+   "created_at": "2026-12-13T18:13:28Z",
+   "clicks": 2
+  },
+  {
+   "code": "n2jzyj",
+   "workspace_id": 1,
+   "link_id": 8,
+   "target_url": "http://www.harbor-weekly.example/issues/322/pricing-models-report",
+   "created_by": 1,
+   "created_at": "2026-11-21T18:56:59Z",
+   "clicks": 6
+  },
+  {
+   "code": "rbtjm2",
+   "workspace_id": 1,
+   "link_id": 15,
+   "target_url": "http://cdn.brightpixel.example/stories/data-pipelines-outlook",
+   "created_by": 1,
+   "created_at": "2026-11-22T12:27:27Z",
+   "clicks": 4
+  },
+  {
+   "code": "vugknc",
+   "workspace_id": 1,
+   "link_id": 22,
+   "target_url": "http://files.partnerdrive.example/s/customs-filings-notes-186",
+   "created_by": 4,
+   "created_at": "2026-11-22T00:41:22Z",
+   "clicks": 4
+  },
+  {
+   "code": "ak24bu",
+   "workspace_id": 1,
+   "link_id": 29,
+   "target_url": "http://www.harbor-weekly.example/issues/435/rail-freight-survey",
+   "created_by": 2,
+   "created_at": "2026-11-02T13:17:13Z",
+   "clicks": 2
+  },
+  {
+   "code": "wmfkbx",
+   "workspace_id": 2,
+   "link_id": 36,
+   "target_url": "http://video.vidcast.example/watch/data-pipelines-outlook-161",
+   "created_by": 10,
+   "created_at": "2026-11-19T05:01:58Z",
+   "clicks": 8
+  },
+  {
+   "code": "y3t7zy",
+   "workspace_id": 2,
+   "link_id": 43,
+   "target_url": "http://files.partnerdrive.example/s/brand-refresh-briefing-99",
+   "created_by": 6,
+   "created_at": "2026-12-16T09:45:21Z",
+   "clicks": 7
+  },
+  {
+   "code": "u7g4k6",
+   "workspace_id": 2,
+   "link_id": 50,
+   "target_url": "http://video.vidcast.example/watch/client-onboarding-report-49",
+   "created_by": 6,
+   "created_at": "2026-12-14T18:44:31Z",
+   "clicks": 6
+  },
+  {
+   "code": "naqa4c",
+   "workspace_id": 1,
+   "link_id": 5,
+   "target_url": "http://cdn.brightpixel.example/stories/port-congestion-report",
+   "created_by": 2,
+   "created_at": "2026-11-08T08:16:38Z",
+   "clicks": 3
+  },
+  {
+   "code": "xjnu5r",
+   "workspace_id": 1,
+   "link_id": 12,
+   "target_url": "http://www.northwind-news.example/2026/08/survey-design-survey",
+   "created_by": 4,
+   "created_at": "2026-11-14T10:16:18Z",
+   "clicks": 4
+  },
+  {
+   "code": "7xuek3",
+   "workspace_id": 1,
+   "link_id": 19,
+   "target_url": "http://www.harbor-weekly.example/issues/466/customs-filings-analysis",
+   "created_by": 1,
+   "created_at": "2026-11-09T20:38:01Z",
+   "clicks": 6
+  },
+  {
+   "code": "dnxreq",
+   "workspace_id": 1,
+   "link_id": 26,
+   "target_url": "http://files.partnerdrive.example/s/demand-planning-report-160",
+   "created_by": 3,
+   "created_at": "2026-11-21T13:44:06Z",
+   "clicks": 2
+  },
+  {
+   "code": "esuqd3",
+   "workspace_id": 2,
+   "link_id": 33,
+   "target_url": "http://cdn.brightpixel.example/stories/data-pipelines-review",
+   "created_by": 10,
+   "created_at": "2026-11-07T11:42:10Z",
+   "clicks": 10
+  },
+  {
+   "code": "jarzcs",
+   "workspace_id": 2,
+   "link_id": 40,
+   "target_url": "http://www.northwind-news.example/2026/04/customs-filings-briefing",
+   "created_by": 11,
+   "created_at": "2026-11-17T12:14:47Z",
+   "clicks": 7
+  },
+  {
+   "code": "u5ddzq",
+   "workspace_id": 2,
+   "link_id": 47,
+   "target_url": "http://video.vidcast.example/watch/brand-refresh-guide-228",
+   "created_by": 6,
+   "created_at": "2026-11-02T08:33:21Z",
+   "clicks": 1
+  },
+  {
+   "code": "2kr5sn",
+   "workspace_id": 1,
+   "link_id": 2,
+   "target_url": "http://files.partnerdrive.example/s/fuel-surcharges-checklist-163",
+   "created_by": 1,
+   "created_at": "2026-12-10T22:11:25Z",
+   "clicks": 4
+  },
+  {
+   "code": "8qtmvr",
+   "workspace_id": 1,
+   "link_id": 9,
+   "target_url": "http://cdn.brightpixel.example/stories/rail-freight-briefing",
+   "created_by": 4,
+   "created_at": "2026-11-20T11:21:39Z",
+   "clicks": 6
+  },
+  {
+   "code": "9w9dt3",
+   "workspace_id": 1,
+   "link_id": 16,
+   "target_url": "http://files.partnerdrive.example/s/survey-design-report-313",
+   "created_by": 8,
+   "created_at": "2026-11-23T18:05:27Z",
+   "clicks": 2
+  },
+  {
+   "code": "qwxuym",
+   "workspace_id": 1,
+   "link_id": 23,
+   "target_url": "http://www.northwind-news.example/2026/10/rail-freight-survey",
+   "created_by": 9,
+   "created_at": "2026-11-11T17:28:17Z",
+   "clicks": 7
+  },
+  {
+   "code": "crgj49",
+   "workspace_id": 1,
+   "link_id": 30,
+   "target_url": "http://www.harbor-weekly.example/issues/248/survey-design-notes",
+   "created_by": 3,
+   "created_at": "2026-10-31T21:20:37Z",
+   "clicks": 8
+  },
+  {
+   "code": "7yh3e3",
+   "workspace_id": 2,
+   "link_id": 37,
+   "target_url": "http://video.vidcast.example/watch/supplier-audits-analysis-73",
+   "created_by": 6,
+   "created_at": "2026-11-09T03:05:54Z",
+   "clicks": 6
+  },
+  {
+   "code": "x85yvz",
+   "workspace_id": 2,
+   "link_id": 44,
+   "target_url": "http://www.harbor-weekly.example/issues/88/returns-handling-outlook",
+   "created_by": 6,
+   "created_at": "2026-11-30T02:44:50Z",
+   "clicks": 7
+  },
+  {
+   "code": "w4eaaa",
+   "workspace_id": 2,
+   "link_id": 51,
+   "target_url": "http://files.partnerdrive.example/s/last-mile-delivery-forecast-39",
+   "created_by": 6,
+   "created_at": "2026-11-23T22:21:34Z",
+   "clicks": 5
+  },
+  {
+   "code": "e7wcts",
+   "workspace_id": 1,
+   "link_id": 6,
+   "target_url": "http://files.partnerdrive.example/s/cold-chain-capacity-review-142",
+   "created_by": 2,
+   "created_at": "2026-11-04T07:54:53Z",
+   "clicks": 3
+  },
+  {
+   "code": "4fjq9k",
+   "workspace_id": 1,
+   "link_id": 13,
+   "target_url": "http://files.partnerdrive.example/s/pricing-models-outlook-312",
+   "created_by": 9,
+   "created_at": "2026-12-13T06:24:29Z",
+   "clicks": 3
+  },
+  {
+   "code": "wh7yfa",
+   "workspace_id": 1,
+   "link_id": 20,
+   "target_url": "http://www.harbor-weekly.example/issues/161/market-sizing-report",
+   "created_by": 9,
+   "created_at": "2026-10-26T12:49:06Z",
+   "clicks": 6
+  },
+  {
+   "code": "swcz8b",
+   "workspace_id": 1,
+   "link_id": 27,
+   "target_url": "http://www.harbor-weekly.example/issues/413/studio-pricing-forecast",
+   "created_by": 1,
+   "created_at": "2026-11-09T07:34:57Z",
+   "clicks": 7
+  },
+  {
+   "code": "e2s3ta",
+   "workspace_id": 2,
+   "link_id": 34,
+   "target_url": "http://www.northwind-news.example/2026/03/client-onboarding-checklist",
+   "created_by": 6,
+   "created_at": "2026-12-16T23:54:07Z",
+   "clicks": 4
+  },
+  {
+   "code": "3qz3ck",
+   "workspace_id": 2,
+   "link_id": 41,
+   "target_url": "http://video.vidcast.example/watch/typography-briefing-398",
+   "created_by": 11,
+   "created_at": "2026-11-25T19:01:27Z",
+   "clicks": 7
+  },
+  {
+   "code": "9j9nwb",
+   "workspace_id": 2,
+   "link_id": 48,
+   "target_url": "http://www.northwind-news.example/2026/01/cold-chain-capacity-briefing",
+   "created_by": 6,
+   "created_at": "2026-11-02T13:55:46Z",
+   "clicks": 3
+  }
+ ],
+ "referrer_visits": [
+  {
+   "code": "crgj49",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-17T06:13:37Z",
+   "id": 1
+  },
+  {
+   "code": "dnxreq",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-13T02:22:10Z",
+   "id": 2
+  },
+  {
+   "code": "7yh3e3",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-16T08:29:27Z",
+   "id": 3
+  },
+  {
+   "code": "4fjq9k",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-27T16:10:44Z",
+   "id": 4
+  },
+  {
+   "code": "2kr5sn",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-23T05:29:03Z",
+   "id": 5
+  },
+  {
+   "code": "7xuek3",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-22T20:07:29Z",
+   "id": 6
+  },
+  {
+   "code": "3qz3ck",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-17T21:11:44Z",
+   "id": 7
+  },
+  {
+   "code": "98q6qt",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-16T22:05:03Z",
+   "id": 8
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-25T20:10:16Z",
+   "id": 9
+  },
+  {
+   "code": "e2s3ta",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-09T21:43:38Z",
+   "id": 10
+  },
+  {
+   "code": "wmfkbx",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-25T06:13:50Z",
+   "id": 11
+  },
+  {
+   "code": "7xuek3",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-01T03:44:08Z",
+   "id": 12
+  },
+  {
+   "code": "8qtmvr",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-11T17:22:29Z",
+   "id": 13
+  },
+  {
+   "code": "rbtjm2",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-12T07:42:29Z",
+   "id": 14
+  },
+  {
+   "code": "rbtjm2",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-10T04:10:08Z",
+   "id": 15
+  },
+  {
+   "code": "u7g4k6",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-13T00:01:57Z",
+   "id": 16
+  },
+  {
+   "code": "dnxreq",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-13T03:32:00Z",
+   "id": 17
+  },
+  {
+   "code": "wh7yfa",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-19T13:41:59Z",
+   "id": 18
+  },
+  {
+   "code": "wmfkbx",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-23T09:35:14Z",
+   "id": 19
+  },
+  {
+   "code": "7yh3e3",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-12T00:45:12Z",
+   "id": 20
+  },
+  {
+   "code": "8qtmvr",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-08T01:58:39Z",
+   "id": 21
+  },
+  {
+   "code": "3qz3ck",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-16T11:07:56Z",
+   "id": 22
+  },
+  {
+   "code": "wmfkbx",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-09T02:56:35Z",
+   "id": 23
+  },
+  {
+   "code": "naqa4c",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-13T16:36:34Z",
+   "id": 24
+  },
+  {
+   "code": "ak24bu",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-20T12:33:19Z",
+   "id": 25
+  },
+  {
+   "code": "u5ddzq",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-02T14:04:50Z",
+   "id": 26
+  },
+  {
+   "code": "e2s3ta",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-13T11:19:10Z",
+   "id": 27
+  },
+  {
+   "code": "e7wcts",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-16T23:37:49Z",
+   "id": 28
+  },
+  {
+   "code": "e7wcts",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-15T12:07:16Z",
+   "id": 29
+  },
+  {
+   "code": "7xuek3",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-22T09:20:10Z",
+   "id": 30
+  },
+  {
+   "code": "3qz3ck",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-07T08:36:52Z",
+   "id": 31
+  },
+  {
+   "code": "wh7yfa",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-14T21:09:14Z",
+   "id": 32
+  },
+  {
+   "code": "jarzcs",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-07T02:32:52Z",
+   "id": 33
+  },
+  {
+   "code": "wmfkbx",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-21T10:43:16Z",
+   "id": 34
+  },
+  {
+   "code": "y3t7zy",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-26T01:01:59Z",
+   "id": 35
+  },
+  {
+   "code": "8qtmvr",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-16T22:42:02Z",
+   "id": 36
+  },
+  {
+   "code": "qwxuym",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-24T21:20:28Z",
+   "id": 37
+  },
+  {
+   "code": "n2jzyj",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-28T12:52:45Z",
+   "id": 38
+  },
+  {
+   "code": "98q6qt",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-17T07:57:06Z",
+   "id": 39
+  },
+  {
+   "code": "y3t7zy",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-11T06:16:27Z",
+   "id": 40
+  },
+  {
+   "code": "rbtjm2",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-10T17:50:38Z",
+   "id": 41
+  },
+  {
+   "code": "2kr5sn",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-10T23:29:08Z",
+   "id": 42
+  },
+  {
+   "code": "jarzcs",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-15T01:35:24Z",
+   "id": 43
+  },
+  {
+   "code": "7xuek3",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-23T05:04:39Z",
+   "id": 44
+  },
+  {
+   "code": "jarzcs",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-08T18:33:13Z",
+   "id": 45
+  },
+  {
+   "code": "y3t7zy",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-17T04:35:34Z",
+   "id": 46
+  },
+  {
+   "code": "x85yvz",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-17T20:16:09Z",
+   "id": 47
+  },
+  {
+   "code": "wh7yfa",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-24T21:49:46Z",
+   "id": 48
+  },
+  {
+   "code": "jarzcs",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-25T09:42:11Z",
+   "id": 49
+  },
+  {
+   "code": "x85yvz",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-04T07:21:45Z",
+   "id": 50
+  },
+  {
+   "code": "e2s3ta",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-16T23:49:18Z",
+   "id": 51
+  },
+  {
+   "code": "4fjq9k",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-06T13:37:52Z",
+   "id": 52
+  },
+  {
+   "code": "4fjq9k",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-05T20:04:38Z",
+   "id": 53
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-02T21:43:14Z",
+   "id": 54
+  },
+  {
+   "code": "xjnu5r",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-25T22:19:48Z",
+   "id": 55
+  },
+  {
+   "code": "qwxuym",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-18T22:39:43Z",
+   "id": 56
+  },
+  {
+   "code": "wmfkbx",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-11T10:56:38Z",
+   "id": 57
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-10T23:48:48Z",
+   "id": 58
+  },
+  {
+   "code": "jarzcs",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-07T16:19:24Z",
+   "id": 59
+  },
+  {
+   "code": "9j9nwb",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-28T21:14:36Z",
+   "id": 60
+  },
+  {
+   "code": "x85yvz",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-30T18:15:50Z",
+   "id": 61
+  },
+  {
+   "code": "7xuek3",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-22T23:23:57Z",
+   "id": 62
+  },
+  {
+   "code": "crgj49",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-30T16:16:55Z",
+   "id": 63
+  },
+  {
+   "code": "qwxuym",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-13T23:48:44Z",
+   "id": 64
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-20T23:47:02Z",
+   "id": 65
+  },
+  {
+   "code": "x85yvz",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-08T19:10:42Z",
+   "id": 66
+  },
+  {
+   "code": "wmfkbx",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-22T17:14:43Z",
+   "id": 67
+  },
+  {
+   "code": "crgj49",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-11T10:37:41Z",
+   "id": 68
+  },
+  {
+   "code": "swcz8b",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-01T15:01:35Z",
+   "id": 69
+  },
+  {
+   "code": "swcz8b",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-17T15:55:42Z",
+   "id": 70
+  },
+  {
+   "code": "7yh3e3",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-14T15:53:04Z",
+   "id": 71
+  },
+  {
+   "code": "3qz3ck",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-22T22:52:00Z",
+   "id": 72
+  },
+  {
+   "code": "w4eaaa",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-09T20:36:45Z",
+   "id": 73
+  },
+  {
+   "code": "3qz3ck",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-16T06:20:47Z",
+   "id": 74
+  },
+  {
+   "code": "u7g4k6",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-21T18:02:17Z",
+   "id": 75
+  },
+  {
+   "code": "n2jzyj",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-20T00:23:17Z",
+   "id": 76
+  },
+  {
+   "code": "3qz3ck",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-18T03:48:57Z",
+   "id": 77
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-21T16:12:48Z",
+   "id": 78
+  },
+  {
+   "code": "7yh3e3",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-22T06:05:37Z",
+   "id": 79
+  },
+  {
+   "code": "8qtmvr",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-28T03:49:27Z",
+   "id": 80
+  },
+  {
+   "code": "u7g4k6",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-27T01:23:00Z",
+   "id": 81
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-22T18:24:24Z",
+   "id": 82
+  },
+  {
+   "code": "swcz8b",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-15T22:58:56Z",
+   "id": 83
+  },
+  {
+   "code": "7yh3e3",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-12T02:56:01Z",
+   "id": 84
+  },
+  {
+   "code": "vugknc",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-22T16:45:04Z",
+   "id": 85
+  },
+  {
+   "code": "vugknc",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-22T09:50:48Z",
+   "id": 86
+  },
+  {
+   "code": "swcz8b",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-28T06:30:06Z",
+   "id": 87
+  },
+  {
+   "code": "n2jzyj",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-19T06:44:04Z",
+   "id": 88
+  },
+  {
+   "code": "swcz8b",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-15T04:22:13Z",
+   "id": 89
+  },
+  {
+   "code": "rbtjm2",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-13T07:02:54Z",
+   "id": 90
+  },
+  {
+   "code": "qwxuym",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-12T14:46:30Z",
+   "id": 91
+  },
+  {
+   "code": "xjnu5r",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-26T01:02:29Z",
+   "id": 92
+  },
+  {
+   "code": "e7wcts",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-03T16:28:10Z",
+   "id": 93
+  },
+  {
+   "code": "3qz3ck",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-29T03:35:57Z",
+   "id": 94
+  },
+  {
+   "code": "vugknc",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-01T07:38:34Z",
+   "id": 95
+  },
+  {
+   "code": "9w9dt3",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-15T21:15:41Z",
+   "id": 96
+  },
+  {
+   "code": "y3t7zy",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-22T21:25:03Z",
+   "id": 97
+  },
+  {
+   "code": "u7g4k6",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-14T12:34:13Z",
+   "id": 98
+  },
+  {
+   "code": "2kr5sn",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-19T16:24:01Z",
+   "id": 99
+  },
+  {
+   "code": "wmfkbx",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-14T07:26:07Z",
+   "id": 100
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-12T04:05:43Z",
+   "id": 101
+  },
+  {
+   "code": "w4eaaa",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-28T17:18:36Z",
+   "id": 102
+  },
+  {
+   "code": "vugknc",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-03T21:31:28Z",
+   "id": 103
+  },
+  {
+   "code": "u7g4k6",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-16T22:58:56Z",
+   "id": 104
+  },
+  {
+   "code": "7xuek3",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-13T17:21:46Z",
+   "id": 105
+  },
+  {
+   "code": "crgj49",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-25T21:33:50Z",
+   "id": 106
+  },
+  {
+   "code": "u7g4k6",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-17T23:22:24Z",
+   "id": 107
+  },
+  {
+   "code": "y3t7zy",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-19T21:20:31Z",
+   "id": 108
+  },
+  {
+   "code": "9w9dt3",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-11T22:02:51Z",
+   "id": 109
+  },
+  {
+   "code": "xjnu5r",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-19T04:58:46Z",
+   "id": 110
+  },
+  {
+   "code": "n2jzyj",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-12T01:57:31Z",
+   "id": 111
+  },
+  {
+   "code": "7yh3e3",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-14T08:02:39Z",
+   "id": 112
+  },
+  {
+   "code": "crgj49",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-03T16:01:39Z",
+   "id": 113
+  },
+  {
+   "code": "e2s3ta",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-30T00:09:53Z",
+   "id": 114
+  },
+  {
+   "code": "n2jzyj",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-13T08:29:10Z",
+   "id": 115
+  },
+  {
+   "code": "crgj49",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-23T06:55:04Z",
+   "id": 116
+  },
+  {
+   "code": "n2jzyj",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-05T07:14:12Z",
+   "id": 117
+  },
+  {
+   "code": "x85yvz",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-18T18:41:26Z",
+   "id": 118
+  },
+  {
+   "code": "w4eaaa",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-25T04:57:24Z",
+   "id": 119
+  },
+  {
+   "code": "9j9nwb",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-10T19:05:56Z",
+   "id": 120
+  },
+  {
+   "code": "crgj49",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-13T03:25:05Z",
+   "id": 121
+  },
+  {
+   "code": "y3t7zy",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-23T10:26:26Z",
+   "id": 122
+  },
+  {
+   "code": "qwxuym",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-20T03:00:43Z",
+   "id": 123
+  },
+  {
+   "code": "xjnu5r",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-17T04:00:36Z",
+   "id": 124
+  },
+  {
+   "code": "w4eaaa",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-19T20:33:07Z",
+   "id": 125
+  },
+  {
+   "code": "wmfkbx",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-03T10:49:44Z",
+   "id": 126
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-07T14:40:46Z",
+   "id": 127
+  },
+  {
+   "code": "y3t7zy",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-07T13:22:24Z",
+   "id": 128
+  },
+  {
+   "code": "swcz8b",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-05T02:38:52Z",
+   "id": 129
+  },
+  {
+   "code": "qwxuym",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-16T07:27:32Z",
+   "id": 130
+  },
+  {
+   "code": "qwxuym",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-22T15:20:21Z",
+   "id": 131
+  },
+  {
+   "code": "naqa4c",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-21T19:03:33Z",
+   "id": 132
+  },
+  {
+   "code": "naqa4c",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-03T14:07:07Z",
+   "id": 133
+  },
+  {
+   "code": "crgj49",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-18T06:32:12Z",
+   "id": 134
+  },
+  {
+   "code": "w4eaaa",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-30T02:18:11Z",
+   "id": 135
+  },
+  {
+   "code": "9j9nwb",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-04T12:00:19Z",
+   "id": 136
+  },
+  {
+   "code": "ak24bu",
+   "referrer": "http://www.northwind-news.example/newsletter",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-16T00:11:52Z",
+   "id": 137
+  },
+  {
+   "code": "8qtmvr",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-11T02:35:23Z",
+   "id": 138
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "http://files.partnerdrive.example/s/q4-review",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-16T19:54:46Z",
+   "id": 139
+  },
+  {
+   "code": "8qtmvr",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-22T12:49:16Z",
+   "id": 140
+  },
+  {
+   "code": "wh7yfa",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-10T23:39:49Z",
+   "id": 141
+  },
+  {
+   "code": "jarzcs",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-11T02:48:52Z",
+   "id": 142
+  },
+  {
+   "code": "wh7yfa",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-11-09T21:46:43Z",
+   "id": 143
+  },
+  {
+   "code": "wh7yfa",
+   "referrer": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-12-15T19:09:56Z",
+   "id": 144
+  },
+  {
+   "code": "jarzcs",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36",
+   "at": "2026-12-09T01:21:43Z",
+   "id": 145
+  },
+  {
+   "code": "2kr5sn",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-15T22:11:08Z",
+   "id": 146
+  },
+  {
+   "code": "swcz8b",
+   "referrer": "http://mail.larkspur-logistics.example/",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-12T20:45:28Z",
+   "id": 147
+  },
+  {
+   "code": "x85yvz",
+   "referrer": "http://www.harbor-weekly.example/issues/412/partners",
+   "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile",
+   "at": "2026-11-18T20:15:15Z",
+   "id": 148
+  },
+  {
+   "code": "esuqd3",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-11-14T12:11:29Z",
+   "id": 149
+  },
+  {
+   "code": "x85yvz",
+   "referrer": "",
+   "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1",
+   "at": "2026-12-18T20:17:00Z",
+   "id": 150
+  }
+ ],
+ "referrer_insights": [
+  {
+   "link_id": 1,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-12-17T07:57:06Z",
+   "last_seen": "2026-12-17T07:57:06Z",
+   "title_fetched_at": null,
+   "id": 1
+  },
+  {
+   "link_id": 2,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-12-23T05:29:03Z",
+   "last_seen": "2026-12-23T05:29:03Z",
+   "title_fetched_at": "2026-12-23T05:29:03Z",
+   "id": 2
+  },
+  {
+   "link_id": 2,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-12-15T22:11:08Z",
+   "last_seen": "2026-12-15T22:11:08Z",
+   "title_fetched_at": "2026-12-15T22:11:08Z",
+   "id": 3
+  },
+  {
+   "link_id": 5,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-12-21T19:03:33Z",
+   "last_seen": "2026-12-21T19:03:33Z",
+   "title_fetched_at": null,
+   "id": 4
+  },
+  {
+   "link_id": 5,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-12-03T14:07:07Z",
+   "last_seen": "2026-12-03T14:07:07Z",
+   "title_fetched_at": "2026-12-03T14:07:07Z",
+   "id": 5
+  },
+  {
+   "link_id": 6,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-12-03T16:28:10Z",
+   "last_seen": "2026-12-03T16:28:10Z",
+   "title_fetched_at": "2026-12-03T16:28:10Z",
+   "id": 6
+  },
+  {
+   "link_id": 6,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-15T12:07:16Z",
+   "last_seen": "2026-11-15T12:07:16Z",
+   "title_fetched_at": null,
+   "id": 7
+  },
+  {
+   "link_id": 6,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-12-16T23:37:49Z",
+   "last_seen": "2026-12-16T23:37:49Z",
+   "title_fetched_at": "2026-12-16T23:37:49Z",
+   "id": 8
+  },
+  {
+   "link_id": 8,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-11-28T12:52:45Z",
+   "last_seen": "2026-11-28T12:52:45Z",
+   "title_fetched_at": "2026-11-28T12:52:45Z",
+   "id": 9
+  },
+  {
+   "link_id": 8,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-12-20T00:23:17Z",
+   "last_seen": "2026-12-20T00:23:17Z",
+   "title_fetched_at": null,
+   "id": 10
+  },
+  {
+   "link_id": 8,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-11-19T06:44:04Z",
+   "last_seen": "2026-11-19T06:44:04Z",
+   "title_fetched_at": "2026-11-19T06:44:04Z",
+   "id": 11
+  },
+  {
+   "link_id": 8,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-12-05T07:14:12Z",
+   "last_seen": "2026-12-05T07:14:12Z",
+   "title_fetched_at": "2026-12-05T07:14:12Z",
+   "id": 12
+  },
+  {
+   "link_id": 9,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 2,
+   "first_seen": "2026-11-11T17:22:29Z",
+   "last_seen": "2026-11-28T03:49:27Z",
+   "title_fetched_at": "2026-11-11T17:22:29Z",
+   "id": 13
+  },
+  {
+   "link_id": 9,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 2,
+   "first_seen": "2026-12-11T02:35:23Z",
+   "last_seen": "2026-12-16T22:42:02Z",
+   "title_fetched_at": null,
+   "id": 14
+  },
+  {
+   "link_id": 9,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-12-08T01:58:39Z",
+   "last_seen": "2026-12-08T01:58:39Z",
+   "title_fetched_at": "2026-12-08T01:58:39Z",
+   "id": 15
+  },
+  {
+   "link_id": 12,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-25T22:19:48Z",
+   "last_seen": "2026-11-25T22:19:48Z",
+   "title_fetched_at": null,
+   "id": 16
+  },
+  {
+   "link_id": 12,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-11-19T04:58:46Z",
+   "last_seen": "2026-11-19T04:58:46Z",
+   "title_fetched_at": "2026-11-19T04:58:46Z",
+   "id": 17
+  },
+  {
+   "link_id": 13,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-12-06T13:37:52Z",
+   "last_seen": "2026-12-06T13:37:52Z",
+   "title_fetched_at": "2026-12-06T13:37:52Z",
+   "id": 18
+  },
+  {
+   "link_id": 13,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-27T16:10:44Z",
+   "last_seen": "2026-11-27T16:10:44Z",
+   "title_fetched_at": null,
+   "id": 19
+  },
+  {
+   "link_id": 13,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-12-05T20:04:38Z",
+   "last_seen": "2026-12-05T20:04:38Z",
+   "title_fetched_at": "2026-12-05T20:04:38Z",
+   "id": 20
+  },
+  {
+   "link_id": 15,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-10T04:10:08Z",
+   "last_seen": "2026-11-10T04:10:08Z",
+   "title_fetched_at": null,
+   "id": 21
+  },
+  {
+   "link_id": 15,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-12-13T07:02:54Z",
+   "last_seen": "2026-12-13T07:02:54Z",
+   "title_fetched_at": "2026-12-13T07:02:54Z",
+   "id": 22
+  },
+  {
+   "link_id": 16,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-11-15T21:15:41Z",
+   "last_seen": "2026-11-15T21:15:41Z",
+   "title_fetched_at": "2026-11-15T21:15:41Z",
+   "id": 23
+  },
+  {
+   "link_id": 16,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-11-11T22:02:51Z",
+   "last_seen": "2026-11-11T22:02:51Z",
+   "title_fetched_at": "2026-11-11T22:02:51Z",
+   "id": 24
+  },
+  {
+   "link_id": 19,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 2,
+   "first_seen": "2026-11-13T17:21:46Z",
+   "last_seen": "2026-11-22T23:23:57Z",
+   "title_fetched_at": null,
+   "id": 25
+  },
+  {
+   "link_id": 19,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 2,
+   "first_seen": "2026-12-01T03:44:08Z",
+   "last_seen": "2026-12-23T05:04:39Z",
+   "title_fetched_at": "2026-12-01T03:44:08Z",
+   "id": 26
+  },
+  {
+   "link_id": 20,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 3,
+   "first_seen": "2026-11-09T21:46:43Z",
+   "last_seen": "2026-12-15T19:09:56Z",
+   "title_fetched_at": null,
+   "id": 27
+  },
+  {
+   "link_id": 20,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 2,
+   "first_seen": "2026-11-14T21:09:14Z",
+   "last_seen": "2026-11-19T13:41:59Z",
+   "title_fetched_at": "2026-11-14T21:09:14Z",
+   "id": 28
+  },
+  {
+   "link_id": 22,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-12-01T07:38:34Z",
+   "last_seen": "2026-12-01T07:38:34Z",
+   "title_fetched_at": "2026-12-01T07:38:34Z",
+   "id": 29
+  },
+  {
+   "link_id": 23,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 2,
+   "first_seen": "2026-11-13T23:48:44Z",
+   "last_seen": "2026-11-16T07:27:32Z",
+   "title_fetched_at": "2026-11-13T23:48:44Z",
+   "id": 30
+  },
+  {
+   "link_id": 23,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-20T03:00:43Z",
+   "last_seen": "2026-11-20T03:00:43Z",
+   "title_fetched_at": null,
+   "id": 31
+  },
+  {
+   "link_id": 23,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-12-22T15:20:21Z",
+   "last_seen": "2026-12-22T15:20:21Z",
+   "title_fetched_at": null,
+   "id": 32
+  },
+  {
+   "link_id": 23,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 2,
+   "first_seen": "2026-11-18T22:39:43Z",
+   "last_seen": "2026-11-24T21:20:28Z",
+   "title_fetched_at": "2026-11-18T22:39:43Z",
+   "id": 33
+  },
+  {
+   "link_id": 26,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-12-13T02:22:10Z",
+   "last_seen": "2026-12-13T02:22:10Z",
+   "title_fetched_at": null,
+   "id": 34
+  },
+  {
+   "link_id": 26,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-11-13T03:32:00Z",
+   "last_seen": "2026-11-13T03:32:00Z",
+   "title_fetched_at": "2026-11-13T03:32:00Z",
+   "id": 35
+  },
+  {
+   "link_id": 27,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-12-15T04:22:13Z",
+   "last_seen": "2026-12-15T04:22:13Z",
+   "title_fetched_at": "2026-12-15T04:22:13Z",
+   "id": 36
+  },
+  {
+   "link_id": 27,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-17T15:55:42Z",
+   "last_seen": "2026-11-17T15:55:42Z",
+   "title_fetched_at": null,
+   "id": 37
+  },
+  {
+   "link_id": 27,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-12T20:45:28Z",
+   "last_seen": "2026-11-12T20:45:28Z",
+   "title_fetched_at": null,
+   "id": 38
+  },
+  {
+   "link_id": 27,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-12-01T15:01:35Z",
+   "last_seen": "2026-12-01T15:01:35Z",
+   "title_fetched_at": "2026-12-01T15:01:35Z",
+   "id": 39
+  },
+  {
+   "link_id": 27,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 3,
+   "first_seen": "2026-11-15T22:58:56Z",
+   "last_seen": "2026-12-05T02:38:52Z",
+   "title_fetched_at": "2026-11-15T22:58:56Z",
+   "id": 40
+  },
+  {
+   "link_id": 29,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-20T12:33:19Z",
+   "last_seen": "2026-11-20T12:33:19Z",
+   "title_fetched_at": null,
+   "id": 41
+  },
+  {
+   "link_id": 29,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-11-16T00:11:52Z",
+   "last_seen": "2026-11-16T00:11:52Z",
+   "title_fetched_at": "2026-11-16T00:11:52Z",
+   "id": 42
+  },
+  {
+   "link_id": 30,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 3,
+   "first_seen": "2026-11-11T10:37:41Z",
+   "last_seen": "2026-12-18T06:32:12Z",
+   "title_fetched_at": null,
+   "id": 43
+  },
+  {
+   "link_id": 30,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 3,
+   "first_seen": "2026-11-17T06:13:37Z",
+   "last_seen": "2026-12-23T06:55:04Z",
+   "title_fetched_at": "2026-11-17T06:13:37Z",
+   "id": 44
+  },
+  {
+   "link_id": 30,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-12-13T03:25:05Z",
+   "last_seen": "2026-12-13T03:25:05Z",
+   "title_fetched_at": "2026-12-13T03:25:05Z",
+   "id": 45
+  },
+  {
+   "link_id": 33,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-11-16T19:54:46Z",
+   "last_seen": "2026-11-16T19:54:46Z",
+   "title_fetched_at": "2026-11-16T19:54:46Z",
+   "id": 46
+  },
+  {
+   "link_id": 33,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 2,
+   "first_seen": "2026-11-12T04:05:43Z",
+   "last_seen": "2026-11-25T20:10:16Z",
+   "title_fetched_at": null,
+   "id": 47
+  },
+  {
+   "link_id": 33,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 3,
+   "first_seen": "2026-11-20T23:47:02Z",
+   "last_seen": "2026-12-10T23:48:48Z",
+   "title_fetched_at": null,
+   "id": 48
+  },
+  {
+   "link_id": 33,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 2,
+   "first_seen": "2026-12-02T21:43:14Z",
+   "last_seen": "2026-12-07T14:40:46Z",
+   "title_fetched_at": "2026-12-02T21:43:14Z",
+   "id": 49
+  },
+  {
+   "link_id": 33,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-12-21T16:12:48Z",
+   "last_seen": "2026-12-21T16:12:48Z",
+   "title_fetched_at": "2026-12-21T16:12:48Z",
+   "id": 50
+  },
+  {
+   "link_id": 34,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-12-13T11:19:10Z",
+   "last_seen": "2026-12-13T11:19:10Z",
+   "title_fetched_at": null,
+   "id": 51
+  },
+  {
+   "link_id": 34,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 2,
+   "first_seen": "2026-11-30T00:09:53Z",
+   "last_seen": "2026-12-16T23:49:18Z",
+   "title_fetched_at": "2026-11-30T00:09:53Z",
+   "id": 52
+  },
+  {
+   "link_id": 36,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-11-11T10:56:38Z",
+   "last_seen": "2026-11-11T10:56:38Z",
+   "title_fetched_at": "2026-11-11T10:56:38Z",
+   "id": 53
+  },
+  {
+   "link_id": 36,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 2,
+   "first_seen": "2026-12-03T10:49:44Z",
+   "last_seen": "2026-12-09T02:56:35Z",
+   "title_fetched_at": null,
+   "id": 54
+  },
+  {
+   "link_id": 36,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-11-22T17:14:43Z",
+   "last_seen": "2026-11-22T17:14:43Z",
+   "title_fetched_at": "2026-11-22T17:14:43Z",
+   "id": 55
+  },
+  {
+   "link_id": 36,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-11-21T10:43:16Z",
+   "last_seen": "2026-11-21T10:43:16Z",
+   "title_fetched_at": "2026-11-21T10:43:16Z",
+   "id": 56
+  },
+  {
+   "link_id": 37,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 2,
+   "first_seen": "2026-11-12T00:45:12Z",
+   "last_seen": "2026-11-14T08:02:39Z",
+   "title_fetched_at": null,
+   "id": 57
+  },
+  {
+   "link_id": 37,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 2,
+   "first_seen": "2026-11-14T15:53:04Z",
+   "last_seen": "2026-12-12T02:56:01Z",
+   "title_fetched_at": "2026-11-14T15:53:04Z",
+   "id": 58
+  },
+  {
+   "link_id": 37,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-11-16T08:29:27Z",
+   "last_seen": "2026-11-16T08:29:27Z",
+   "title_fetched_at": "2026-11-16T08:29:27Z",
+   "id": 59
+  },
+  {
+   "link_id": 40,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-12-11T02:48:52Z",
+   "last_seen": "2026-12-11T02:48:52Z",
+   "title_fetched_at": null,
+   "id": 60
+  },
+  {
+   "link_id": 40,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 2,
+   "first_seen": "2026-12-07T16:19:24Z",
+   "last_seen": "2026-12-08T18:33:13Z",
+   "title_fetched_at": "2026-12-07T16:19:24Z",
+   "id": 61
+  },
+  {
+   "link_id": 40,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-12-07T02:32:52Z",
+   "last_seen": "2026-12-07T02:32:52Z",
+   "title_fetched_at": "2026-12-07T02:32:52Z",
+   "id": 62
+  },
+  {
+   "link_id": 41,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 2,
+   "first_seen": "2026-11-22T22:52:00Z",
+   "last_seen": "2026-12-17T21:11:44Z",
+   "title_fetched_at": "2026-11-22T22:52:00Z",
+   "id": 63
+  },
+  {
+   "link_id": 41,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 3,
+   "first_seen": "2026-11-16T06:20:47Z",
+   "last_seen": "2026-12-18T03:48:57Z",
+   "title_fetched_at": null,
+   "id": 64
+  },
+  {
+   "link_id": 41,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-12-07T08:36:52Z",
+   "last_seen": "2026-12-07T08:36:52Z",
+   "title_fetched_at": null,
+   "id": 65
+  },
+  {
+   "link_id": 43,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-12-07T13:22:24Z",
+   "last_seen": "2026-12-07T13:22:24Z",
+   "title_fetched_at": "2026-12-07T13:22:24Z",
+   "id": 66
+  },
+  {
+   "link_id": 43,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-23T10:26:26Z",
+   "last_seen": "2026-11-23T10:26:26Z",
+   "title_fetched_at": null,
+   "id": 67
+  },
+  {
+   "link_id": 43,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 3,
+   "first_seen": "2026-11-26T01:01:59Z",
+   "last_seen": "2026-12-19T21:20:31Z",
+   "title_fetched_at": "2026-11-26T01:01:59Z",
+   "id": 68
+  },
+  {
+   "link_id": 43,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-12-22T21:25:03Z",
+   "last_seen": "2026-12-22T21:25:03Z",
+   "title_fetched_at": "2026-12-22T21:25:03Z",
+   "id": 69
+  },
+  {
+   "link_id": 44,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 2,
+   "first_seen": "2026-11-18T20:15:15Z",
+   "last_seen": "2026-11-30T18:15:50Z",
+   "title_fetched_at": "2026-11-18T20:15:15Z",
+   "id": 70
+  },
+  {
+   "link_id": 47,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-12-02T14:04:50Z",
+   "last_seen": "2026-12-02T14:04:50Z",
+   "title_fetched_at": null,
+   "id": 71
+  },
+  {
+   "link_id": 48,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-12-04T12:00:19Z",
+   "last_seen": "2026-12-04T12:00:19Z",
+   "title_fetched_at": "2026-12-04T12:00:19Z",
+   "id": 72
+  },
+  {
+   "link_id": 48,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-11-28T21:14:36Z",
+   "last_seen": "2026-11-28T21:14:36Z",
+   "title_fetched_at": "2026-11-28T21:14:36Z",
+   "id": 73
+  },
+  {
+   "link_id": 50,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-11-13T00:01:57Z",
+   "last_seen": "2026-11-13T00:01:57Z",
+   "title_fetched_at": "2026-11-13T00:01:57Z",
+   "id": 74
+  },
+  {
+   "link_id": 50,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-17T23:22:24Z",
+   "last_seen": "2026-11-17T23:22:24Z",
+   "title_fetched_at": null,
+   "id": 75
+  },
+  {
+   "link_id": 50,
+   "host": "www.harbor-weekly.example",
+   "url": "http://www.harbor-weekly.example/issues/412/partners",
+   "title": "Harbor Weekly · Issue 412: partners and pricing",
+   "visits": 1,
+   "first_seen": "2026-12-16T22:58:56Z",
+   "last_seen": "2026-12-16T22:58:56Z",
+   "title_fetched_at": "2026-12-16T22:58:56Z",
+   "id": 76
+  },
+  {
+   "link_id": 50,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-12-14T12:34:13Z",
+   "last_seen": "2026-12-14T12:34:13Z",
+   "title_fetched_at": "2026-12-14T12:34:13Z",
+   "id": 77
+  },
+  {
+   "link_id": 51,
+   "host": "files.partnerdrive.example",
+   "url": "http://files.partnerdrive.example/s/q4-review",
+   "title": "Q4 review · PartnerDrive",
+   "visits": 1,
+   "first_seen": "2026-11-19T20:33:07Z",
+   "last_seen": "2026-11-19T20:33:07Z",
+   "title_fetched_at": "2026-11-19T20:33:07Z",
+   "id": 78
+  },
+  {
+   "link_id": 51,
+   "host": "intranet.bluefin-analytics.example",
+   "url": "http://intranet.bluefin-analytics.example/wiki/sources",
+   "title": "",
+   "visits": 1,
+   "first_seen": "2026-11-28T17:18:36Z",
+   "last_seen": "2026-11-28T17:18:36Z",
+   "title_fetched_at": null,
+   "id": 79
+  },
+  {
+   "link_id": 51,
+   "host": "mail.larkspur-logistics.example",
+   "url": "http://mail.larkspur-logistics.example/",
+   "title": "",
+   "visits": 2,
+   "first_seen": "2026-11-09T20:36:45Z",
+   "last_seen": "2026-11-30T02:18:11Z",
+   "title_fetched_at": null,
+   "id": 80
+  },
+  {
+   "link_id": 51,
+   "host": "www.northwind-news.example",
+   "url": "http://www.northwind-news.example/newsletter",
+   "title": "Northwind News · The Monday newsletter",
+   "visits": 1,
+   "first_seen": "2026-11-25T04:57:24Z",
+   "last_seen": "2026-11-25T04:57:24Z",
+   "title_fetched_at": "2026-11-25T04:57:24Z",
+   "id": 81
+  }
+ ]
+}

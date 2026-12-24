@@ -1,0 +1,54 @@
+# Test fixture for the academy (not a real lab): a Beginner lab in the schema of docs/contracts.md §10.
+id: bas-01-webhook-loopback
+number: 1
+code: BAS-01
+title: Test delivery to localhost
+category: Basic SSRF
+difficulty: Beginner
+techniques: [basic]
+summary: The webhook test button fetches any URL, including the hooks worker's own console. It shows the response.
+scenario: Larkspur Logistics wires NexaLink webhooks to its dispatch tools. The `Send test` button posts a sample event to the endpoint you enter and shows what came back.
+objective: Read the delivery signing secret from the webhook service's loopback console.
+application:
+  feature: Webhooks → Send test
+  route: POST /integrations/webhooks/<id>/test
+  entry: /integrations/webhooks
+  operations: [webhooks.test]
+  vulnerable_parameter: url
+  accounts: [maya.chen]
+engine: {worker: hooks, client: requests, version: "2.34.2", language: Python}
+cwe: {primary: CWE-918, related: [CWE-200]}
+learning_objectives:
+  - Recognise a server-side fetch that shows its response.
+  - Reach a loopback-only service through it.
+prerequisites: []
+values:
+  - {name: secret, kind: token, length: 20, seed: ["hooks:hooks.console.delivery_signing_secret"]}
+completion:
+  type: value-disclosure
+  value: secret
+  ops: [webhooks.test]
+  condition: The signing secret appears in a response NexaLink returned for `webhooks.test`.
+  evidence: The validator finds the per-reset secret in the job's output and in none of your inputs.
+reset:
+  objects: []
+  web_datasets: [webhooks]
+  procedure:
+    - Draw a new signing secret and seed it into the hooks console.
+    - Restore the Larkspur webhooks.
+implementation:
+  vulnerable: services/hooks/worker/ops/webhooks.py#bas-01-vulnerable
+  secure: services/hooks/worker/ops/webhooks.py#bas-01-secure
+source_to_sink:
+  - "`url` from the form reaches `send_test()`."
+  - "`requests.post(url)` connects to whatever the URL names."
+root_cause: The destination is never checked before the request is sent.
+secure_implementation: {summary: The secure build sends the test through the shared safe fetch., rules: [R2, R3, R4]}
+remediation:
+  - Resolve the host once, refuse loopback and private ranges, and connect to the checked address.
+hints:
+  - What does the test button do with the response?
+  - The worker has a console that only listens on 127.0.0.1.
+  - Try `http://127.0.0.1:8001/`.
+regression_test: tests/e2e/test_labs.py::test_lab[bas-01-webhook-loopback]
+walkthrough: walkthrough.md

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf with context %}
+{% block title %}{{ action.name }}{% endblock %}
+{% block content %}
+{{ page_header(action.name, 'When ' ~ action.trigger) }}
+<section class="card narrow">
+  <h2>Custom HTTP action</h2>
+  <form method="post" action="{{ url_for('integrations.automation', action_id=action.id) }}/test" class="form-stack">{{ csrf() }}
+    <div class="row"><label class="w-small">Method<select name="method">{% for m in ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'] %}<option {% if m == action.method %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+    <label class="grow">URL<input name="url" value="{{ action.url }}" required></label></div>
+    <label>Headers <span class="muted">(one per line, Name: value)</span><textarea name="headers" rows="3">{% for k, v in action.header_map.items() %}{{ k }}: {{ v }}
+{% endfor %}</textarea></label>
+    <label>Body<textarea name="body" rows="5">{{ action.body }}</textarea></label>
+    <button class="btn btn-primary" type="submit">Run test</button>
+  </form>
+</section>
+{{ panels('automations.detail', action=action) }}
+{% endblock %}

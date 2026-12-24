@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, status, when, empty with context %}
+{% block title %}Imports{% endblock %}
+{% block content %}
+{{ page_header('Imports', 'Bring contacts, links and events in from a file on the web') }}
+{% if current_role != 'viewer' %}
+<div class="grid grid-three">
+  <section class="card"><h2>CSV from URL</h2><p class="muted small">Contacts or links as CSV, over HTTP(S) or FTP.</p>
+    <form method="post" action="{{ url_for('data.imports') }}/csv" class="form-stack">{{ csrf() }}<label>CSV URL<input name="csv_url" required placeholder="https://files.partnerdrive.example/exports/contacts.csv"></label><button class="btn btn-primary" type="submit">Preview import</button></form></section>
+  <section class="card"><h2>JSON from URL</h2><p class="muted small">An array of records, or an object with a records list.</p>
+    <form method="post" action="{{ url_for('data.imports') }}/json" class="form-stack">{{ csrf() }}<label>Source URL<input name="source_url" required placeholder="https://files.partnerdrive.example/exports/links.json"></label><button class="btn btn-primary" type="submit">Preview import</button></form></section>
+  <section class="card"><h2>Calendar subscription</h2><p class="muted small">Keep a team calendar (iCalendar) in sync.</p>
+    <form method="post" action="{{ url_for('data.imports') }}/ics" class="form-stack">{{ csrf() }}<label>Calendar URL<input name="ics_url" required placeholder="https://files.partnerdrive.example/calendars/team.ics"></label><button class="btn btn-primary" type="submit">Subscribe</button></form></section>
+</div>
+{% endif %}
+{{ panels('data.imports') }}
+<section class="card">
+  <h2>History</h2>
+  {% if imports %}<table class="table"><thead><tr><th>Import</th><th>Type</th><th>Rows</th><th>Status</th><th>By</th><th>When</th></tr></thead><tbody>
+  {% for i in imports %}<tr><td><a href="{{ url_for('data.import_detail', import_id=i.id) }}">{{ i.name }}</a></td><td>{{ i.kind|upper }}</td><td>{{ i.row_count }}</td><td>{{ status(i.status) }}</td><td>{{ people.get(i.created_by, {}).get('name', '—') }}</td><td>{{ when(i.created_at) }}</td></tr>{% endfor %}
+  </tbody></table>{% else %}{{ empty('No imports yet') }}{% endif %}
+</section>
+{% endblock %}

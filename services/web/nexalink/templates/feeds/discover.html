@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf with context %}
+{% block title %}Discover a feed{% endblock %}
+{% block content %}
+{{ page_header('Discover a feed', 'Enter a website and NexaLink finds the feeds it announces') }}
+<section class="card narrow">
+  <form method="post" action="{{ url_for('feeds.discover') }}" class="form-stack">{{ csrf() }}
+    <label>Website<input name="site_url" required placeholder="https://www.harbor-weekly.example/"></label>
+    <button class="btn btn-primary" type="submit">Find feeds</button>
+  </form>
+</section>
+{% endblock %}

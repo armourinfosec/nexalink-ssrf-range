@@ -1,0 +1,25 @@
+{% macro page_header(title, subtitle='', actions=None) -%}
+<div class="page-header">
+  <div><h1>{{ title }}</h1>{% if subtitle %}<p class="muted">{{ subtitle }}</p>{% endif %}</div>
+  {% if actions %}<div class="actions">{{ actions }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro csrf() -%}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{%- endmacro %}
+
+{% macro empty(title, text='') -%}
+<div class="empty"><div class="empty-mark">{% include "_logo.html" %}</div><h3>{{ title }}</h3>{% if text %}<p class="muted">{{ text }}</p>{% endif %}</div>
+{%- endmacro %}
+
+{% macro status(value) -%}
+{%- set v = (value or '')|lower -%}
+<span class="pill {{ 'pill-ok' if v in ('up', 'ok', 'delivered', 'connected', 'completed', 'ready', 'sent', 'verified', 'active') else ('pill-bad' if v in ('down', 'failed', 'error', 'rejected') else 'pill-neutral') }}">{{ value|replace('_', ' ')|capitalize if value else 'Unknown' }}</span>
+{%- endmacro %}
+
+{% macro tabs(items, active) -%}
+<nav class="tabs" aria-label="Sections">{% for key, label, href in items %}<a href="{{ href }}" class="{{ 'active' if key == active else '' }}">{{ label }}</a>{% endfor %}</nav>
+{%- endmacro %}
+
+{% macro when(ts) -%}<time datetime="{{ ts }}">{{ (ts or '')[:16]|replace('T', ' ') }}</time>{%- endmacro %}
+
+{% macro host(url) -%}{{ (url or '').split('//')[-1].split('/')[0] }}{%- endmacro %}

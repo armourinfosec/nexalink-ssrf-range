@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title if doc else 'Documentation' }}{% endblock %}
+{% block content %}
+<h1>Documentation</h1>
+<p class="muted">Reference material for the range: how it is built and run, SSRF fundamentals, how URLs are parsed,
+  the simulated cloud metadata, the attacker tools, and how to fix each class of flaw.</p>
+<div class="grid docs-grid">
+  <nav class="card card-pad docs-nav" aria-label="Documentation">
+    <h2>Documents</h2>
+    {% if docs %}
+    <ul>
+      {% for slug, title in docs %}
+        <li><a href="{{ url_for('academy.docs_page', slug=slug) }}" class="{{ 'active' if doc and doc.slug == slug }}">{{ title }}</a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted small">None yet.</p>
+    {% endif %}
+  </nav>
+  <article class="card card-pad prose">
+    {% if doc %}
+      {{ doc.text | md }}
+    {% elif docs %}
+      <ul>
+        {% for slug, title in docs %}<li><a href="{{ url_for('academy.docs_page', slug=slug) }}">{{ title }}</a></li>{% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">The documentation is not included in this build yet.</p>
+    {% endif %}
+  </article>
+</div>
+{% endblock %}

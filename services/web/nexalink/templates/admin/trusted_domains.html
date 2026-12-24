@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf, when with context %}
+{% block title %}Trusted domains{% endblock %}
+{% block content %}
+{{ page_header('Trusted domains', 'Links from these domains unfurl in Spaces' if policy else 'Domains your team trusts for previews and partner integrations') }}
+<div class="grid grid-main">
+  <section class="card">
+    {% if domains %}<table class="table"><thead><tr><th>Domain</th><th>Added by</th><th>Added</th><th></th></tr></thead><tbody>
+    {% for d in domains %}<tr><td><code>{{ d.domain }}</code></td><td>{{ people.get(d.added_by, {}).get('name', '—') }}</td><td>{{ when(d.created_at) }}</td><td><form method="post" action="{{ url_for('admin.trusted_domain_delete', domain_id=d.id) }}">{{ csrf() }}<button class="btn btn-small btn-ghost" type="submit">Remove</button></form></td></tr>{% endfor %}
+    </tbody></table>{% else %}<p class="muted">No trusted domains.</p>{% endif %}
+  </section>
+  <section class="card"><h2>Add a domain</h2><form method="post" class="form-stack">{{ csrf() }}<label>Domain<input name="domain" required placeholder="partner.example"></label><button class="btn btn-primary" type="submit">Add</button></form></section>
+</div>
+{% endblock %}

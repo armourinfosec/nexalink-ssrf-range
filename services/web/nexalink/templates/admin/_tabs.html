@@ -1,0 +1,2 @@
+{% from "macros.html" import tabs with context %}
+{{ tabs([('ci', 'CI and metrics', url_for('admin.ci')), ('health', 'Integration health', url_for('admin.health'))], admin_tab) }}

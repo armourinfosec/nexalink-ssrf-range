@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Accounts{% endblock %}
+{% block content %}
+<h1>Accounts</h1>
+<p class="muted">Synthetic NexaLink accounts of two fictional customer workspaces, Larkspur Logistics and Bluefin
+  Analytics. They exist only inside this range. Every lab names the account it uses.</p>
+<section class="card card-pad">
+  <div class="tbl-wrap">
+  <table class="tbl">
+    <thead><tr><th>Username</th><th>Password</th><th>Role</th><th class="hide-sm">Workspace</th><th class="hide-sm">Used in</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+        <tr>
+          <td><code>{{ row.username }}</code></td>
+          <td><code>{{ settings.account_password }}</code></td>
+          <td>{{ row.role }} <span class="small muted">{{ row.display }} · {{ row.note }}</span></td>
+          <td class="hide-sm">{{ row.workspace }}</td>
+          <td class="hide-sm acct-labs">{% for lab in row.labs %}<a href="{{ url_for('academy.lab_detail', lab_id=lab.id) }}"><code>{{ lab.lab_code }}</code></a>{% else %}—{% endfor %}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+<div class="grid halves page-block-top">
+  <section class="card card-pad">
+    <h2>Signing in</h2>
+    <p>Sign in at <a href="{{ settings.public_app_url }}{{ sign_in }}" target="_blank" rel="noopener"><code>{{ sign_in }}</code></a>.
+      The password is the same for every published account and comes from <code>NEXALINK_LAB_PASSWORD</code> in
+      <code>.env</code>. API labs use the API keys these accounts create on <code>/settings/api-keys</code>.</p>
+    {% if no_account %}<p class="muted small">No account needed for {% for lab in no_account %}<a href="{{ url_for('academy.lab_detail', lab_id=lab.id) }}">{{ lab.lab_code }}</a>{{ ', ' if not loop.last }}{% endfor %}.</p>{% endif %}
+  </section>
+  <section class="card card-pad">
+    <h2>Other accounts</h2>
+    <p class="muted">NexaLink also has a few unpublished accounts (for example the member a lab promotes, and the
+      platform's own operators). Their passwords are random and never shown: a lab never needs them.</p>
+  </section>
+</div>
+{% endblock %}

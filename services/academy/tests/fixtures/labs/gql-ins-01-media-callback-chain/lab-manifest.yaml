@@ -1,0 +1,50 @@
+# Test fixture for the academy (not a real lab): an Insane API lab; its vulnerable parameter must never be shown.
+id: gql-ins-01-media-callback-chain
+number: 4
+code: GQL-INS-01
+title: The thumbnail that phoned home
+category: GraphQL API
+difficulty: Insane
+technique: blind
+techniques: [blind, dns-rebinding]
+api: graphql
+summary: A beta mutation hands a media URL to the PHP worker, which never shows what it fetched.
+scenario: Bluefin Analytics tests NexaLink's beta GraphQL API. Media can be attached by URL and is processed in the background.
+objective: Use the CI release key that only the internal approvals service reveals.
+application:
+  feature: GraphQL beta → attachMedia
+  route: POST /graphql
+  entry: /developers/graphql
+  operations: [media.attach]
+  vulnerable_parameter: zzhiddenthumbparam
+  accounts: [priya.nair]
+api_entry: {endpoint: /graphql, docs: /developers#graphql}
+engine: {worker: media, client: PHP curl, version: "8.3", language: PHP}
+cwe: {primary: CWE-918, related: [CWE-201]}
+learning_objectives: [Chain a blind fetch with a rebinding name.]
+prerequisites: [RBD-01, GQL-VH-99]
+values:
+  - {name: key, kind: blind, length: 8, seed: ["corpsim:corpsim.ci.pending_approval_key"]}
+completion:
+  type: blind-use
+  value: key
+  target: corpsim
+  event: release.approved
+  object: release_token
+  oracle: {target: corpsim, event: ci.pending_read}
+  condition: The release is approved with the per-reset key.
+  evidence: A `release.approved` event after vulnerable oracle requests.
+reset:
+  objects: ["corpsim:ci"]
+  procedure: [Draw a new approval key.]
+implementation:
+  vulnerable: services/media/worker/Ops.php#gql-ins-01-vulnerable
+  secure: services/media/worker/Ops.php#gql-ins-01-secure
+source_to_sink: [The attached URL reaches `curl_exec()`.]
+root_cause: The media worker fetches any URL after the first check.
+secure_implementation: {summary: SafeFetch for every hop.}
+remediation: [Check every redirect hop.]
+hints: [Introspection shows more than the docs., The worker never answers you directly., Count DNS queries.]
+solution: solution.py
+regression_test: tests/e2e/test_labs.py::test_lab[gql-ins-01-media-callback-chain]
+walkthrough: walkthrough.md

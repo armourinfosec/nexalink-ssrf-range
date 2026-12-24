@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="error-page card">
+  <p class="error-code">{{ status }}</p>
+  <h1>{{ title }}</h1>
+  <p class="muted">{{ text }}</p>
+  <p><a class="btn" href="{{ url_for('core.home') if current_user else url_for('auth.login') }}">{{ 'Back to home' if current_user else 'Sign in' }}</a></p>
+</div>
+{% endblock %}

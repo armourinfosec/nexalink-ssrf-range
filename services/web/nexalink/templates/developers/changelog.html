@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}SDK changelog{% endblock %}
+{% block content %}
+{% include "developers/_tabs.html" %}
+<section class="card prose">
+  <h2>NexaLink SDK changelog</h2>
+
+  <h3>2.14.0 · 2026-12-08</h3>
+  <ul>
+    <li>Added <code>client.exports.create(collection_id, fields=…)</code> for PDF exports with selected fields.</li>
+    <li>Monitors: <code>client.monitors.check(url, keyword=None)</code> now returns the check's response time.</li>
+    <li>The mobile share sheet uses the new preview endpoints; update to 2.14 for faster cards.</li>
+  </ul>
+
+  <h3>2.13.2 · 2026-11-19</h3>
+  <ul>
+    <li>Webhooks: retries now back off exponentially (1, 2, 4, 8 minutes).</li>
+    <li>Fixed pagination of <code>client.feeds.items()</code> when a feed has more than 500 items.</li>
+  </ul>
+
+  <h3>2.13.0 · 2026-10-30</h3>
+  <ul>
+    <li>Data sync: sources can be created with a typed source object. The SDK sends
+      <code>POST /api/v1/sync-sources</code> with <code>{"name": "…", "source": {"type": "url", "location": "https://…"}, "schedule": "daily"}</code>.
+      The string form <code>"source": "https://…"</code> keeps working.</li>
+    <li>New <code>client.workspace.update(**fields)</code> for nested workspace settings.</li>
+  </ul>
+
+  <h3>2.12.0 · 2026-09-14</h3>
+  <ul>
+    <li>SOAP: the SDK signs WS-Security <code>UsernameToken</code>s with <code>PasswordDigest</code> when <code>digest=True</code>.</li>
+    <li>GraphQL: batched requests (a JSON array of operations) are supported by <code>client.graphql.batch()</code>.</li>
+  </ul>
+
+  <h3>2.11.0 · 2026-07-02</h3>
+  <ul><li>API v1 is deprecated. All v1 endpoints keep working until further notice.</li></ul>
+</section>
+{% endblock %}

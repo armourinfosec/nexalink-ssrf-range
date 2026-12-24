@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, when with context %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+{{ page_header('Audit log', total ~ ' events') }}
+<section class="card scroll-x"><table class="table"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead><tbody>
+{% for e in events %}<tr><td>{{ when(e.at) }}</td><td>{{ people.get(e.user_id, {}).get('name', 'System') }}</td><td><code>{{ e.action }}</code></td><td class="break">{{ e.detail }}</td></tr>{% endfor %}
+</tbody></table>
+<div class="pager">{% if page > 1 %}<a class="btn btn-small" href="{{ url_for('admin.audit_log', page=page - 1) }}">Newer</a>{% endif %}{% if page * 50 < total %}<a class="btn btn-small" href="{{ url_for('admin.audit_log', page=page + 1) }}">Older</a>{% endif %}</div>
+</section>
+{% endblock %}

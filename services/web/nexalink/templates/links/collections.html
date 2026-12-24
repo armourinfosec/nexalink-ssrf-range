@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, empty with context %}
+{% block title %}Collections{% endblock %}
+{% block content %}
+{{ page_header('Collections', 'Group links for a project, a client or a report') }}
+{% if collections %}<div class="cards">{% for c in collections %}<a class="card" href="{{ url_for('links.collection', collection_id=c.id) }}"><h3>{{ c.name }}</h3><p class="muted small clamp">{{ c.description }}</p><span class="small">{{ c.link_count }} links</span></a>{% endfor %}</div>
+{% else %}{{ empty('No collections yet') }}{% endif %}
+{% endblock %}

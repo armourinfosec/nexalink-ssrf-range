@@ -1,0 +1,14 @@
+{% extends "auth/_layout.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth %}
+<h1>Sign in to your workspace</h1>
+{% if error %}<div class="notice notice-error">{{ error }}</div>{% endif %}
+<form method="post" action="{{ url_for('auth.login') }}" class="form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="next" value="{{ next }}">
+  <label>Username<input name="username" autocomplete="username" required autofocus></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+</form>
+<p class="muted small"><a href="{{ url_for('auth.forgot') }}">Forgot your password?</a></p>
+{% endblock %}

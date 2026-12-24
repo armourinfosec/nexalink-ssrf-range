@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_header, csrf with context %}
+{% block title %}Add feed{% endblock %}
+{% block content %}
+{{ page_header('Add a feed', 'Feeds from our approved publishers') }}
+<section class="card narrow">
+  <p class="muted small">Approved publishers: {% for name, host in publishers %}{{ name }} (<code>{{ host }}</code>){% if not loop.last %}, {% endif %}{% endfor %}.</p>
+  <form method="post" action="{{ url_for('feeds.index') }}" class="form-stack">{{ csrf() }}
+    <label>Feed URL<input name="feed_url" required placeholder="https://www.northwind-news.example/feeds/latest.xml"></label>
+    <button class="btn btn-primary" type="submit">Add feed</button>
+  </form>
+</section>
+{% endblock %}

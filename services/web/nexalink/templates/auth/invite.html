@@ -1,0 +1,14 @@
+{% extends "auth/_layout.html" %}
+{% block title %}Join {{ inv.workspace_name }}{% endblock %}
+{% block auth %}
+<h1>Join {{ inv.workspace_name }}</h1>
+<p class="muted">You were invited as {{ inv.role }} ({{ inv.email }}).</p>
+{% if error %}<div class="notice notice-error">{{ error }}</div>{% endif %}
+<form method="post" class="form-stack">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Full name<input name="name" required></label>
+  <label>Username<input name="username" required></label>
+  <label>Password<input name="password" type="password" minlength="10" required></label>
+  <button class="btn btn-primary btn-block" type="submit">Create account</button>
+</form>
+{% endblock %}
